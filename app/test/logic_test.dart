@@ -427,4 +427,69 @@ void main() {
       expect((f.make().simple, f.make().simpleDecided), (false, true));
     });
   });
+
+  group('phase 8 features & fixes', () {
+    test('question maker falls back safely when fewer than two same-POS distractors exist', () {
+      const words = [
+        Word(1, 'albeit', 'bağlaç', 'a', 'da olsa', 'Albeit slow, it works.', 'Yavaş da olsa çalışır.', [], []),
+        Word(2, 'whereas', 'bağlaç', 'w', 'oysa', 'A is hot, whereas B is cold.', 'A sıcak, oysa B soğuk.', [], []),
+        Word(3, 'factor', 'isim', 'f', 'etken', 'Cost is a factor.', 'Maliyet bir etkendir.', [], []),
+        Word(4, 'aspect', 'isim', 'a', 'yön', 'Every aspect matters.', 'Her yön önemlidir.', [], []),
+      ];
+      final q = QuestionMaker(() => words, Random(1)).meaning(words.first);
+      expect(q.options.toSet().length, 3);
+      expect(q.options[q.right], 'da olsa');
+    });
+
+    test('exam decks include dedicated YDS/e-TEP and TOEFL/PTE/IELTS word sets', () {
+      final book = Fixture().store.book;
+      expect(book.words.length, greaterThanOrEqualTo(1500));
+      expect(book.orderFor(Exam.yds).length, greaterThan(850));
+      expect(book.orderFor(Exam.toefl).length, greaterThan(950));
+      expect(book.orderFor(Exam.ielts).length, greaterThan(950));
+    });
+
+    test('custom lists persist across restart and backup/restore', () {
+      final f = Fixture();
+      final ids = f.store.order.take(4).toList();
+      final listId = f.store.createList('Sınav haftası');
+      for (final id in ids) {
+        f.store.toggleListWord(listId, id);
+      }
+      f.store.renameList(listId, 'Son tekrar');
+      expect(f.make().customLists.single.name, 'Son tekrar');
+      expect(f.make().customLists.single.wordIds, unorderedEquals(ids));
+
+      final exported = f.store.exportJson();
+      final other = Fixture();
+      other.store.restore(Backup.read(exported));
+      expect(other.store.customLists.single.name, 'Son tekrar');
+      expect(other.store.customLists.single.wordIds, unorderedEquals(ids));
+
+      // Older backup without lists/list_words keys still restores cleanly.
+      final oldMap = Map<String, dynamic>.from(jsonDecode(exported) as Map)..remove('lists')..remove('list_words');
+      other.store.restore(Backup.read(jsonEncode(oldMap)));
+      expect(other.store.customLists, isEmpty);
+    });
+
+    test('matching game picks words with distinct Turkish meanings and widget updates after rounds', () {
+      final f = Fixture();
+      final words = f.store.matchWords();
+      expect(words, hasLength(Store.matchSize));
+      expect({for (final w in words) w.tr}, hasLength(Store.matchSize));
+      f.study(3);
+      expect(f.homeWidget.updates, isNotEmpty);
+      expect(f.homeWidget.updates.last.done, 3);
+    });
+
+    test('AI explanation requires explicit consent and caches per word', () async {
+      final f = Fixture(cloud: FakeCloud(email: 'a@example.com'));
+      await expectLater(() => f.store.explainWord(1), throwsA(isA<AppError>()));
+      f.store.setAiConsent(true);
+      final a = await f.store.explainWord(1);
+      final b = await f.store.explainWord(1);
+      expect(a, b);
+      expect(f.cloud.aiCalls, [1]);
+    });
+  });
 }

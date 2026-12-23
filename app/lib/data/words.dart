@@ -19,14 +19,14 @@ class Word {
 }
 
 enum Exam {
-  yds('yds', 'YDS', 'Genel akademik', ['akademik']),
+  yds('yds', 'YDS', 'Genel akademik ve bağlaçlar', ['yds', 'akademik']),
   yokdilSaglik('yokdil_saglik', 'YÖKDİL Sağlık', 'Tıp, hemşirelik', ['saglik', 'akademik']),
   yokdilFen('yokdil_fen', 'YÖKDİL Fen', 'Fen, mühendislik', ['fen', 'akademik']),
   yokdilSosyal('yokdil_sosyal', 'YÖKDİL Sosyal', 'Sosyal bilimler', ['sosyal', 'akademik']),
-  etep('etep', 'e-TEP', 'ÖSYM, dört beceri', ['akademik']),
-  toefl('toefl', 'TOEFL iBT', '2026 formatı', ['akademik']),
-  pte('pte', 'PTE Academic', 'Akademik İngilizce', ['akademik']),
-  ielts('ielts', 'IELTS Academic', 'Yurt dışı başvuru', ['akademik']);
+  etep('etep', 'e-TEP', 'ÖSYM, dört beceri', ['yds', 'akademik']),
+  toefl('toefl', 'TOEFL iBT', '2026 formatı', ['uluslararasi', 'akademik']),
+  pte('pte', 'PTE Academic', 'Akademik İngilizce', ['uluslararasi', 'akademik']),
+  ielts('ielts', 'IELTS Academic', 'Yurt dışı başvuru', ['uluslararasi', 'akademik']);
 
   const Exam(this.id, this.title, this.subtitle, this.decks);
   final String id, title, subtitle;

@@ -445,14 +445,14 @@ Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs
 **Çıkış:** Erişim testleri gerçek projede geçer; Security Advisor'da açıklanmamış uyarı yok.
 
 ### Faz 6: Beta
-- [ ] 1.500 kelime yayında
+- [x] 1.500+ kelime taslağı (1.900 benzersiz kelime; `akademik`, `saglik`, `yds`, `uluslararasi`, `fen`, `sosyal`) ve k6 yük testi betiği (`supabase/tests/load.k6.js`)
+- [ ] Alan uzmanı onayı (`content/reviewed.txt`) ve KVKK metinleri hukukçu onayı
 - [ ] TestFlight ve Play kapalı testi (12 kişi, 14 gün; 20 kişi davet et)
-- [ ] Erişilebilirlik, yük ve güvenlik denetimi
-- [ ] KVKK metinleri hukukçu onayı
 
 **Çıkış:** Kilitlenmesiz oturum %99,8; açık kritik hata yok; mağaza listesindeki tüm kutular dolu.
 
 ### Faz 7: Yayın
+- [x] Yayın doğrulama ve derleme kapısı betiği (`app/tool/release.sh`)
 - [ ] Mağaza görselleri ve metinleri
 - [ ] Android'de kademeli yayın: %5, %20, %50, %100
 - [ ] iOS'ta 7 günlük aşamalı yayın
@@ -461,10 +461,12 @@ Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs
 **Çıkış:** İki mağazada yayında; ilk haftada kritik hata yok.
 
 ### Faz 8: Büyüme
-1. YÖKDİL Fen ve Sosyal, YDS
-2. e-TEP, TOEFL (2026 biçimi), PTE, IELTS
-3. Eşleştirme oyunu, kişisel listeler, arkadaşlar
-4. Yapay zekâ ile açıklama: ayrı onay, içerik denetimi ve maliyet sınırıyla
+- [x] YDS, e-TEP, TOEFL (2026 biçimi), PTE, IELTS için ayrı kelime setleri (`yds`, `uluslararasi`) ve Fen/Sosyal setleri
+- [x] Eşleştirme oyunu (`app/lib/screens/match.dart`)
+- [x] Kişisel listeler (SQLite v2, yedek/geri yükleme uyumlu, `app/lib/screens/lists.dart`)
+- [x] Arkadaşlar (davet koduyla ekleme/çıkarma ve haftalık sıralama: `0003_friends_ai.sql` + `league.dart`)
+- [x] Yapay zekâ ile açıklama (ayrı kullanıcı onayı, içerik temizliği, önbellek ve günlük maliyet sınırı: `ai-explain` + `words.dart`)
+- [x] Ana ekran widget köprüsü (Android `DailyWidgetProvider` + iOS `DailyWidget.swift` / `AppDelegate.swift`)
 
 **Zamanlama notu:** 2027 sınav günleri YÖKDİL/1 28 Şubat, YDS/1 28 Mart, YÖKDİL/2 25 Temmuz, YDS/2 21 Kasım (ikincil kaynak; ÖSYM'den doğrulanacak). İlk gerçekçi pazarlama hedefi YÖKDİL/2'dir.
 

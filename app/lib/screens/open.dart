@@ -6,6 +6,8 @@ import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'exam.dart';
+import 'lists.dart';
+import 'match.dart';
 import 'paywall.dart';
 import 'quiz.dart';
 import 'round.dart';
@@ -27,6 +29,8 @@ void openExam(BuildContext c) => push(c, const ExamPage());
 void openPaywall(BuildContext c) => push(c, const PaywallPage());
 void openWords(BuildContext c, WordFilter f) => push(c, WordsPage(filter: f));
 void openWord(BuildContext c, int id) => push(c, WordPage(id));
+void openLists(BuildContext c) => push(c, const ListsPage());
+void openMatch(BuildContext c, {List<int>? only, String? title}) => pushFocus(c, MatchScreen(only: only, title: title));
 
 /// Opens today's cards, or an extra round when today is done. [only] studies exactly those words.
 void openRound(BuildContext c, {List<int>? only}) {

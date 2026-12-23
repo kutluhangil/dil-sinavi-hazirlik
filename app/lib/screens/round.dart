@@ -53,7 +53,7 @@ class _RoundScreenState extends State<RoundScreen> {
       _ended = true;
       _undoTimer?.cancel();
       if (!MediaQuery.of(context).accessibleNavigation) buzz(s.store, strong: true);
-      s.store.endRound();
+      s.store.endRound(completed: true);
     }
     setState(() {});
   }
@@ -619,7 +619,7 @@ class DoneScreen extends StatelessWidget {
               Expanded(child: Metric('${session.best}', 'en iyi kombo')),
             ]),
             if (s.syncError != null && s.cloud.signedIn) Text('Çevrimdışısın. XP bağlanınca eklenecek.', textAlign: TextAlign.center, style: T.note.on(ice.ink2)),
-            if (s.reminder == null && s.rounds == 1) _AskReminder(),
+            if (s.reminder == null && s.finishedRounds == 1) _AskReminder(),
           ],
           right: [
             if (isWide(context)) HistoryCard(session.history, limit: 6),
@@ -629,8 +629,8 @@ class DoneScreen extends StatelessWidget {
               if (offer) openPaywall(nav.context); // Once, after the third round.
             }),
             LinkButton('Bir tur daha', onTap: () {
-              Navigator.of(context).pop();
-              openRound(context);
+              final nav = Navigator.of(context)..pop();
+              WidgetsBinding.instance.addPostFrameCallback((_) => openRound(nav.context));
             }),
           ],
         ),

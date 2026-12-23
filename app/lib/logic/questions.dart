@@ -32,7 +32,9 @@ class QuestionMaker {
   final Random _random;
   final Map<int, _Form?> _forms = {};
 
-  Question meaning(Word w) => _build(w, Ask.meaning, w.tr, _others(w), (o) => o.tr)!;
+  Question meaning(Word w) =>
+      _build(w, Ask.meaning, w.tr, _others(w), (o) => o.tr) ??
+      _build(w, Ask.meaning, w.tr, _words().where((o) => o.id != w.id).toList()..shuffle(_random), (o) => o.tr)!;
 
   Question? synonym(Word w) => w.synonyms.isEmpty ? null : _build(w, Ask.synonym, w.synonyms[_random.nextInt(w.synonyms.length)], _others(w), (o) => o.lemma);
 

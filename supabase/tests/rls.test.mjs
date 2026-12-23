@@ -57,7 +57,43 @@ assert.notEqual(await q('select public.roll_nickname() n'), null);
 assert.deepEqual(Object.keys(table[0]), ['place', 'nickname', 'xp', 'is_me', 'tier'], 'no user ids leak');
 
 await as(null, 'anon');
-for (const s of ['select * from public.words', 'select * from public.profiles', `select public.submit_reviews('[]')`, 'select * from public.league_table()', 'select public.delete_account()', 'select * from public.my_days()']) await denied(s);
+for (const s of ['select * from public.words', 'select * from public.profiles', `select public.submit_reviews('[]')`, 'select * from public.league_table()', 'select public.delete_account()', 'select * from public.my_days()', 'select * from public.friends_table()', 'select public.my_friend_code()', `select public.add_friend('ABCDEFGH')`, 'select * from public.word_ai_notes', 'select * from public.ai_usage']) await denied(s);
+
+await db.exec('reset role');
+
+// Friends: generated codes only, symmetric add/remove, no UUID leaks.
+await as(A);
+const codeA = (await q('select public.my_friend_code() c'))[0].c;
+assert.match(codeA, /^[A-Z2-9]{8}$/, 'friend code format');
+const rolledA = (await q('select public.roll_friend_code() c'))[0].c;
+assert.match(rolledA, /^[A-Z2-9]{8}$/);
+await denied(`select public.add_friend('${rolledA}')`, undefined, /cannot add self/);
+await as(B);
+const nickA = (await q(`select public.add_friend('${rolledA}') n`))[0].n;
+assert.match(nickA, /^\p{L}+ \p{L}+ \d\d$/u);
+const fTable = await q('select * from public.friends_table()');
+assert.equal(fTable.length, 2, 'caller and friend both appear');
+assert.deepEqual(Object.keys(fTable[0]), ['place', 'nickname', 'friend_code', 'xp', 'is_me', 'tier'], 'friends_table leaks no user ids');
+assert.equal((await q(`select public.remove_friend('${rolledA}') ok`))[0].ok, true);
+assert.equal((await q('select * from public.friends_table()')).length, 1);
+await q(`select public.add_friend('${rolledA}')`); // re-add so cascade delete is tested
+
+// AI notes and quota: users cannot write notes or consume quota directly.
+await as(A);
+await q('update public.profiles set ai_consent = true');
+await denied(`insert into public.word_ai_notes (word_id, note_tr, model) values (1, '1234567890123456789012345', 'm')`);
+await denied(`select public.save_word_ai_note(1, '1234567890123456789012345', 'm')`);
+await denied(`select public.consume_ai_quota('${A}', 5)`);
+await db.exec('reset role');
+await as(null, 'service_role');
+await q(`select public.save_word_ai_note(1, 'Bu kelime akademik metinlerde sık geçer.', 'gemini')`);
+await q(`select public.save_word_ai_note(100, 'Premium kelime açıklaması burada yer alır.', 'gemini')`);
+assert.equal((await q(`select public.consume_ai_quota('${A}', 2) ok`))[0].ok, true);
+assert.equal((await q(`select public.consume_ai_quota('${A}', 2) ok`))[0].ok, true);
+assert.equal((await q(`select public.consume_ai_quota('${A}', 2) ok`))[0].ok, false, 'quota stops at daily limit');
+await db.exec('reset role');
+await as(A);
+assert.equal((await q('select word_id from public.word_ai_notes')).length, 1, 'premium AI notes stay hidden without premium');
 
 await db.exec('reset role');
 
@@ -108,8 +144,9 @@ await q('update public.profiles set in_league = false'); assert.equal((await q('
 
 await as(A); await q('select public.delete_account()'); await db.exec('reset role');
 assert.equal((await q(`select 1 from auth.users where id = '${B}'`)).length, 1, 'only the caller is deleted');
-for (const t of ['profiles', 'review_events', 'weekly_xp', 'entitlements', 'card_states', 'favorites', 'word_reports'])
+for (const t of ['profiles', 'review_events', 'weekly_xp', 'entitlements', 'card_states', 'favorites', 'word_reports', 'friendships', 'ai_usage'])
   assert.equal((await q(`select 1 from public.${t} where user_id = '${A}'`)).length, 0, `${t} is erased with the account`);
+assert.equal((await q(`select 1 from public.friendships where friend_id = '${A}'`)).length, 0, 'reverse friendships are erased with the account');
 const open = await q(`select relname from pg_class where relnamespace = 'public'::regnamespace and relkind = 'r' and not relrowsecurity`);
 assert.equal(open.length, 0, 'RLS is on everywhere');
 const loose = await q(`select proname from pg_proc where pronamespace in ('public'::regnamespace, 'private'::regnamespace) and prosecdef and not coalesce(proconfig::text like '%search_path%', false)`);

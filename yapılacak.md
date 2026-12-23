@@ -62,8 +62,8 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 ## 6. Mağaza hesapları ve imza
 
-- [ ] [Apple Developer Program](https://developer.apple.com/programs/): yıllık 99 USD
-- [ ] [Google Play Console](https://play.google.com/console/signup): tek sefer 25 USD, 18 yaş üstü
+- [x] [Apple Developer Program](https://developer.apple.com/programs/) (hesap mevcut)
+- [x] [Google Play Console](https://play.google.com/console/signup) (hesap mevcut)
 - [ ] **Android imza anahtarını** oluştur ve yedekle; komut [docs/yayin.md](docs/yayin.md) içinde. Anahtarı ve parolasını kimseyle paylaşma, GitHub'a koyma.
 - [ ] **iOS imzası:** `app/ios/Runner.xcworkspace` dosyasını Xcode'da aç, Signing & Capabilities altında takımını seç.
 

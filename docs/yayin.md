@@ -14,11 +14,11 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 ## Her sürüm
 
 1. `app/pubspec.yaml` içinde sürümü ve yapı numarasını artır.
-2. CI yeşil olsun.
-3. Gerçek cihazda dene: bir tur, uçak modu, bildirim, ses, koyu görünüm, en büyük yazı, VoiceOver veya TalkBack, katlama ve açma.
+2. Yayın kapısını koş: `./app/tool/release.sh --release` (içerik/hukuk onayı öncesi dahili deneme için `--draft`).
+3. Gerçek cihazda dene: bir tur, uçak modu, bildirim, ses, koyu görünüm, en büyük yazı, VoiceOver veya TalkBack, katlama ve açma, ana ekran widget'ı.
 4. `flutter run --profile` ile kare sürelerini PLAN.md bölüm 9 hedefleriyle karşılaştır.
-5. `flutter build appbundle --release` ve `flutter build ipa --release`.
-6. Android'de kademeli, iOS'ta aşamalı yayınla.
+5. Android'de kademeli (%5 → %20 → %50 → %100), iOS'ta 7 günlük aşamalı yayınla.
+6. iOS ana ekran widget'ı: Xcode'da imzalama takımı seçilince Runner ve yeni Widget Extension hedefine `group.app.dilsinavihazirlik` App Group ekle, `app/ios/DailyWidget/DailyWidget.swift` dosyasını bağla.
 
 ## Mağaza beyanları (sunucusuz sürüm)
 

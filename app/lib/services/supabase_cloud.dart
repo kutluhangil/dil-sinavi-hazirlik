@@ -143,6 +143,7 @@ class SupabaseCloud extends Cloud {
           'exam_date': profile.examDate?.toIso8601String().substring(0, 10),
           'daily_goal': profile.goal,
           'in_league': profile.inLeague,
+          'ai_consent': profile.aiConsent,
         });
 
         while (true) {
@@ -208,6 +209,57 @@ class SupabaseCloud extends Cloud {
   Future<String?> nickname({bool roll = false}) => _guard(() async {
         if (roll) return _c.rpc<String?>('roll_nickname');
         return (await _c.from('profiles').select('nickname').eq('user_id', userId!).maybeSingle())?['nickname'] as String?;
+      });
+
+  // ---------- Friends ----------
+  @override
+  Future<String?> friendCode({bool roll = false}) => _guard(() async => _c.rpc<String?>(roll ? 'roll_friend_code' : 'my_friend_code'));
+
+  @override
+  Future<String> addFriend(String code) => _guard(() async {
+        try {
+          return await _c.rpc<String>('add_friend', params: {'p_code': code.trim()});
+        } on PostgrestException catch (e) {
+          throw AppError(switch (e.message) {
+            final m when m.contains('not found') => 'Bu kodla eşleşen kullanıcı bulunamadı.',
+            final m when m.contains('cannot add self') => 'Kendi kodunu ekleyemezsin.',
+            final m when m.contains('limit') => 'En fazla 50 arkadaş ekleyebilirsin.',
+            final m when m.contains('invalid code') => 'Geçersiz davet kodu. 8 karakter olmalı.',
+            _ => 'Arkadaş eklenemedi. Biraz sonra tekrar dene.',
+          });
+        }
+      });
+
+  @override
+  Future<bool> removeFriend(String code) => _guard(() async => await _c.rpc<bool>('remove_friend', params: {'p_code': code.trim()}));
+
+  @override
+  Future<List<FriendRow>> friends() => _guard(() async => [
+        for (final m in (await _c.rpc<List<dynamic>>('friends_table')).cast<Map<String, dynamic>>())
+          (
+            place: m['place'] as int,
+            nickname: m['nickname'] as String,
+            code: m['friend_code'] as String,
+            xp: m['xp'] as int,
+            isMe: m['is_me'] as bool,
+            tier: m['tier'] as int,
+          )
+      ]);
+
+  // ---------- AI explanation ----------
+  @override
+  Future<String> explainWord(int wordId) => _guard(() async {
+        final res = await _c.functions.invoke('ai-explain', body: {'word_id': wordId});
+        final data = res.data;
+        if (res.status == 200 && data is Map && data['note'] is String) return data['note'] as String;
+        final err = data is Map ? data['error'] : null;
+        throw AppError(switch (err) {
+          'daily_limit_reached' => 'Bugünkü yapay zekâ açıklama sınırına ulaştın. Yarın yenilenir.',
+          'consent_required' => 'Önce yapay zekâ açıklaması iznini onaylamalısın.',
+          'account_required' => 'Bu özellik için hesabınla giriş yapmalısın.',
+          'ai_not_configured' => 'Yapay zekâ açıklaması şu an kapalı.',
+          _ => 'Açıklama şu an hazırlanamadı. Biraz sonra tekrar dene.',
+        });
       });
 
   // ---------- Words ----------

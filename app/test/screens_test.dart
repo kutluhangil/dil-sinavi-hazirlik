@@ -391,4 +391,76 @@ void main() {
     expect(find.byType(Panes), findsOneWidget, reason: 'the old screen is gone at once');
     expect(t.takeException(), isNull);
   });
+
+  testWidgets('matching game pairs words and finishes cleanly', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    await open(t, f);
+    await tap(t, find.text('Eşleştirme oyunu'));
+    expect(find.text('0 / 6'), findsOneWidget);
+    final words = f.store.book.words.values.where((w) => find.text(w.lemma).evaluate().isNotEmpty).toList();
+    expect(words, hasLength(6));
+    for (final w in words) {
+      await tap(t, find.text(w.lemma));
+      await tap(t, find.text(w.tr));
+    }
+    expect(find.text('Hatasız eşleşti'), findsOneWidget);
+    await tap(t, find.text('Bitti'));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('custom lists can be created, filled and studied', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    await tap(t, find.text('Listelerim'));
+    await tap(t, find.text('Yeni Liste'));
+    await t.enterText(find.byType(EditableText), 'Zor fiiller');
+    await tap(t, find.text('Oluştur'));
+    expect(find.text('Zor fiiller'), findsOneWidget);
+    expect(f.store.customLists.single.name, 'Zor fiiller');
+    await tap(t, find.byWidgetPredicate((w) => w is RoundGlass && w.label == 'Geri'));
+    await tap(t, find.text('Kelimelerim'));
+    final sorted = [for (final id in f.store.order) f.store.book.words[id]!]..sort((a, b) => a.lemma.compareTo(b.lemma));
+    await tap(t, find.text(sorted.first.lemma));
+    await t.drag(find.byType(ListView).last, const Offset(0, -400));
+    await t.pumpAndSettle();
+    await tap(t, find.text('Listeye ekle'));
+    await tap(t, find.text('Zor fiiller'));
+    expect(f.store.customLists.single.wordIds, contains(sorted.first.id));
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('friends tab adds and removes a friend by invite code', (t) async {
+    final f = Fixture(cloud: FakeCloud(email: 'a@example.com'))..store.finishOnboarding();
+    await open(t, f);
+    await tap(t, find.bySemanticsLabel('Lig'));
+    await tap(t, find.text('Arkadaşlar'));
+    expect(find.text('A7K9-M2P4'), findsOneWidget);
+    await tap(t, find.text('Kodla arkadaş ekle'));
+    await t.enterText(find.byType(EditableText), 'Z9X8C7V6');
+    await tap(t, find.text('Ekle'));
+    await tap(t, find.text('Tamam'));
+    expect(find.text('Bilge Baykuş 33'), findsOneWidget);
+    await tap(t, find.byWidgetPredicate((w) => w is Tap && w.label == 'Bilge Baykuş 33 arkadaşlıktan çıkar'));
+    expect(find.text('Bilge Baykuş 33'), findsNothing);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('AI explanation asks explicit consent before calling the server', (t) async {
+    final f = Fixture(cloud: FakeCloud(email: 'a@example.com'))..store.finishOnboarding();
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    await tap(t, find.text('Kelimelerim'));
+    final sorted = [for (final id in f.store.order) f.store.book.words[id]!]..sort((a, b) => a.lemma.compareTo(b.lemma));
+    await tap(t, find.text(sorted.first.lemma));
+    await t.drag(find.byType(ListView).last, const Offset(0, -400));
+    await t.pumpAndSettle();
+    await tap(t, find.text('Yapay zekâ açıklaması'));
+    expect(find.text('Onayla ve Açıkla'), findsOneWidget);
+    await tap(t, find.text('Onayla ve Açıkla'));
+    expect(f.store.aiConsent, true);
+    expect(find.text('Sınav ipucu'), findsOneWidget);
+    expect(f.cloud.aiCalls, [sorted.first.id]);
+    expect(t.takeException(), isNull);
+  });
 }

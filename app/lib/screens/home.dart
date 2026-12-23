@@ -104,6 +104,12 @@ class HomeScreen extends StatelessWidget {
               onTap: s.practiceReady < Store.practiceSize ? null : () => openPractice(context),
             ),
             ListRow(
+              leading: const IconTile(CupertinoIcons.rectangle_grid_2x2_fill, Color(0xFF2E7D6B)),
+              title: 'Eşleştirme oyunu',
+              subtitle: 'İngilizce ve Türkçe anlamları hızlıca eşleştir',
+              onTap: () => openMatch(context),
+            ),
+            ListRow(
               leading: const IconTile(CupertinoIcons.textformat, Ice.button),
               title: s.dailyWord.lemma,
               english: true,

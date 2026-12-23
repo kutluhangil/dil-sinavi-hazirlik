@@ -12,6 +12,8 @@ POS = {"isim", "fiil", "sıfat", "zarf", "bağlaç", "edat"}
 DECKS = {  # id: (title, premium, files taken in turn)
     "saglik": ("Sağlık bilimleri", False, ["free/saglik.tsv"]),
     "akademik": ("Ortak akademik", False, ["free/akademik-1.tsv", "free/akademik-2.tsv"]),
+    "yds": ("YDS ve e-TEP", False, ["free/yds-etep.tsv"]),
+    "uluslararasi": ("TOEFL, PTE ve IELTS", False, ["free/toefl-ielts.tsv"]),
     "fen": ("Fen bilimleri", True, ["premium/fen.tsv"]),
     "sosyal": ("Sosyal bilimler", True, ["premium/sosyal.tsv"]),
 }

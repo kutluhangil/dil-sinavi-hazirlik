@@ -29,6 +29,13 @@ class FakeReminders implements Reminders {
   Future<void> schedule(List<DateTime> times) async => planned = times;
 }
 
+class FakeHomeWidget implements HomeWidget {
+  final updates = <({int done, int goal, int streak, String word, String meaning})>[];
+  @override
+  Future<void> update({required int done, required int goal, required int streak, required String word, required String meaning}) async =>
+      updates.add((done: done, goal: goal, streak: streak, word: word, meaning: meaning));
+}
+
 class FakeShop extends Shop {
   FakeShop({this.available = false, this.premium = false});
   @override
@@ -109,6 +116,49 @@ class FakeCloud extends Cloud {
 
   @override
   Future<String?> nickname({bool roll = false}) async => roll ? 'Sakin Vaşak 12' : 'Hızlı Martı 47';
+  String myFriendCode = 'A7K9M2P4';
+  List<FriendRow> friendTable = [(place: 1, nickname: 'Hızlı Martı 47', code: 'A7K9M2P4', xp: 120, isMe: true, tier: 0)];
+  final aiCalls = <int>[];
+
+  @override
+  Future<String?> friendCode({bool roll = false}) async {
+    _check();
+    if (roll) myFriendCode = 'B8N3Q5R6';
+    return myFriendCode;
+  }
+
+  @override
+  Future<String> addFriend(String code) async {
+    _check();
+    if (code.trim().toUpperCase() == myFriendCode) throw const AppError('Kendi kodunu ekleyemezsin.');
+    friendTable = [
+      ...friendTable,
+      (place: friendTable.length + 1, nickname: 'Bilge Baykuş 33', code: code.trim().toUpperCase(), xp: 80, isMe: false, tier: 0),
+    ];
+    return 'Bilge Baykuş 33';
+  }
+
+  @override
+  Future<bool> removeFriend(String code) async {
+    _check();
+    final before = friendTable.length;
+    friendTable = [for (final f in friendTable) if (f.code != code) f];
+    return friendTable.length != before;
+  }
+
+  @override
+  Future<List<FriendRow>> friends() async {
+    _check();
+    return friendTable;
+  }
+
+  @override
+  Future<String> explainWord(int wordId) async {
+    _check();
+    aiCalls.add(wordId);
+    return 'Bu kelime akademik metinlerde sık geçer ve bağlamla kolayca ayırt edilir.';
+  }
+
   @override
   Future<List<Word>> downloadDeck(String deck) async => const [];
   @override
@@ -131,10 +181,11 @@ class Fixture {
   final speech = FakeSpeech();
   final files = FakeFiles();
   final reminders = FakeReminders();
+  final homeWidget = FakeHomeWidget();
   DateTime time;
   late Store store;
 
-  Store make() => Store(db: db, book: WordBook.parse(realBook), cloud: cloud, shop: shop, reminders: reminders, speech: speech, files: files, clock: () => time);
+  Store make() => Store(db: db, book: WordBook.parse(realBook), cloud: cloud, shop: shop, reminders: reminders, speech: speech, files: files, homeWidget: homeWidget, clock: () => time);
 
   void later(Duration d) => time = time.add(d);
 

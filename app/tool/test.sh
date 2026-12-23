@@ -4,8 +4,12 @@
 # Usage: tool/test.sh test/logic_test.dart [more files]
 set -eu
 cd "$(dirname "$0")/.."
+if [ -z "${FLUTTER_ROOT:-}" ] && command -v flutter >/dev/null 2>&1; then
+  FLUTTER_ROOT=$(dirname "$(dirname "$(python3 -c 'import os,sys; print(os.path.realpath(sys.argv[1]))' "$(command -v flutter)")")")
+fi
 F="${FLUTTER_ROOT:-$HOME/development/flutter}/bin/cache"
-E="$F/artifacts/engine/darwin-x64"
+ARCH=$([ "$(uname -m)" = "arm64" ] && echo darwin-arm64 || echo darwin-x64)
+E="$F/artifacts/engine/$ARCH"
 OUT="${TMPDIR:-/tmp}/dilsinavi-test"
 mkdir -p "$OUT"
 cat > "$OUT/native.yaml" <<Y

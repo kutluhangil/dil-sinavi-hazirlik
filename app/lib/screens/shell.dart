@@ -48,6 +48,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
     setState(() {});
     final s = Scope.read(context);
     s.planReminders();
+    s.refreshWidget();
     s.syncNow();
   }
 

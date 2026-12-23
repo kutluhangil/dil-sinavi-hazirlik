@@ -8,7 +8,7 @@ Uygulama ÖSYM, ETS, Pearson, British Council, IDP, Cambridge ve üniversitelerl
 ## Ücret
 Bu sürüm ücretsizdir ve içinde satın alma yoktur.
 ## İlerlemen
-İlerlemen yalnız telefonundadır. Uygulamayı kaldırırsan veya telefonunu yedeksiz değiştirirsen kaybolabilir. Verilerimi indir ile kopyasını alabilirsin.
+İlerlemen yalnız telefonundadır. Uygulamayı kaldırırsan veya telefonunu yedeksiz değiştirirsen kaybolabilir. Yedek al ile kopyasını alabilirsin.
 ## İçerik
 Kelime anlamları ve örnek cümleler çalışma içindir. Hata görürsen destek adresine yaz.
 ## Değişiklikler

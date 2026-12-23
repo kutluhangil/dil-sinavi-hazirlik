@@ -27,6 +27,11 @@ abstract class Files {
   Future<String?> open();
 }
 
+/// Home screen widget bridge (Android AppWidget + iOS WidgetKit).
+abstract class HomeWidget {
+  Future<void> update({required int done, required int goal, required int streak, required String word, required String meaning});
+}
+
 typedef Offer = ({String id, String title, String price, String period});
 
 /// Store purchases. [available] is false until store keys are configured.
@@ -41,7 +46,8 @@ abstract class Shop extends ChangeNotifier {
 }
 
 typedef LeagueRow = ({int place, String nickname, int xp, bool isMe, int tier});
-typedef Profile = ({Exam exam, DateTime? examDate, int goal, bool inLeague});
+typedef FriendRow = ({int place, String nickname, String code, int xp, bool isMe, int tier});
+typedef Profile = ({Exam exam, DateTime? examDate, int goal, bool inLeague, bool aiConsent});
 
 /// Something the user can be told about, already in Turkish.
 class AppError implements Exception {
@@ -70,6 +76,11 @@ abstract class Cloud extends ChangeNotifier {
   Future<void> sync(Db db, Profile profile, {required DateTime now});
   Future<List<LeagueRow>> league();
   Future<String?> nickname({bool roll = false});
+  Future<String?> friendCode({bool roll = false});
+  Future<String> addFriend(String code);
+  Future<bool> removeFriend(String code);
+  Future<List<FriendRow>> friends();
+  Future<String> explainWord(int wordId);
   Future<List<Word>> downloadDeck(String deck);
   Future<void> reportWord(int wordId, String reason);
 }

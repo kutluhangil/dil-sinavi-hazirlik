@@ -6,7 +6,7 @@ import 'words.dart';
 /// A copy of the user's progress as a file. Reading is strict: the file may have been edited or
 /// belong to another app, so every value is checked before anything on the phone changes.
 class Backup {
-  Backup._(this.settings, this.cards, this.events, this.favourites, this.days);
+  Backup._(this.settings, this.cards, this.events, this.favourites, this.days, this.lists);
 
   static const app = 'dil-sinavi-hazirlik', version = 1;
 
@@ -17,10 +17,12 @@ class Backup {
     'goal': (v) => const {'10', '20', '30', '50'}.contains(v),
     'haptics': _flag,
     'rounds': (v) => (int.tryParse(v) ?? -1) >= 0,
+    'finished_rounds': (v) => (int.tryParse(v) ?? -1) >= 0,
     'name': (v) => v.trim().isNotEmpty && v.length <= 40,
     'avatar': (v) => (int.tryParse(v) ?? -1) >= 0,
     'later': (v) => _json(v) is List && (_json(v) as List).every((x) => x is int),
     'perfect': _flag,
+    'ai_consent': _flag,
   };
   static Iterable<String> get settingKeys => _allowed.keys;
 
@@ -29,6 +31,7 @@ class Backup {
   final List<EventRow> events;
   final Set<int> favourites;
   final Map<int, DayRow> days;
+  final List<WordListRow> lists;
 
   int get xp => days.values.fold(0, (n, d) => n + d.xp);
 
@@ -49,6 +52,22 @@ class Backup {
     }
     final ids = {for (final r in _rows(root, 'events')) r['id']};
     if (ids.length != _rows(root, 'events').length) throw const FormatException('events');
+    final listWords = <int, List<int>>{};
+    if (root.containsKey('list_words')) {
+      for (final r in _rows(root, 'list_words')) {
+        (listWords[_int(r, 'list_id', 1)] ??= []).add(_int(r, 'word_id', 1));
+      }
+    }
+    final lists = <WordListRow>[
+      if (root.containsKey('lists'))
+        for (final r in _rows(root, 'lists'))
+          WordListRow(
+            id: _int(r, 'id', 1),
+            name: _nonEmpty(r, 'name', 40),
+            createdAt: _time(r, 'created_at'),
+            wordIds: List.unmodifiable(listWords[_int(r, 'id', 1)] ?? const []),
+          ),
+    ];
     return Backup._(
       settings,
       [
@@ -65,6 +84,7 @@ class Backup {
       ],
       {for (final r in _rows(root, 'favs')) if (_int(r, 'on_', 0, 1) == 1) _int(r, 'word_id', 1)},
       {for (final r in _rows(root, 'days')) _int(r, 'day', 0, 100000): DayRow(_int(r, 'words', 0), _int(r, 'xp', 0), _int(r, 'complete', 0, 1) == 1)},
+      lists,
     );
   }
 
@@ -100,6 +120,12 @@ class Backup {
     final v = r[k];
     if (v is! String || !shape.hasMatch(v)) throw FormatException(k);
     return v;
+  }
+
+  static String _nonEmpty(Map<String, dynamic> r, String k, int max) {
+    final v = r[k];
+    if (v is! String || v.trim().isEmpty || v.length > max) throw FormatException(k);
+    return v.trim();
   }
 
   /// Between 2020 and 2200: the longest interval is a hundred years.

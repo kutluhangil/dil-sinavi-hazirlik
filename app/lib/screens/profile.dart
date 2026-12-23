@@ -59,6 +59,7 @@ class ProfileScreen extends StatelessWidget {
         child: Column(children: [
           ListRow(leading: const IconTile(CupertinoIcons.calendar, Color(0xFFE5484D)), title: 'Sınavım', value: s.exam.title, onTap: () => openExam(context)),
           ListRow(leading: const IconTile(CupertinoIcons.book_fill, Color(0xFF2E7D6B)), title: 'Kelimelerim', onTap: () => openWords(context, WordFilter.all)),
+          ListRow(leading: const IconTile(CupertinoIcons.folder_fill, Color(0xFF2E7D6B)), title: 'Listelerim', value: s.customLists.isEmpty ? null : '${s.customLists.length}', onTap: () => openLists(context)),
           ListRow(leading: const IconTile(CupertinoIcons.bell_fill, Ice.danger), title: 'Hatırlatma', value: s.reminder == null ? 'Kapalı' : clock(s.reminder!), onTap: () => _reminder(context, s)),
           if (s.shop.available) ListRow(leading: const IconTile(CupertinoIcons.star_fill, Ice.button), title: 'Premium', value: s.shop.premium ? 'Açık' : null, onTap: () => openPaywall(context)),
           ListRow(leading: const IconTile(CupertinoIcons.person_crop_circle_fill, Color(0xFF4A5BC0)), title: s.cloud.available ? 'Hesap' : 'Verilerim', value: !s.cloud.available ? null : s.cloud.signedIn ? 'Yedekleniyor' : 'Giriş yapılmadı', onTap: () => push(context, const AccountPage())),
@@ -280,7 +281,8 @@ class SettingsPage extends StatelessWidget {
         child: Column(children: [
           SwitchRow(title: 'Titreşim', value: s.haptics, onChanged: s.setHaptics),
           SwitchRow(title: 'Sade görünüm', subtitle: 'Bulanıklığı ve geçiş efektlerini kapatır. Eski telefonlarda daha akıcıdır.', value: s.simple, onChanged: s.setSimple, last: !s.cloud.available),
-          if (s.cloud.available) SwitchRow(title: 'Lige katıl', subtitle: 'Kapalıyken adın hiçbir sıralamada görünmez.', value: s.inLeague, onChanged: s.setInLeague, last: true),
+          if (s.cloud.available) SwitchRow(title: 'Lige katıl', subtitle: 'Kapalıyken adın hiçbir sıralamada görünmez.', value: s.inLeague, onChanged: s.setInLeague),
+          if (s.cloud.available) SwitchRow(title: 'Yapay zekâ açıklaması', subtitle: 'İstediğin kelimede kısa sınav ipucu üretir. Günlük sınır uygulanır.', value: s.aiConsent, onChanged: s.setAiConsent, last: true),
         ]),
       ),
       const GoalPicker(),

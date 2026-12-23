@@ -42,6 +42,13 @@ class Db {
       ''');
       _db.userVersion = 1;
     }
+    if (version < 2) {
+      _db.execute('''
+        create table lists (id integer primary key autoincrement, name text not null, created_at integer not null);
+        create table list_words (list_id integer not null references lists(id) on delete cascade, word_id integer not null, primary key (list_id, word_id));
+      ''');
+      _db.userVersion = 2;
+    }
   }
 
   void close() => _db.close();
@@ -158,14 +165,46 @@ class Db {
     }
   }
 
+  // ---------- Custom lists ----------
+  List<WordListRow> lists() {
+    final byList = <int, List<int>>{};
+    for (final r in _db.select('select list_id, word_id from list_words order by word_id')) {
+      (byList[r['list_id'] as int] ??= []).add(r['word_id'] as int);
+    }
+    return [
+      for (final r in _db.select('select id, name, created_at from lists order by created_at, id'))
+        WordListRow(id: r['id'] as int, name: r['name'] as String, createdAt: _utc(r['created_at']), wordIds: List.unmodifiable(byList[r['id'] as int] ?? const []))
+    ];
+  }
+
+  int createList(String name, DateTime now) {
+    _write('insert into lists (name, created_at) values (?, ?)', [name, _ms(now)]);
+    return _db.lastInsertRowId;
+  }
+
+  void renameList(int id, String name) => _write('update lists set name = ? where id = ?', [name, id]);
+
+  void deleteList(int id) => _write('delete from lists where id = ?', [id]);
+
+  void setListWord(int listId, int wordId, bool on) => on
+      ? _write('insert or ignore into list_words (list_id, word_id) values (?, ?)', [listId, wordId])
+      : _write('delete from list_words where list_id = ? and word_id = ?', [listId, wordId]);
+
   // ---------- Account ----------
   /// The same progress belongs to a new account: send everything again.
   void markAllDirty() => _write('update cards set dirty = 1; update favs set dirty = 1; update events set synced = 0;');
 
-  void eraseProgress() => _write('delete from cards; delete from events; delete from favs; delete from days;');
+  void eraseProgress() => _write('delete from cards; delete from events; delete from favs; delete from days; delete from list_words; delete from lists;');
 
   /// Replaces all progress and the given settings in one step: either everything or nothing.
-  void restore({required Map<String, String?> settings, required List<CardRow> cards, required List<EventRow> events, required Set<int> favourites, required Map<int, DayRow> days}) =>
+  void restore({
+    required Map<String, String?> settings,
+    required List<CardRow> cards,
+    required List<EventRow> events,
+    required Set<int> favourites,
+    required Map<int, DayRow> days,
+    List<WordListRow> lists = const [],
+  }) =>
       transaction(() {
         eraseProgress();
         settings.forEach(set);
@@ -175,12 +214,26 @@ class Db {
           setFavourite(id, true);
         }
         days.forEach(putDay);
+        for (final l in lists) {
+          final id = createList(l.name, l.createdAt);
+          for (final w in l.wordIds) {
+            setListWord(id, w, true);
+          }
+        }
       });
 
   Map<String, Object?> export() => {
         'kv': [for (final r in _db.select("select * from kv where k not like 'deck%'")) Map.of(r)], // Deck texts are ours, not the user's.
-        for (final t in ['cards', 'events', 'favs', 'days']) t: [for (final r in _db.select('select * from $t')) Map.of(r)],
+        for (final t in ['cards', 'events', 'favs', 'days', 'lists', 'list_words']) t: [for (final r in _db.select('select * from $t')) Map.of(r)],
       };
+}
+
+class WordListRow {
+  const WordListRow({required this.id, required this.name, required this.createdAt, required this.wordIds});
+  final int id;
+  final String name;
+  final DateTime createdAt;
+  final List<int> wordIds;
 }
 
 int _ms(DateTime t) => t.millisecondsSinceEpoch;

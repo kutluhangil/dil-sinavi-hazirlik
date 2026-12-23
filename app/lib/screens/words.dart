@@ -7,7 +7,9 @@ import '../logic/store.dart';
 import '../services/services.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
+import 'account.dart';
 import 'exam.dart';
+import 'lists.dart';
 import 'open.dart';
 import 'round.dart';
 
@@ -36,8 +38,12 @@ class _WordsPageState extends State<WordsPage> {
       for (final id in _filter == WordFilter.weak || _filter == WordFilter.favourites ? s.book.words.keys : s.order)
         if (fits(id) && (q.isEmpty || _fold(s.book.words[id]!.lemma).contains(q) || _fold(s.book.words[id]!.tr).contains(q))) s.book.words[id]!
     ];
-    return _filter == WordFilter.weak ? (list..sort((a, b) => weak[b.id]!.compareTo(weak[a.id]!))) : list
-      ..sort((a, b) => _filter == WordFilter.fresh || _filter == WordFilter.weak ? 0 : a.lemma.compareTo(b.lemma));
+    if (_filter == WordFilter.weak) {
+      list.sort((a, b) => weak[b.id]!.compareTo(weak[a.id]!));
+    } else if (_filter != WordFilter.fresh) {
+      list.sort((a, b) => a.lemma.compareTo(b.lemma));
+    }
+    return list;
   }
 
   static String _fold(String s) => s.replaceAll('İ', 'i').replaceAll('I', 'ı').toLowerCase().replaceAll('ı', 'i');
@@ -140,14 +146,56 @@ class _WordsPageState extends State<WordsPage> {
         };
 }
 
-class WordPage extends StatelessWidget {
+class WordPage extends StatefulWidget {
   const WordPage(this.id, {super.key});
   final int id;
+  @override
+  State<WordPage> createState() => _WordPageState();
+}
+
+class _WordPageState extends State<WordPage> {
+  bool _aiBusy = false;
+
+  Future<void> _explain(BuildContext context, Store s, Word w) async {
+    if (!s.cloud.signedIn) {
+      await push(context, const SignInPage());
+      if (!context.mounted || !s.cloud.signedIn) return;
+    }
+    if (!s.aiConsent) {
+      final ok = await sheet<bool>(
+        context,
+        title: 'Yapay zekâ açıklaması',
+        child: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 10, children: [
+          Text(
+              'Sunucuya yalnızca seçtiğin kelimenin numarası gönderilir; serbest metin veya kişisel veri iletilmez. '
+              'Maliyet ve içerik güvenliği için günlük kullanım sınırı uygulanır. İstediğin zaman Ayarlar\'dan kapatabilirsin.',
+              style: T.body.on(Ice.of(c).ink2)),
+          const SizedBox(height: 6),
+          PrimaryButton('Onayla ve Açıkla', onTap: () => Navigator.of(c).pop(true)),
+          LinkButton('Vazgeç', onTap: () => Navigator.of(c).pop(false)),
+        ]),
+      );
+      if (!(ok ?? false) || !context.mounted) return;
+      s.setAiConsent(true);
+    }
+    setState(() => _aiBusy = true);
+    String? error;
+    try {
+      await s.explainWord(w.id);
+    } on AppError catch (e) {
+      error = e.message;
+    }
+    if (!mounted) return;
+    setState(() => _aiBusy = false);
+    if (error != null && context.mounted) await note(context, error);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final s = Scope.of(context), w = s.book.words[id]!, card = s.cards[id], fav = s.favourites.contains(id), ice = Ice.of(context);
+    final id = widget.id, s = Scope.of(context), w = s.book.words[id]!, card = s.cards[id], fav = s.favourites.contains(id), ice = Ice.of(context);
     final days = card == null ? null : dayOf(card.due) - s.today;
+    final listCount = s.customLists.where((l) => l.wordIds.contains(id)).length;
+    final aiNote = s.cachedAiNote(id);
     return SubPage(title: w.lemma, children: [
       Row(spacing: 16, children: [
         SayButton(() => s.speech.say(w.lemma)),
@@ -155,15 +203,36 @@ class WordPage extends StatelessWidget {
         RoundGlass(icon: fav ? CupertinoIcons.star_fill : CupertinoIcons.star, label: fav ? 'Favorilerden çıkar' : 'Favorilere ekle', onTap: () => s.toggleFavourite(id)),
       ]),
       Frost(padding: const EdgeInsets.all(20), child: WordBack(w, showLemma: false)),
+      if (aiNote != null)
+        Frost(
+          padding: const EdgeInsets.all(20),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 8, children: [
+            const CardTitle(CupertinoIcons.sparkles, 'Sınav ipucu'),
+            Text(aiNote, style: T.sub.on(ice.ink)),
+          ]),
+        ),
       Frost(
         child: Column(children: [
           ListRow(title: 'Örneği dinle', leading: const IconTile(CupertinoIcons.speaker_2_fill, Ice.button), chevron: false, onTap: () => s.speech.say(w.en)),
+          ListRow(
+            title: 'Listeye ekle',
+            leading: const IconTile(CupertinoIcons.folder_fill, Color(0xFF2E7D6B)),
+            value: listCount == 0 ? null : '$listCount liste',
+            onTap: () => pickListsSheet(context, id),
+          ),
           ListRow(
             last: !s.cloud.available,
             title: 'Sonraki tekrar',
             leading: const IconTile(CupertinoIcons.arrow_2_circlepath, Color(0xFFC96A00)),
             value: days == null ? 'Yeni kelime' : days <= 0 ? 'Bugün' : days == 1 ? 'Yarın' : '$days gün sonra',
           ),
+          if (s.cloud.available)
+            ListRow(
+              title: 'Yapay zekâ açıklaması',
+              subtitle: _aiBusy ? 'Hazırlanıyor…' : aiNote != null ? 'Yukarıda gösteriliyor' : 'Bağlam ve yakın anlam farkı',
+              leading: const IconTile(CupertinoIcons.sparkles, Color(0xFF6B4FC6)),
+              onTap: _aiBusy || aiNote != null ? null : () => _explain(context, s, w),
+            ),
           if (s.cloud.available) ListRow(title: 'Hata bildir', leading: const IconTile(CupertinoIcons.flag_fill, Color(0xFF5B6B80)), last: true, onTap: () => _report(context, s, w)),
         ]),
       ),

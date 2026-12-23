@@ -1,8 +1,8 @@
 import 'dart:convert';
-import 'dart:ui' show Rect;
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:flutter_tts/flutter_tts.dart';
@@ -113,6 +113,22 @@ class DeviceReminders implements Reminders {
       }
     } catch (e) {
       debugPrint('reminders unavailable: $e');
+    }
+  }
+}
+
+/// Pushes daily progress and word of the day to native Android/iOS home screen widgets.
+class DeviceHomeWidget implements HomeWidget {
+  static const _channel = MethodChannel('app.dilsinavihazirlik/widget');
+
+  @override
+  Future<void> update({required int done, required int goal, required int streak, required String word, required String meaning}) async {
+    try {
+      await _channel.invokeMethod<void>('update', {'done': done, 'goal': goal, 'streak': streak, 'word': word, 'meaning': meaning});
+    } on MissingPluginException {
+      // Widget bridge not attached (e.g. desktop tests).
+    } catch (e) {
+      debugPrint('widget update unavailable: $e');
     }
   }
 }

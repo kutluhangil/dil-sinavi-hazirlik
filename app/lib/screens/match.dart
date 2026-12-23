@@ -1,0 +1,249 @@
+import 'dart:async';
+import 'dart:math';
+
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
+import 'package:flutter/widgets.dart';
+
+import '../data/words.dart';
+import '../logic/session.dart' show Answer;
+import '../ui/motion.dart';
+import '../ui/parts.dart';
+import '../ui/theme.dart';
+import 'open.dart';
+import 'round.dart';
+
+/// Pairs English words with their Turkish meanings. Changes no FSRS schedule.
+class MatchScreen extends StatefulWidget {
+  const MatchScreen({super.key, this.only, this.title});
+  final List<int>? only;
+  final String? title;
+
+  @override
+  State<MatchScreen> createState() => _MatchScreenState();
+}
+
+class _MatchScreenState extends State<MatchScreen> {
+  late List<Word> _left, _right;
+  final Set<int> _matched = {}, _wrongWords = {};
+  int? _pickLeft, _pickRight, _badLeft, _badRight;
+  int _mistakes = 0;
+  late DateTime _started;
+  Duration? _elapsed;
+  Timer? _flash;
+  bool _ready = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_ready) return;
+    _ready = true;
+    _reset();
+  }
+
+  @override
+  void dispose() {
+    _flash?.cancel();
+    super.dispose();
+  }
+
+  void _reset() {
+    _flash?.cancel();
+    final words = Scope.read(context).matchWords(only: widget.only);
+    _left = List.of(words);
+    _right = List.of(words)..shuffle(Random());
+    _matched.clear();
+    _wrongWords.clear();
+    _pickLeft = _pickRight = _badLeft = _badRight = null;
+    _mistakes = 0;
+    _elapsed = null;
+    _started = DateTime.now();
+  }
+
+  void _tapLeft(int id) {
+    if (_matched.contains(id) || _badLeft != null) return;
+    if (_pickRight != null) return _check(id, _pickRight!);
+    setState(() => _pickLeft = _pickLeft == id ? null : id);
+  }
+
+  void _tapRight(int id) {
+    if (_matched.contains(id) || _badLeft != null) return;
+    if (_pickLeft != null) return _check(_pickLeft!, id);
+    setState(() => _pickRight = _pickRight == id ? null : id);
+  }
+
+  void _check(int leftId, int rightId) {
+    final s = Scope.read(context);
+    if (leftId == rightId) {
+      buzz(s);
+      setState(() {
+        _matched.add(leftId);
+        _pickLeft = _pickRight = null;
+        if (_matched.length == _left.length) {
+          _elapsed = DateTime.now().difference(_started);
+          buzz(s, strong: true);
+        }
+      });
+      return;
+    }
+    buzz(s, strong: true);
+    setState(() {
+      _mistakes++;
+      _wrongWords.add(leftId);
+      _badLeft = leftId;
+      _badRight = rightId;
+      _pickLeft = _pickRight = null;
+    });
+    _flash?.cancel();
+    _flash = Timer(const Duration(milliseconds: 450), () {
+      if (mounted) setState(() => _badLeft = _badRight = null);
+    });
+  }
+
+  void _studyWrong() {
+    final nav = Navigator.of(context)..pop();
+    final ids = _wrongWords.toList();
+    WidgetsBinding.instance.addPostFrameCallback((_) => openRound(nav.context, only: ids));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ice = Ice.of(context), finished = _left.isNotEmpty && _matched.length == _left.length;
+    return ColoredBox(
+      color: ice.bg,
+      child: Stack(children: [
+        const Positioned.fill(child: IceBackground()),
+        if (finished && _mistakes == 0) const Positioned.fill(child: Celebration()),
+        Positioned.fill(
+          child: SlideSwitch(
+            index: finished ? 1 : 0,
+            axis: Axis.vertical,
+            child: _left.isEmpty
+                ? SubPage(title: widget.title ?? 'Eşleştirme', children: [
+                    Text('Eşleştirme için en az iki farklı kelime gerekir.', style: T.body.on(ice.ink2)),
+                  ])
+                : finished
+                    ? _result(context)
+                    : _board(context),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  Widget _board(BuildContext context) {
+    final ice = Ice.of(context), safe = MediaQuery.paddingOf(context);
+    Widget tile({required Word w, required String text, required bool english, required bool done, required bool active, required bool bad, required VoidCallback onTap}) {
+      const white = Color(0xFFFFFFFF);
+      final bg = done
+          ? ice.soft
+          : bad
+              ? Ice.danger
+              : active
+                  ? Ice.button
+                  : ice.card;
+      final fg = bad || active ? white : done ? ice.tint : ice.ink;
+      return Tap(
+        onTap: done ? null : onTap,
+        selected: active,
+        radius: 20,
+        child: AnimatedContainer(
+          duration: Duration(milliseconds: still(context) ? 0 : 180),
+          constraints: const BoxConstraints(minHeight: 62),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: active ? Ice.button : bad ? Ice.danger : ice.edge, width: active || bad ? 1.5 : .75),
+          ),
+          alignment: Alignment.centerLeft,
+          child: Row(spacing: 8, children: [
+            Expanded(child: Text(text, locale: english ? const Locale('en', 'GB') : null, style: (english ? T.headline : T.sub).on(fg))),
+            if (done) Icon(CupertinoIcons.checkmark_alt, size: 18, color: ice.tint, semanticLabel: 'eşleşti'),
+          ]),
+        ),
+      );
+    }
+
+    return Sides(
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 720),
+          child: Column(children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(20, safe.top + 14, 20, 12),
+              child: Row(spacing: 14, children: [
+                RoundGlass(icon: CupertinoIcons.xmark, label: 'Oyunu kapat', onTap: () => Navigator.of(context).maybePop()),
+                Expanded(flex: 4, child: ProgressBar(value: _matched.length / _left.length, label: '${_left.length} eşten ${_matched.length} tanesi tamam')),
+                Flexible(child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, child: Text('${_matched.length} / ${_left.length}', style: T.sub.bold.on(ice.ink2))))),
+              ]),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Row(children: [
+                Expanded(child: Text(widget.title ?? 'Eşleştirme oyunu', style: T.headline.on(ice.ink))),
+                Text(_mistakes == 0 ? 'Hatasız' : '$_mistakes hata', style: T.sub.bold.on(_mistakes == 0 ? ice.ink2 : ice.no)),
+              ]),
+            ),
+            const SizedBox(height: 10),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(20, 6, 20, safe.bottom + 24),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 12, children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 10, children: [
+                      for (final w in _left)
+                        tile(w: w, text: w.lemma, english: true, done: _matched.contains(w.id), active: _pickLeft == w.id, bad: _badLeft == w.id, onTap: () => _tapLeft(w.id)),
+                    ]),
+                  ),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 10, children: [
+                      for (final w in _right)
+                        tile(w: w, text: w.tr, english: false, done: _matched.contains(w.id), active: _pickRight == w.id, bad: _badRight == w.id, onTap: () => _tapRight(w.id)),
+                    ]),
+                  ),
+                ]),
+              ),
+            ),
+          ]),
+        ),
+      ),
+    );
+  }
+
+  Widget _result(BuildContext context) {
+    final ice = Ice.of(context), secs = max(1, _elapsed?.inSeconds ?? 1);
+    final history = <Answer>[for (final w in _left) (word: w, known: !_wrongWords.contains(w.id))];
+    final perfect = _mistakes == 0;
+    return Panes(
+      nav: false,
+      centered: true,
+      left: [
+        Center(
+          child: Semantics(
+            label: 'Eşleştirme tamamlandı, $secs saniye, $_mistakes hata',
+            excludeSemantics: true,
+            child: Ring(
+              value: perfect ? 1 : max(.2, (_left.length - _wrongWords.length) / _left.length),
+              size: 168,
+              stroke: 18,
+              child: FittedBox(fit: BoxFit.scaleDown, child: Text('$secs sn', style: T.large.on(ice.ink))),
+            ),
+          ),
+        ),
+        Semantics(header: true, child: Text(perfect ? 'Hatasız eşleşti' : 'Eşleştirme bitti', textAlign: TextAlign.center, style: T.large.on(ice.ink))),
+        Text(perfect ? 'Hepsini tek seferde eşleştirdin.' : 'Tekrar planını değiştirmez. Takıldıklarını kartlarla çalışabilirsin.', textAlign: TextAlign.center, style: T.body.on(ice.ink2)),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(child: Metric('${_left.length}', 'çift')),
+          Expanded(child: Metric('$_mistakes', 'hata')),
+          Expanded(child: Metric('${secs}s', 'süre')),
+        ]),
+        PrimaryButton('Tekrar Oyna', onTap: () => setState(_reset)),
+        if (_wrongWords.isNotEmpty) LinkButton('Takıldıklarımı kartla çalış', onTap: _studyWrong),
+        LinkButton('Bitti', onTap: () => Navigator.of(context).pop()),
+      ],
+      right: [
+        HistoryCard(history, limit: history.length, missed: 'Karıştı'),
+      ],
+    );
+  }
+}

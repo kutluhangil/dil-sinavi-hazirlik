@@ -20,7 +20,7 @@ typedef Placement = ({List<Question> questions, List<List<int>> bands});
 
 /// The app's single source of truth: settings, words, progress.
 class Store extends ChangeNotifier {
-  Store({required this.db, required this.book, required this.cloud, required this.shop, required this.reminders, required this.speech, required this.files, DateTime Function()? clock})
+  Store({required this.db, required this.book, required this.cloud, required this.shop, required this.reminders, required this.speech, required this.files, this.homeWidget, DateTime Function()? clock})
       : now = clock ?? DateTime.now {
     _loadPremiumDecks(_readSettings());
     _load();
@@ -37,7 +37,9 @@ class Store extends ChangeNotifier {
     reminder = int.tryParse(s['reminder'] ?? '');
     haptics = s['haptics'] != '0';
     inLeague = s['in_league'] != '0';
+    aiConsent = s['ai_consent'] == '1';
     rounds = int.tryParse(s['rounds'] ?? '') ?? 0;
+    finishedRounds = int.tryParse(s['finished_rounds'] ?? '') ?? 0;
     name = s['name'];
     avatar = int.tryParse(s['avatar'] ?? '') ?? 0;
     perfect = s['perfect'] == '1';
@@ -54,12 +56,13 @@ class Store extends ChangeNotifier {
   final Reminders reminders;
   final Speech speech;
   final Files files;
+  final HomeWidget? homeWidget;
   final DateTime Function() now;
 
-  late bool onboarded, haptics, inLeague;
+  late bool onboarded, haptics, inLeague, aiConsent;
   late Exam exam;
   DateTime? examDate;
-  late int goal, rounds;
+  late int goal, rounds, finishedRounds;
 
   /// Shown on the profile only; never leaves the phone except in the user's own backup.
   String? name;
@@ -80,6 +83,8 @@ class Store extends ChangeNotifier {
   late Map<int, CardRow> cards;
   late Set<int> favourites;
   late Map<int, DayRow> days;
+  late List<WordListRow> customLists;
+  final Map<int, String> _aiNotes = {};
   String? syncError;
   bool syncing = false;
 
@@ -93,6 +98,7 @@ class Store extends ChangeNotifier {
     cards = db.cards();
     favourites = db.favourites();
     days = db.days();
+    customLists = db.lists();
   }
 
   @override
@@ -139,6 +145,84 @@ class Store extends ChangeNotifier {
   void setInLeague(bool on) {
     _save(() => inLeague = on, 'in_league', on ? '1' : '0');
     syncNow();
+  }
+
+  void setAiConsent(bool on) {
+    _save(() => aiConsent = on, 'ai_consent', on ? '1' : '0');
+    syncNow();
+  }
+
+  Future<void> refreshWidget() async {
+    final w = homeWidget;
+    if (w == null || order.isEmpty) return;
+    final d = dailyWord;
+    await w.update(done: doneToday, goal: target, streak: currentStreak, word: d.lemma, meaning: d.tr);
+  }
+
+  // ---------- Custom lists ----------
+  int createList(String raw) {
+    final clean = raw.trim();
+    if (clean.isEmpty) throw const AppError('Liste adı boş olamaz.');
+    final name = clean.length > 40 ? clean.substring(0, 40) : clean;
+    final id = db.createList(name, now().toUtc());
+    customLists = db.lists();
+    notifyListeners();
+    return id;
+  }
+
+  void renameList(int id, String raw) {
+    final clean = raw.trim();
+    if (clean.isEmpty) return;
+    db.renameList(id, clean.length > 40 ? clean.substring(0, 40) : clean);
+    customLists = db.lists();
+    notifyListeners();
+  }
+
+  void deleteList(int id) {
+    db.deleteList(id);
+    customLists = db.lists();
+    notifyListeners();
+  }
+
+  void toggleListWord(int listId, int wordId, {bool? on}) {
+    final current = customLists.where((l) => l.id == listId).firstOrNull;
+    if (current == null) return;
+    final next = on ?? !current.wordIds.contains(wordId);
+    db.setListWord(listId, wordId, next);
+    customLists = db.lists();
+    notifyListeners();
+  }
+
+  // ---------- Matching game ----------
+  static const matchSize = 6;
+
+  /// Picks up to [count] words with distinct meanings for a matching board. Changes no FSRS schedule.
+  List<Word> matchWords({List<int>? only, int count = matchSize}) {
+    final pool = only != null
+        ? [for (final id in only) if (book.words.containsKey(id)) book.words[id]!]
+        : cards.length >= count
+            ? [for (final id in cards.keys) if (book.words.containsKey(id)) book.words[id]!]
+            : [for (final id in order.take(60)) if (book.words.containsKey(id)) book.words[id]!];
+    pool.shuffle(_random);
+    final out = <Word>[], usedTr = <String>{};
+    for (final w in pool) {
+      if (usedTr.add(w.tr)) out.add(w);
+      if (out.length == count) break;
+    }
+    return out;
+  }
+
+  // ---------- AI explanation ----------
+  String? cachedAiNote(int wordId) => _aiNotes[wordId];
+
+  Future<String> explainWord(int wordId) async {
+    if (_aiNotes.containsKey(wordId)) return _aiNotes[wordId]!;
+    if (!aiConsent) throw const AppError('Önce yapay zekâ açıklaması iznini onaylamalısın.');
+    if (!cloud.signedIn) throw const AppError('Yapay zekâ açıklaması için giriş yapmalısın.');
+    final text = await cloud.explainWord(wordId);
+    _aiNotes[wordId] = text;
+    notifyListeners();
+    return text;
   }
 
   void setProfile(String text, int picture) {
@@ -255,14 +339,19 @@ class Store extends ChangeNotifier {
   }
 
   /// Called when a round ends or is closed.
-  void endRound() {
+  void endRound({bool completed = false}) {
     final day = today;
     if (db.wordsOn(day).isNotEmpty) _saveDay(day, finished: queue().isEmpty);
     _last = null;
     rounds++;
     db.set('rounds', '$rounds');
+    if (completed) {
+      finishedRounds++;
+      db.set('finished_rounds', '$finishedRounds');
+    }
     notifyListeners();
     planReminders();
+    refreshWidget();
     syncNow();
   }
 
@@ -336,8 +425,10 @@ class Store extends ChangeNotifier {
 
   Map<int, int> _weak() {
     final out = {for (final e in db.misses(now().subtract(const Duration(days: 30))).entries) if (book.words.containsKey(e.key)) e.key: e.value};
-    for (final c in cards.values) {
-      if (c.difficulty >= 8 && c.lapses >= 3 && !c.lasting && book.words.containsKey(c.wordId)) out.putIfAbsent(c.wordId, () => c.lapses);
+    final hard = [for (final c in cards.values) if (c.difficulty >= 8 && c.lapses >= 3 && !c.lasting && book.words.containsKey(c.wordId)) c]
+      ..sort((a, b) => a.wordId.compareTo(b.wordId));
+    for (final c in hard) {
+      out.putIfAbsent(c.wordId, () => c.lapses);
     }
     return out;
   }
@@ -445,7 +536,7 @@ class Store extends ChangeNotifier {
     if (!cloud.signedIn || syncing) return false;
     syncing = true;
     try {
-      await cloud.sync(db, (exam: exam, examDate: examDate, goal: goal, inLeague: inLeague), now: now());
+      await cloud.sync(db, (exam: exam, examDate: examDate, goal: goal, inLeague: inLeague, aiConsent: aiConsent), now: now());
       _load();
       syncError = null;
       return true;
@@ -472,13 +563,15 @@ class Store extends ChangeNotifier {
 
   void _erase() {
     db.eraseProgress();
-    for (final k in ['account', 'pulled_at', 'rounds', 'name', 'avatar', 'later', 'perfect']) {
+    for (final k in ['account', 'pulled_at', 'rounds', 'finished_rounds', 'name', 'avatar', 'later', 'perfect', 'ai_consent']) {
       db.set(k, null);
     }
+    _aiNotes.clear();
     _readSettings();
     _last = null;
     _load();
     planReminders();
+    refreshWidget();
     notifyListeners();
   }
 
@@ -488,11 +581,17 @@ class Store extends ChangeNotifier {
   /// Puts [b] in place of everything on this phone.
   void restore(Backup b) {
     db.restore(
-        settings: {for (final k in Backup.settingKeys) k: b.settings[k], 'onboarded': '1'}, cards: b.cards, events: b.events, favourites: b.favourites, days: b.days);
+        settings: {for (final k in Backup.settingKeys) k: b.settings[k], 'onboarded': '1'},
+        cards: b.cards,
+        events: b.events,
+        favourites: b.favourites,
+        days: b.days,
+        lists: b.lists);
     _readSettings();
     _last = null;
     _load();
     planReminders();
+    refreshWidget();
     notifyListeners();
   }
 }

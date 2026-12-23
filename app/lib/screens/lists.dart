@@ -1,0 +1,213 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons, CupertinoTextField;
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+import '../data/db.dart';
+import '../ui/parts.dart';
+import '../ui/theme.dart';
+import 'exam.dart';
+import 'open.dart';
+
+/// User-created word lists, stored on device and included in local backups.
+class ListsPage extends StatelessWidget {
+  const ListsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Scope.of(context), ice = Ice.of(context), lists = s.customLists;
+    return SubPage(
+      title: 'Listelerim',
+      footer: PrimaryButton('Yeni Liste', onTap: () => createListSheet(context)),
+      children: [
+        if (lists.isEmpty)
+          Frost(
+            padding: const EdgeInsets.all(20),
+            child: Text('Kendi kelime listelerini oluştur. Herhangi bir kelimenin sayfasından listene ekleyip kartla veya eşleştirme oyunuyla çalışabilirsin.', style: T.body.on(ice.ink2)),
+          )
+        else
+          Frost(
+            child: Column(children: [
+              for (final l in lists)
+                ListRow(
+                  leading: const IconTile(CupertinoIcons.folder_fill, Ice.button),
+                  title: l.name,
+                  subtitle: l.wordIds.isEmpty ? 'Boş liste' : '${thousands(l.wordIds.length)} kelime',
+                  last: l == lists.last,
+                  onTap: () => push(context, ListDetailPage(l.id)),
+                ),
+            ]),
+          ),
+      ],
+    );
+  }
+}
+
+class ListDetailPage extends StatelessWidget {
+  const ListDetailPage(this.listId, {super.key});
+  final int listId;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = Scope.of(context), ice = Ice.of(context);
+    final list = s.customLists.where((l) => l.id == listId).firstOrNull;
+    if (list == null) {
+      return SubPage(title: 'Liste', children: [Text('Liste bulunamadı.', style: T.body.on(ice.ink2))]);
+    }
+    final words = [for (final id in list.wordIds) if (s.book.words.containsKey(id)) s.book.words[id]!];
+    return SubPage(
+      title: list.name,
+      footer: words.isEmpty
+          ? null
+          : Column(mainAxisSize: MainAxisSize.min, children: [
+              PrimaryButton('Kartlarla Çalış', onTap: () => openRound(context, only: [for (final w in words) w.id])),
+              if (words.length >= 2) LinkButton('Eşleştirme oyunu', onTap: () => openMatch(context, only: [for (final w in words) w.id], title: list.name)),
+            ]),
+      children: [
+        Frost(
+          child: Column(children: [
+            ListRow(title: 'Adını değiştir', leading: const IconTile(CupertinoIcons.pencil, Color(0xFF4A5BC0)), onTap: () => _rename(context, list)),
+            ListRow(title: 'Listeyi sil', leading: const IconTile(CupertinoIcons.trash_fill, Ice.danger), last: true, onTap: () => _delete(context, list)),
+          ]),
+        ),
+        if (words.isEmpty)
+          Frost(
+            padding: const EdgeInsets.all(20),
+            child: Text('Bu listede henüz kelime yok. Kelimelerim bölümünden bir kelime açıp Listeye ekle\'ye dokun.', style: T.body.on(ice.ink2)),
+          )
+        else
+          Frost(
+            child: Column(children: [
+              for (final w in words)
+                ListRow(
+                  title: w.lemma,
+                  english: true,
+                  titleBold: true,
+                  subtitle: w.tr,
+                  last: w == words.last,
+                  trailing: Tap(
+                    onTap: () => s.toggleListWord(list.id, w.id, on: false),
+                    label: '${w.lemma} kelimesini listeden çıkar',
+                    radius: 18,
+                    child: SizedBox.square(dimension: 44, child: Icon(CupertinoIcons.minus_circle, size: 20, color: ice.ink2)),
+                  ),
+                  onTap: () => openWord(context, w.id),
+                ),
+            ]),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _rename(BuildContext context, WordListRow list) async {
+    final name = await _nameSheet(context, title: 'Liste adını değiştir', initial: list.name, cta: 'Kaydet');
+    if (name != null && context.mounted) Scope.read(context).renameList(list.id, name);
+  }
+
+  Future<void> _delete(BuildContext context, WordListRow list) async {
+    final ok = await sheet<bool>(
+      context,
+      title: 'Liste silinsin mi?',
+      child: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [
+        Text('${list.name} silinir. Kelime ilerlemen ve tekrarların etkilenmez.', style: T.body.on(Ice.of(c).ink2)),
+        const SizedBox(height: 8),
+        PrimaryButton('Vazgeç', onTap: () => Navigator.of(c).pop(false)),
+        LinkButton('Listeyi sil', danger: true, onTap: () => Navigator.of(c).pop(true)),
+      ]),
+    );
+    if ((ok ?? false) && context.mounted) {
+      Scope.read(context).deleteList(list.id);
+      Navigator.of(context).pop();
+    }
+  }
+}
+
+Future<int?> createListSheet(BuildContext context) async {
+  final name = await _nameSheet(context, title: 'Yeni liste', initial: '', cta: 'Oluştur');
+  if (name == null || !context.mounted) return null;
+  return Scope.read(context).createList(name);
+}
+
+Future<String?> _nameSheet(BuildContext context, {required String title, required String initial, required String cta}) => sheet<String>(
+      context,
+      title: title,
+      child: (c) => _NameForm(initial: initial, cta: cta),
+    );
+
+class _NameForm extends StatefulWidget {
+  const _NameForm({required this.initial, required this.cta});
+  final String initial, cta;
+  @override
+  State<_NameForm> createState() => _NameFormState();
+}
+
+class _NameFormState extends State<_NameForm> {
+  late final _c = TextEditingController(text: widget.initial);
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final text = _c.text.trim();
+    if (text.isEmpty) return;
+    Navigator.of(context).pop(text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ice = Ice.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 14, children: [
+      CupertinoTextField(
+        controller: _c,
+        placeholder: 'Örn. Sınav haftası',
+        autofocus: true,
+        style: T.body.on(ice.ink),
+        placeholderStyle: T.body.on(ice.ink2),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        decoration: BoxDecoration(color: ice.card, borderRadius: BorderRadius.circular(26), border: Border.all(color: ice.edge)),
+        textCapitalization: TextCapitalization.sentences,
+        textInputAction: TextInputAction.done,
+        inputFormatters: [LengthLimitingTextInputFormatter(40)],
+        onSubmitted: (_) => _submit(),
+      ),
+      PrimaryButton(widget.cta, onTap: _submit),
+    ]);
+  }
+}
+
+/// Sheet for adding/removing [wordId] across the user's custom lists.
+Future<void> pickListsSheet(BuildContext context, int wordId) => sheet<void>(
+      context,
+      title: 'Listeler',
+      child: (c) {
+        final s = Scope.of(c), ice = Ice.of(c), lists = s.customLists;
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 14, children: [
+          if (lists.isEmpty)
+            Text('Henüz listen yok. Aşağıdan yeni bir liste oluşturabilirsin.', style: T.sub.on(ice.ink2))
+          else
+            ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: ColoredBox(
+                color: ice.fill,
+                child: Column(children: [
+                  for (final l in lists)
+                    ListRow(
+                      title: l.name,
+                      subtitle: '${l.wordIds.length} kelime',
+                      selected: l.wordIds.contains(wordId),
+                      chevron: false,
+                      last: l == lists.last,
+                      trailing: Icon(l.wordIds.contains(wordId) ? CupertinoIcons.checkmark_circle_fill : CupertinoIcons.circle, size: 24, color: l.wordIds.contains(wordId) ? ice.tint : ice.ink3),
+                      onTap: () => s.toggleListWord(l.id, wordId),
+                    ),
+                ]),
+              ),
+            ),
+          PrimaryButton('Yeni Liste Oluştur', onTap: () async {
+            final id = await createListSheet(c);
+            if (id != null && c.mounted) Scope.read(c).toggleListWord(id, wordId, on: true);
+          }),
+        ]);
+      },
+    );

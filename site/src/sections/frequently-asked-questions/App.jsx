@@ -4,15 +4,17 @@ const questions = [
   'Dil Sınavı Hazırlık ücretsiz mi?',
   'İnternet olmadan çevrimdışı çalışabilir miyim?',
   'Hangi sınav setleri ve kaç kelime bulunuyor?',
+  'Kelimeler gerçekten sınavlarda çıkmış mı?',
   'FSRS akıllı tekrar algoritması nasıl çalışır?',
   'Verilerim güvende mi, hesabımı silebilir miyim?',
 ];
 
 const answers = [
   <>Evet, temel kelime kartları, FSRS akıllı tekrar, eşleştirme oyunu, 10 soruluk sınav provası, başarımlar ve 3D arka planlar reklamsız olarak sunulur. Detaylar için <a href="/destek.html">Yardım &amp; Destek</a> sayfamıza göz atabilirsin.</>,
-  <>Evet. Uygulama çevrimdışı öncelikli tasarlandı; 1.900 akademik kelime, telaffuzlar, sınav provaları ve tüm ilerlemen internet bağlantısı olmadan cihazında sorunsuz çalışır.</>,
-  <>Uygulamada YDS, YÖKDİL Sağlık, YÖKDİL Fen, YÖKDİL Sosyal, e-TEP, TOEFL iBT, PTE Academic ve IELTS Academic olmak üzere 8 farklı sınav seti ve toplam 1.900 akademik kelime yer alır. Kaynak listesi <a href="/kaynaklar.html">Kaynaklar</a> sayfasında paylaşılmıştır.</>,
-  <>FSRS v4.5 (Free Spaced Repetition Scheduler), her kelimeye verdiğin yanıta göre kişisel hafıza kararlılığını hesaplar. Bildiğin kelimeleri giderek uzayan aralıklarda, zorlandıklarını ise unutmadan hemen önce karşına getirir.</>,
+  <>Evet. Uygulama çevrimdışı öncelikli tasarlandı; 3.900 kelime, telaffuzlar, sınav provaları ve tüm ilerlemen internet bağlantısı olmadan cihazında sorunsuz çalışır.</>,
+  <>Uygulamada YDS, YÖKDİL Sağlık, YÖKDİL Fen, YÖKDİL Sosyal, e-TEP, TOEFL iBT, PTE Academic ve IELTS Academic olmak üzere 8 farklı sınav seti ve toplam 3.900 kelime yer alır.</>,
+  <>3.000’den fazlası evet: 2018–2026 arasındaki 28 YDS ve YDT sınavında geçtiler. “Çıkmış soru · YDS 2021/2” etiketi, kelimenin o dönem bir kelime sorusunun doğru cevabı olduğunu gösterir. TOEFL, IELTS, PTE ve e-TEP geçmiş sorularını yayımlamadığı için bu sınavlara özel etiket yok. Soruların metni uygulamada bulunmaz; örnek cümleler özgündür. Ayrıntı: <a href="/kaynaklar.html">Kaynaklar</a>.</>,
+  <>FSRS-6 (Free Spaced Repetition Scheduler), her kelimeye verdiğin yanıta göre kişisel hafıza kararlılığını hesaplar. Bildiğin kelimeleri giderek uzayan aralıklarda, zorlandıklarını ise unutmadan hemen önce karşına getirir.</>,
   <>Evet. Reklam ve üçüncü parti izleme bulunmaz. İlerlemeni istediğin an JSON olarak yedekleyebilir veya uygulama ayarlarından tek dokunuşla hesabını ve tüm verilerini kalıcı olarak silebilirsin. Ayrıntılar <a href="/gizlilik.html">Gizlilik Politikası</a>’nda.</>,
 ];
 

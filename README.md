@@ -4,10 +4,12 @@
 
 <p>
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.4%20%2B%20Dart%203.14-1e6ef4?style=for-the-badge&labelColor=0a111c">
-  <img alt="Words" src="https://img.shields.io/badge/words-1%2C900%20across%208%20exams-5cb8ff?style=for-the-badge&labelColor=0a111c">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-117%20Flutter%20%2B%20RLS-94c0f5?style=for-the-badge&labelColor=0a111c">
+  <img alt="Words" src="https://img.shields.io/badge/words-3%2C900%20%C2%B7%203%2C000%2B%20from%20real%20exams-5cb8ff?style=for-the-badge&labelColor=0a111c">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-143%20Flutter%20%2B%20RLS-94c0f5?style=for-the-badge&labelColor=0a111c">
   <img alt="Privacy" src="https://img.shields.io/badge/mode-offline%20first-1e6ef4?style=for-the-badge&labelColor=0a111c">
 </p>
+
+<p><a href="https://dil-sinavi.kutluhangil.dev"><b>dil-sinavi.kutluhangil.dev</b></a></p>
 
 <p><em>"I swiped right on 200 words last week — why do I blank on them in the exam?"<br>
 An offline-first academic English trainer for YDS, YÖKDİL, e-TEP, TOEFL iBT, PTE Academic and IELTS that pairs FSRS spaced repetition with adaptive quick checks.</em></p>
@@ -42,7 +44,10 @@ Layout splits by window width (`>= 840 dp`) and live display hinge bounds (`Medi
 
 | Feature | Detail |
 |---|---|
-| **1,900 academic words** | Dedicated decks for `akademik` (600), `saglik` (300), `yds` (304), `uluslararasi` (434 for TOEFL/PTE/IELTS), plus `fen` (150) and `sosyal` (150) premium sets. |
+| **3,920 bundled words** | Overlapping decks: `cikmis` (3,096 past-exam words), `akademik` (600), `saglik` (300), `yds` (308), `uluslararasi` (434 for TOEFL/PTE/IELTS); `fen` and `sosyal` hold 300 premium words, 15 of them also free (4,205 in total). |
+| **Past-exam labels** | A card says in how many of 28 YDS/YDT papers (2018–2026) the word appeared, or the YDS session where it was the right answer (`Çıkmış soru · YDS 2021/2`). YDS and e-TEP start with those words. |
+| **Falling words** | Learned words drop onto the Profile header and the intro, pile up, slide when the phone tilts and jump when it is shaken (own 2D physics in `lib/logic/physics.dart`). |
+| **Look** | 10 drawn backgrounds with parallax and blur, light and dark, and 10 switchable app icons. |
 | **8 exam tracks & pacing** | Supports YDS, YÖKDİL Sağlık/Fen/Sosyal, e-TEP, TOEFL iBT, PTE Academic, and IELTS; estimates reachable vocabulary by exam date and switches the final 14 days to review-only. |
 | **FSRS spaced repetition** | Runs locally on device (`fsrs: ^2.0.1`) with 0.90 target retention; due cards always precede new words, and unknown words return tomorrow. |
 | **Adaptive quick checks** | Every 4th "I know" swipe triggers a 3-choice check (meaning or synonym), scaling to 1-in-8 above 90% accuracy or 1-in-2 below 70%. |
@@ -104,17 +109,17 @@ flowchart LR
 
 | Suite | Command | What it verifies |
 |---|---|---|
-| **Flutter unit, widget & layout** | `cd app && flutter test --exclude-tags shots` | **117 tests**: FSRS, XP/combo/streak/pace simulations, 2-year SQLite speed, backups, custom lists, matching game, friends, AI consent, 29 device/notch/foldable shapes, 200% text, contrast, semantics. |
+| **Flutter unit, widget & layout** | `cd app && flutter test --exclude-tags shots` | **143 tests**: FSRS, XP/combo/streak/pace simulations, 2-year SQLite speed, backups, custom lists, matching game, friends, AI consent, 29 device/notch/foldable shapes, 200% text, contrast, semantics. |
 | **On-device integration** | `cd app && flutter test integration_test -d <DEVICE>` | Real SQLite + full onboarding → 10-card round → all tabs → 10-question practice run on iPhone 18 Pro simulator and Android 7/15 CI emulators. |
 | **Database, billing & AI security** | `cd supabase/tests && npm test` | PGlite RLS attack suite across `0001`–`0003` migrations (XP anti-cheat, cohort promotion, friends isolation, cascade delete), RevenueCat webhook HMAC/replay tests, and `ai-explain` sanitizer/quota tests. |
-| **Content & legal gates** | `python3 content/build.py` · `python3 web/build.py` | Validates all 1,900 word rows (IPA, lengths, sentence stems, duplicates), generates `words.json` + `seed.sql`, and builds static legal HTML pages (`--release` blocks unreviewed drafts). |
+| **Content & legal gates** | `python3 content/build.py` · `python3 web/build.py` | Validates all 4,205 word rows (IPA, lengths, sentence stems, duplicates), generates `words.json` + `seed.sql`, and builds static legal HTML pages (`--release` blocks unreviewed drafts). |
 | **Design & release gate** | `python3 design/build.py && node design/check.js` · `./app/tool/release.sh` | Verifies 38 design artboards, Store icon non-alpha PNG, secret scan, Android `.aab` (16 KB ELF alignment), and iOS release build. |
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
 ## Türkçe özet
 
-**Dil Sınavı Hazırlık**, YDS, YÖKDİL (Sağlık/Fen/Sosyal), e-TEP, TOEFL iBT, PTE Academic ve IELTS adayları için geliştirilmiş, çevrimdışı çalışan bir Flutter (iOS, Android ve katlanır telefon) kelime öğrenme uygulamasıdır. 1.900 akademik kelimeyi FSRS aralıklı tekrar motoruyla planlar; "biliyorum" kaydırmalarını uyarlanabilir hızlı kontrolle sınar ve boşluk doldurma/yakın anlam provası, 20 soruluk seviye testi, eşleştirme oyunu, kişisel listeler ve ana ekran widget desteği sunar. Varsayılan derlemede hesap, reklam veya izleme olmadan tamamen cihazda çalışır; istenirse Supabase + RevenueCat anahtarlarıyla lig, davet kodlu arkadaşlar, yedek eşitleme ve açık onaylı yapay zekâ ipuçları açılabilir.
+**Dil Sınavı Hazırlık**, YDS, YÖKDİL (Sağlık/Fen/Sosyal), e-TEP, TOEFL iBT, PTE Academic ve IELTS adayları için geliştirilmiş, çevrimdışı çalışan bir Flutter (iOS, Android ve katlanır telefon) kelime öğrenme uygulamasıdır. 3.900 kelimeyi (3.000'den fazlası 2018–2026 YDS ve YDT sınavlarında geçti; kartta etiketi yazar) FSRS aralıklı tekrar motoruyla planlar; "biliyorum" kaydırmalarını uyarlanabilir hızlı kontrolle sınar ve boşluk doldurma/yakın anlam provası, 20 soruluk seviye testi, eşleştirme oyunu, kişisel listeler ve ana ekran widget desteği sunar. Varsayılan derlemede hesap, reklam veya izleme olmadan tamamen cihazda çalışır; istenirse Supabase + RevenueCat anahtarlarıyla lig, davet kodlu arkadaşlar, yedek eşitleme ve açık onaylı yapay zekâ ipuçları açılabilir.
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
@@ -126,7 +131,7 @@ Requires Flutter `3.50.4` (Dart `3.14`), Python 3, and Node 24.
 # Run the app locally (offline mode — no server keys required)
 cd app && flutter pub get && flutter run
 
-# Run all 117 unit, widget and 29-device layout tests
+# Run all 143 unit, widget and 29-device layout tests
 cd app && flutter analyze && flutter test --exclude-tags shots
 
 # Rebuild word bundle & seeds, legal web pages, and run Postgres RLS + webhook + AI tests
@@ -151,12 +156,12 @@ dil-sinavi-hazirlik/
 ├── docs/                Research, release checklist, server phase guide, screenshots & media SVGs
 ├── store/               App Store & Google Play copy drafts, icon & feature graphic
 ├── supabase/            Postgres migrations (0001–0003), Edge Functions, PGlite security & k6 load tests
-└── web/                 Static legal & support page generator (GitHub Pages)
+└── web/                 Static legal & support page generator (into site/public)
 ```
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
 <div align="center">
   <a href="https://github.com/kutluhangil"><img src="docs/media/signature.svg" width="100%" alt="Built by kutluhangil"></a>
-  <sub>Status: code and automated tests complete; word sets await expert review and legal drafts await legal sign-off before store release. Banner progress numbers are illustrative. Exam names belong to their respective owners (ÖSYM, ETS, Pearson, British Council, IDP, Cambridge); this project is independent.</sub>
+  <sub>Past-exam counts derive from the <a href="https://github.com/Kayra0Z/ydt-kelime-listesi">EnglishAFL YDS/YDT word list</a> (CC BY-SA 4.0); <code>content/cikmis-sinavlar.tsv</code> is shared under the same licence. No exam question text is included.<br>Status: code and automated tests complete; word sets await expert review and legal drafts await legal sign-off before store release. Banner progress numbers are illustrative. Exam names belong to their respective owners (ÖSYM, ETS, Pearson, British Council, IDP, Cambridge); this project is independent.</sub>
 </div>

@@ -190,11 +190,22 @@ class _RoundScreenState extends State<RoundScreen> {
       if (undo || !_tight(context)) ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: undo
-            ? LinkButton(L.t(context, 'Son kartı geri al', 'Undo last card'), onTap: () {
-                s.undo();
-                setState(() => _undoVisible = false);
-              })
-            : Center(heightFactor: 1, child: Text(L.t(context, 'Sağa: biliyorum. Sola: bilmiyorum. Yukarı: favori.', 'Right: know. Left: don\'t know. Up: favourite.'), textAlign: TextAlign.center, style: T.note.on(ice.ink2))),
+            ? Frost(
+                radius: 24,
+                child: LinkButton(L.t(context, 'Son kartı geri al', 'Undo last card'), onTap: () {
+                  s.undo();
+                  setState(() => _undoVisible = false);
+                }),
+              )
+            : Center(
+                heightFactor: 1,
+                // On its own surface, because the drawing behind it can be busy here.
+                child: Frost(
+                  radius: 16,
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  child: Text(L.t(context, 'Sağa: biliyorum. Sola: bilmiyorum. Yukarı: favori.', 'Right: know. Left: don\'t know. Up: favourite.'), textAlign: TextAlign.center, style: T.note.on(ice.ink2)),
+                ),
+              ),
       ),
     ]);
   }
@@ -291,10 +302,10 @@ class SwipeCardState extends State<SwipeCard> with TickerProviderStateMixin {
     return Semantics(
       container: true,
       customSemanticsActions: {
-        const CustomSemanticsAction(label: 'Biliyorum'): () => throwTo(Way.know),
+        CustomSemanticsAction(label: L.t(context, 'Biliyorum', 'I know it')): () => throwTo(Way.know),
         const CustomSemanticsAction(label: 'Bilmiyorum'): () => throwTo(Way.unknown),
         const CustomSemanticsAction(label: 'Favoriye ekle'): () => throwTo(Way.favourite),
-        const CustomSemanticsAction(label: 'Çevir'): s.flip,
+        CustomSemanticsAction(label: L.t(context, 'Çevir', 'Flip')): s.flip,
         const CustomSemanticsAction(label: 'Dinle'): () => s.store.speech.say(w.lemma),
       },
       child: Focus(
@@ -320,7 +331,7 @@ class SwipeCardState extends State<SwipeCard> with TickerProviderStateMixin {
             ),
             child: RepaintBoundary(
               child: Stack(fit: StackFit.expand, children: [
-                FlipCard(key: ValueKey(w.id), word: w, flipped: s.flipped, onSay: () => s.store.speech.say(w.lemma)),
+                FlipCard(key: ValueKey(w.id), word: w, past: s.store.book.pastUse(w), flipped: s.flipped, onSay: () => s.store.speech.say(w.lemma)),
                 IgnorePointer(child: AnimatedBuilder(animation: _move, builder: (context, _) => _Marks(_x.value, _y.value))),
               ]),
             ),
@@ -361,8 +372,9 @@ class _Marks extends StatelessWidget {
 }
 
 class FlipCard extends StatefulWidget {
-  const FlipCard({super.key, required this.word, required this.flipped, required this.onSay});
+  const FlipCard({super.key, required this.word, this.past, required this.flipped, required this.onSay});
   final Word word;
+  final PastUse? past;
   final bool flipped;
   final VoidCallback onSay;
   @override
@@ -391,7 +403,7 @@ class _FlipCardState extends State<FlipCard> with SingleTickerProviderStateMixin
 
   @override
   Widget build(BuildContext context) {
-    final front = _Face(child: _Front(widget.word, widget.onSay)), back = _Face(child: WordBack(widget.word));
+    final front = _Face(child: _Front(widget.word, widget.past, widget.onSay)), back = _Face(child: WordBack(widget.word));
     return AnimatedBuilder(
       animation: _c,
       builder: (_, _) {
@@ -425,8 +437,9 @@ class _Face extends StatelessWidget {
 }
 
 class _Front extends StatelessWidget {
-  const _Front(this.word, this.onSay);
+  const _Front(this.word, this.past, this.onSay);
   final Word word;
+  final PastUse? past;
   final VoidCallback onSay;
   @override
   Widget build(BuildContext context) {
@@ -437,8 +450,29 @@ class _Front extends StatelessWidget {
       FittedBox(fit: BoxFit.scaleDown, child: Text(word.lemma, locale: const Locale('en', 'GB'), style: T.large.on(ice.ink).copyWith(fontSize: 48, height: 1.1, letterSpacing: -1.6))),
       const SizedBox(height: 8),
       Text(word.ipa, semanticsLabel: '', style: T.body.on(ice.ink2).copyWith(fontSize: 20, letterSpacing: 0)),
+      if (past case final p?) Padding(padding: const EdgeInsets.only(top: 12), child: PastBadge(p)),
       const SizedBox(height: 22),
       SayButton(onSay),
+    ]);
+  }
+}
+
+/// Small line under the word: it was in a real exam.
+class PastBadge extends StatelessWidget {
+  const PastBadge(this.past, {super.key});
+  final PastUse past;
+
+  @override
+  Widget build(BuildContext context) {
+    final ice = Ice.of(context), sessions = past.answers.reversed.take(2).join(', ');
+    return Row(mainAxisSize: MainAxisSize.min, spacing: 6, children: [
+      Icon(CupertinoIcons.checkmark_seal_fill, size: 15, color: ice.tint),
+      Flexible(
+        child: Text(
+          past.answers.isNotEmpty ? L.t(context, 'Çıkmış soru · YDS $sessions', 'Past question · YDS $sessions') : L.t(context, 'Çıkmış kelime · ${past.count} sınavda', 'Past exam word · in ${past.count} ${past.count == 1 ? 'exam' : 'exams'}'),
+          style: T.sub.bold.on(ice.tint),
+        ),
+      ),
     ]);
   }
 }
@@ -480,8 +514,8 @@ class WordBack extends StatelessWidget {
       const SizedBox(height: 6),
       Text(word.enTr, style: T.body.on(ice.ink2).copyWith(height: 1.35)),
       if (word.synonyms.isNotEmpty || word.antonyms.isNotEmpty) line(),
-      if (word.synonyms.isNotEmpty) related('Eş anlamlı', word.synonyms),
-      if (word.antonyms.isNotEmpty) related('Zıt anlamlı', word.antonyms),
+      if (word.synonyms.isNotEmpty) related(L.t(context, 'Eş anlamlı', 'Synonyms'), word.synonyms),
+      if (word.antonyms.isNotEmpty) related(L.t(context, 'Zıt anlamlı', 'Antonyms'), word.antonyms),
     ]);
   }
 }
@@ -533,16 +567,16 @@ class _QuickCheckState extends State<QuickCheck> {
               scopesRoute: true,
               namesRoute: true,
               explicitChildNodes: true,
-              label: 'Hızlı kontrol',
+              label: L.t(context, 'Hızlı kontrol', 'Quick check'),
               child: Glass(
                 radius: BorderRadius.circular(38),
                 color: ice.sheet,
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
                   child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    Semantics(header: true, child: Text(q.prompt, style: T.title.on(ice.ink))),
+                    Semantics(header: true, child: Text(L.prompt(context, q), style: T.title.on(ice.ink))),
                     const SizedBox(height: 4),
-                    Text(wrong ? 'Doğrusu: ${q.options[q.right]}. Bu kelime yarın yeniden gelecek.' : 'Bildiğini pekiştirmek için kısa bir kontrol.', style: T.sub.on(ice.ink2)),
+                    Text(wrong ? L.t(context, 'Doğrusu: ${q.options[q.right]}. Bu kelime yarın yeniden gelecek.', 'Answer: ${q.options[q.right]}. This word comes back tomorrow.') : L.t(context, 'Bildiğini pekiştirmek için kısa bir kontrol.', 'A short check to strengthen what you know.'), style: T.sub.on(ice.ink2)),
                     const SizedBox(height: 16),
                     OptionList(q, picked: picked, onPick: _pick),
                     if (wrong) ...[
@@ -551,7 +585,7 @@ class _QuickCheckState extends State<QuickCheck> {
                       const SizedBox(height: 2),
                       Text(w.enTr, style: T.sub.on(ice.ink2)),
                       const SizedBox(height: 16),
-                      PrimaryButton('Devam Et', onTap: s.closeCheck),
+                      PrimaryButton(L.t(context, 'Devam Et', 'Continue'), onTap: s.closeCheck),
                     ],
                   ]),
                 ),
@@ -567,21 +601,21 @@ class _QuickCheckState extends State<QuickCheck> {
 // ---------- After the round ----------
 
 class HistoryCard extends StatelessWidget {
-  const HistoryCard(this.history, {super.key, this.limit, this.missed = 'Tekrar'});
+  const HistoryCard(this.history, {super.key, this.limit, this.missed});
   final List<Answer> history;
   final int? limit;
-  final String missed;
+  final String? missed;
   @override
   Widget build(BuildContext context) {
     final ice = Ice.of(context), all = history.reversed.toList(), rows = limit == null ? all : all.take(limit!).toList();
     final list = [
       for (final (i, a) in rows.indexed)
-        ListRow(leading: Tick(a.known), title: a.word.lemma, english: true, titleBold: true, subtitle: a.word.tr, value: a.known ? null : missed, minHeight: 56, last: i == rows.length - 1),
+        ListRow(leading: Tick(a.known), title: a.word.lemma, english: true, titleBold: true, subtitle: a.word.tr, value: a.known ? null : missed ?? L.t(context, 'Tekrar', 'Again'), minHeight: 56, last: i == rows.length - 1),
     ];
     return Frost(
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Padding(padding: const EdgeInsets.fromLTRB(16, 18, 16, 6), child: Text('Bu turda', style: T.headline.on(ice.ink))),
-        if (rows.isEmpty) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 18), child: Text('Kaydırdığın kelimeler burada görünür.', style: T.sub.on(ice.ink2))),
+        Padding(padding: const EdgeInsets.fromLTRB(16, 18, 16, 6), child: Text(L.t(context, 'Bu turda', 'This round'), style: T.headline.on(ice.ink))),
+        if (rows.isEmpty) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 18), child: Text(L.t(context, 'Kaydırdığın kelimeler burada görünür.', 'The words you swipe appear here.'), style: T.sub.on(ice.ink2))),
         if (limit == null) Expanded(child: ListView(padding: EdgeInsets.zero, children: list)) else ...list,
       ]),
     );
@@ -597,8 +631,8 @@ class DoneScreen extends StatelessWidget {
     final s = Scope.of(context), ice = Ice.of(context), complete = s.doneForToday, streak = s.currentStreak;
     final missed = session.history.where((a) => !a.known).length;
     final text = [
-      if (complete && streak > 0) 'Serin $streak gün oldu.',
-      if (missed > 0) 'Bilmediklerin yarın yeniden gelecek.' else 'Hepsini bildin.',
+      if (complete && streak > 0) L.t(context, 'Serin $streak gün oldu.', 'Your streak is $streak days.'),
+      if (missed > 0) L.t(context, 'Bilmediklerin yarın yeniden gelecek.', 'The ones you missed come back tomorrow.') else L.t(context, 'Hepsini bildin.', 'You knew them all.'),
     ].join(' ');
     return Stack(children: [
       if (complete) const Positioned.fill(child: Celebration()),
@@ -657,11 +691,11 @@ class _AskReminderState extends State<_AskReminder> {
     return Frost(
       padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
       child: Column(children: [
-        Text(_note ?? 'Yarın 20.00\'de kısa bir hatırlatma ister misin? Günde en çok bir tane.', textAlign: TextAlign.center, style: T.sub.on(ice.ink)),
+        Text(_note ?? L.t(context, 'Yarın 20.00\'de kısa bir hatırlatma ister misin? Günde en çok bir tane.', 'Would you like a short reminder at 20:00 tomorrow? One a day at most.'), textAlign: TextAlign.center, style: T.sub.on(ice.ink)),
         if (_note == null)
-          LinkButton('Hatırlat', onTap: () async {
+          LinkButton(L.t(context, 'Hatırlat', 'Remind me'), onTap: () async {
             final ok = await s.setReminder(20 * 60);
-            if (mounted) setState(() => _note = ok ? 'Tamam, yarın 20.00\'de.' : 'Bildirim izni kapalı. Ayarlardan açabilirsin.');
+            if (mounted) setState(() => _note = ok ? L.read(context, 'Tamam, yarın 20.00\'de.', 'Done, tomorrow at 20:00.') : L.read(context, 'Bildirim izni kapalı. Ayarlardan açabilirsin.', 'Notifications are off. You can allow them in Settings.'));
           }),
       ]),
     );

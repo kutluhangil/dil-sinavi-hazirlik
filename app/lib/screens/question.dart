@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart';
 
 import '../logic/questions.dart';
+import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 
@@ -19,7 +20,7 @@ class OptionList extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(24),
       child: ColoredBox(
-        color: ice.fill,
+        color: Frost.surface(context),
         child: Column(children: [
           for (final (i, text) in q.options.indexed)
             () {
@@ -39,7 +40,7 @@ class OptionList extends StatelessWidget {
                   ),
                   child: Row(children: [
                     Expanded(child: Text(text, locale: english, style: (ok || bad ? T.headline : T.body).on(ok || bad ? white : ice.ink))),
-                    if (ok || bad) Icon(ok ? CupertinoIcons.checkmark_alt : CupertinoIcons.xmark, size: 20, color: white, semanticLabel: ok ? 'doğru' : 'yanlış'),
+                    if (ok || bad) Icon(ok ? CupertinoIcons.checkmark_alt : CupertinoIcons.xmark, size: 20, color: white, semanticLabel: ok ? L.t(context, 'doğru', 'right') : L.t(context, 'yanlış', 'wrong')),
                   ]),
                 ),
               );
@@ -65,7 +66,7 @@ class GapSentence extends StatelessWidget {
         TextSpan(text: q.after),
       ]),
       locale: const Locale('en', 'GB'),
-      semanticsLabel: filled ? null : '${q.before} boşluk ${q.after}',
+      semanticsLabel: filled ? null : L.t(context, '${q.before} boşluk ${q.after}', '${q.before} blank ${q.after}'),
       style: style,
     );
   }

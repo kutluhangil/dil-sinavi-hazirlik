@@ -100,8 +100,8 @@ class _AppTourOverlayState extends State<AppTourOverlay> {
         title: L.t(context, 'Profilini ve rozetlerini keşfet', 'Make your profile yours'),
         body: L.t(
           context,
-          'Kapak görseli ve fotoğraf ekle, kişisel listeler oluştur, başarımları topla ve Ayarlar\'dan Türkçe / İngilizce dilini değiştir.',
-          'Add a cover banner and photo, build custom word lists, unlock animated achievements, and switch Turkish / English in Settings.',
+          'Bildiğin kelimelerin döküldüğünü izle, fotoğraf ekle, kişisel listeler oluştur, başarımları topla ve Ayarlar\'dan Türkçe / İngilizce dilini değiştir.',
+          'Watch the words you know rain down, add a photo, build custom word lists, unlock animated achievements, and switch Turkish / English in Settings.',
         ),
         align: Alignment.bottomCenter,
         mascot: MascotFloat.trophy,

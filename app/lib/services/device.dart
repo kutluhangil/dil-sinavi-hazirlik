@@ -54,13 +54,13 @@ class DeviceFiles implements Files {
         XTypeGroup(label: 'Yedek', extensions: ['json'], mimeTypes: ['application/json', 'text/plain', 'application/octet-stream'], uniformTypeIdentifiers: ['public.json', 'public.plain-text']),
       ]);
       if (f == null) return null;
-      if (await f.length() > _maxBytes) throw const AppError('Bu dosya bir yedek için çok büyük.');
+      if (await f.length() > _maxBytes) throw const AppError('Bu dosya bir yedek için çok büyük.', 'This file is too big for a backup.');
       return utf8.decode(await f.readAsBytes());
     } on AppError {
       rethrow;
     } catch (e) {
       debugPrint('file not readable: $e');
-      throw const AppError('Dosya okunamadı.');
+      throw const AppError('Dosya okunamadı.', 'The file could not be read.');
     }
   }
 
@@ -76,13 +76,13 @@ class DeviceFiles implements Files {
         ),
       ]);
       if (f == null) return null;
-      if (await f.length() > 8 * 1024 * 1024) throw const AppError('Görsel 8 MB\'dan küçük olmalı.');
+      if (await f.length() > 8 * 1024 * 1024) throw const AppError('Görsel 8 MB\'dan küçük olmalı.', 'The picture must be under 8 MB.');
       return await f.readAsBytes();
     } on AppError {
       rethrow;
     } catch (e) {
       debugPrint('image not readable: $e');
-      throw const AppError('Görsel açılamadı.');
+      throw const AppError('Görsel açılamadı.', 'The picture could not be opened.');
     }
   }
 }
@@ -116,19 +116,19 @@ class DeviceReminders implements Reminders {
   }
 
   @override
-  Future<void> schedule(List<DateTime> times) async {
+  Future<void> schedule(List<DateTime> times, {required bool english}) async {
     try {
       await _init();
       await _plugin.cancelAllPendingNotifications();
       for (final (i, t) in times.indexed) {
         await _plugin.zonedSchedule(
           id: i,
-          title: 'Bugünkü kelimelerin hazır',
-          body: 'Birkaç dakikada tamamlayabilirsin.',
+          title: english ? 'Your words for today are ready' : 'Bugünkü kelimelerin hazır',
+          body: english ? 'You can finish them in a few minutes.' : 'Birkaç dakikada tamamlayabilirsin.',
           scheduledDate: tz.TZDateTime(tz.local, t.year, t.month, t.day, t.hour, t.minute),
-          notificationDetails: const NotificationDetails(
-            android: AndroidNotificationDetails('daily', 'Günlük hatırlatma', channelDescription: 'Seçtiğin saatte günde en çok bir hatırlatma'),
-            iOS: DarwinNotificationDetails(),
+          notificationDetails: NotificationDetails(
+            android: AndroidNotificationDetails('daily', english ? 'Daily reminder' : 'Günlük hatırlatma', channelDescription: english ? 'At most one reminder a day, at the time you choose' : 'Seçtiğin saatte günde en çok bir hatırlatma'),
+            iOS: const DarwinNotificationDetails(),
           ),
           androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
         );
@@ -145,27 +145,19 @@ class DeviceHomeWidget implements HomeWidget {
 
   @override
   Future<void> update({
-    required int done,
-    required int goal,
-    required int streak,
-    required String word,
-    required String meaning,
-    String exam = 'YDS',
-    int lasting = 0,
-    int xp = 0,
-    String iconId = 'v1',
+    required List<WidgetDay> days,
+    required String exam,
+    required int lasting,
+    required String iconId,
+    required bool english,
   }) async {
     try {
       await _channel.invokeMethod<void>('update', {
-        'done': done,
-        'goal': goal,
-        'streak': streak,
-        'word': word,
-        'meaning': meaning,
+        'days': jsonEncode([for (final d in days) {'day': d.day, 'done': d.done, 'goal': d.goal, 'streak': d.streak, 'word': d.word, 'meaning': d.meaning}]),
         'exam': exam,
         'lasting': lasting,
-        'xp': xp,
         'iconId': iconId,
+        'english': english,
       });
     } on MissingPluginException {
       // Widget bridge not attached (e.g. desktop tests).

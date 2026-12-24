@@ -1,4 +1,4 @@
-"""Turns app/assets/legal/*.md into the public web pages in site/.
+"""Turns app/assets/legal/*.md into the public web pages in site/public/, which the site build copies as they are.
 
 python3 web/build.py            build drafts
 python3 web/build.py --release  fail while any placeholder or draft note is left
@@ -6,7 +6,7 @@ python3 web/build.py --release  fail while any placeholder or draft note is left
 import html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "site"
+OUT = ROOT / "site/public"
 APP = "Dil Sınavı Hazırlık"
 # aydinlatma.md joins when accounts open (PLAN.md, server phase).
 PAGES = {"gizlilik": "gizlilik", "kosullar": "kosullar", "kaynaklar": "kaynaklar", "destek": "destek"}
@@ -50,5 +50,4 @@ links = "".join(f'<a href="{PAGES[n]}.html">{t}</a>' for n, t in titles.items())
 OUT.mkdir(exist_ok=True)
 for name, text in sources.items():
     (OUT / f"{PAGES[name]}.html").write_text(page(titles[name], convert(text), links), encoding="utf-8")
-(OUT / "index.html").write_text(page(APP, "<p>YDS, YÖKDİL, e-TEP, TOEFL iBT, PTE Academic ve IELTS için akademik İngilizce kelime uygulaması.</p><p>Verileri silme adımları Destek sayfasında.</p>", links), encoding="utf-8")
-print(f"{len(sources) + 1} pages, {len(todo)} things to fill in before release")
+print(f"{len(sources)} pages, {len(todo)} things to fill in before release")

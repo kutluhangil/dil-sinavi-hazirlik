@@ -57,8 +57,8 @@
 <text class="ink muted" x="60" y="330" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="20">Learn academic exam vocabulary in minutes; prove you know it.</text>
 <line class="rule" x1="60" y1="370" x2="1140" y2="370"/>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" letter-spacing="1.8">
-  <text class="ink muted" x="60" y="402">1,900 WORDS · 8 EXAMS · FSRS</text>
-  <text class="ink muted" x="600" y="402" text-anchor="middle">117 TESTS · FOLDABLE 2-PANE UI</text>
+  <text class="ink muted" x="60" y="402">3,900 WORDS · 8 EXAMS · FSRS</text>
+  <text class="ink muted" x="600" y="402" text-anchor="middle">143 TESTS · FOLDABLE 2-PANE UI</text>
   <text class="ink muted" x="1140" y="402" text-anchor="end">OFFLINE FIRST · OPTIONAL SUPABASE</text>
 </g>
 <defs><filter id="soft" x="-10%" y="-10%" width="120%" height="140%"><feGaussianBlur stdDeviation="10"/></filter></defs>
@@ -124,7 +124,7 @@
 <text class="ink" x="1088" y="181" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="700">90%</text>
     <text class="ink" x="1088" y="222" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="7.5" opacity=".65">RECALL TARGET</text>
     <rect x="898" y="246" width="62" height="15" rx="7.5" fill="#1e6ef4"/><text x="929" y="257" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9" font-weight="700" letter-spacing=".8" fill="#fff">FSRS 2.0</text>
-    <text class="ink" x="968" y="257" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" opacity=".7">1,900 WORDS · 8 EXAMS</text>
+    <text class="ink" x="968" y="257" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="8.5" opacity=".7">3,900 WORDS · 8 EXAMS</text>
   
 <g class="fsrst"><rect x="882" y="296" width="254" height="46" rx="13" fill="#000" fill-opacity=".18" filter="url(#soft)"/>
 <rect class="toast" x="882" y="292" width="254" height="46" rx="13"/><rect class="edge" x="882" y="292" width="254" height="46" rx="13" fill="none"/>

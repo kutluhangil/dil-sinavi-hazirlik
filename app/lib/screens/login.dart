@@ -37,15 +37,15 @@ class _LoginStepState extends State<LoginStep> {
       final label = provider == SocialProvider.apple ? 'Apple' : 'Google';
       final skip = await sheet<bool>(
         context,
-        title: '$label ile giriş',
+        title: L.read(context, '$label ile giriş', 'Sign in with $label'),
         child: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 8, children: [
           Text(
-            '$label ile giriş arayüzü ve OAuth bağlantısı hazır; sunucu anahtarları bağlandığında doğrudan çalışır. Şimdilik atlayıp uygulamayı tam olarak deneyebilirsin.',
+            L.read(context, '$label ile giriş arayüzü ve OAuth bağlantısı hazır; sunucu anahtarları bağlandığında doğrudan çalışır. Şimdilik atlayıp uygulamayı tam olarak deneyebilirsin.', 'Signing in with $label opens together with the server. Until then you can skip this step and use the whole app.'),
             style: T.body.on(Ice.of(c).ink2),
           ),
           const SizedBox(height: 6),
-          PrimaryButton('Şimdilik atla ve devam et', onTap: () => Navigator.of(c).pop(true)),
-          LinkButton('Kapat', onTap: () => Navigator.of(c).pop(false)),
+          PrimaryButton(L.read(context, 'Şimdilik atla ve devam et', 'Skip for now and continue'), onTap: () => Navigator.of(c).pop(true)),
+          LinkButton(L.read(context, 'Kapat', 'Close'), onTap: () => Navigator.of(c).pop(false)),
         ]),
       );
       if ((skip ?? false) && mounted) widget.onContinue();
@@ -59,7 +59,7 @@ class _LoginStepState extends State<LoginStep> {
       await s.syncNow();
       if (mounted) widget.onContinue();
     } on AppError catch (e) {
-      error = e.message;
+      if (mounted) error = L.error(context, e);
     } finally {
       if (mounted) setState(() => _busy = null);
     }
@@ -115,12 +115,12 @@ class _LoginStepState extends State<LoginStep> {
                 padding: const EdgeInsets.symmetric(vertical: 2),
                 child: Row(spacing: 10, children: [
                   Expanded(child: Container(height: .5, color: ice.line)),
-                  Text('veya', style: T.note.on(ice.ink2)),
+                  Text(L.t(context, 'veya', 'or'), style: T.note.on(ice.ink2)),
                   Expanded(child: Container(height: .5, color: ice.line)),
                 ]),
               ),
               GlassButton(
-                'E-posta kodu ile devam et',
+                L.t(context, 'E-posta kodu ile devam et', 'Continue with an email code'),
                 icon: CupertinoIcons.mail_solid,
                 onTap: _busy != null
                     ? null
@@ -136,13 +136,12 @@ class _LoginStepState extends State<LoginStep> {
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text('Devam ederek kabul edersin: ', style: T.note.on(ice.ink2)),
-            LinkButton('Gizlilik ve koşullar', onTap: () => push(context, const LegalIndex())),
+            Text(L.t(context, 'Devam ederek kabul edersin: ', 'By continuing you accept: '), style: T.note.on(ice.ink2)),
+            LinkButton(L.t(context, 'Gizlilik ve koşullar', 'Privacy & terms'), onTap: () => push(context, const LegalIndex())),
           ],
         ),
       ],
       footer: Column(mainAxisSize: MainAxisSize.min, children: [
-        // TODO(pre-release): remove temporary skip button once Apple & Google OAuth backend is live.
         GlassButton(L.t(context, 'Şimdilik atla (Deneme)', 'Skip for now (Preview)'), onTap: _busy != null ? null : widget.onContinue),
         LinkButton(L.t(context, 'Geri', 'Back'), onTap: _busy != null ? null : widget.onBack),
       ]),
@@ -194,7 +193,7 @@ class SocialSignInButton extends StatelessWidget {
                 ? CustomPaint(size: const Size(18, 21), painter: _AppleMarkPainter(fg))
                 : const CustomPaint(size: Size(20, 20), painter: _GoogleMarkPainter()),
           ),
-          Flexible(child: Text(busy ? 'Bağlanıyor…' : label, textAlign: TextAlign.center, style: T.headline.on(fg))),
+          Flexible(child: Text(busy ? L.t(context, 'Bağlanıyor…', 'Connecting…') : label, textAlign: TextAlign.center, style: T.headline.on(fg))),
         ]),
       ),
     );

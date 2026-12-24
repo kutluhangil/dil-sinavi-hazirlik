@@ -175,7 +175,7 @@ export default function App(){
         <Artwork/>
         <div className="hero-copy">
           <h1><span>En</span> <span>sevdiğin</span><br/><span>kelime</span> <span>uygulaması.</span></h1>
-          <p>YDS, YÖKDİL, TOEFL ve IELTS için 1.900 akademik kelime.<br/>Kelime çalışmak hiç bu kadar akıcı olmamıştı.</p>
+          <p>YDS, YÖKDİL, TOEFL ve IELTS için 3.900 kelime.<br/>3.000’den fazlası sınavlarda gerçekten çıktı.</p>
           <div className="hero-actions" style={{flexWrap:'wrap',justifyContent:'center',height:'auto',gap:'10px'}}>
             <button type="button" className="pill dark" onClick={()=>setModal('platform')} dangerouslySetInnerHTML={{__html: APPLE_ICON + ' iOS İndir'}}/>
             <button type="button" className="pill dark" style={{background:'#1b7a43'}} onClick={()=>setModal('platform')} dangerouslySetInnerHTML={{__html: ANDROID_ICON + ' Android İndir'}}/>

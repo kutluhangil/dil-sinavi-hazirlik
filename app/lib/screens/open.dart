@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart' show MaterialPageRoute;
 import 'package:flutter/widgets.dart';
 
 import '../logic/session.dart';
+import '../ui/l10n.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
@@ -15,7 +16,7 @@ import 'words.dart';
 
 /// Every way to move between screens, in one place.
 enum WordFilter {
-  all('Tümü'), weak('Zayıf'), favourites('Favori'), growing('Pekişiyor'), lasting('Kalıcı'), fresh('Yeni');
+  all('Tümü'), past('Çıkmış'), weak('Zayıf'), favourites('Favori'), growing('Pekişiyor'), lasting('Kalıcı'), fresh('Yeni');
 
   const WordFilter(this.label);
   final String label;
@@ -51,11 +52,11 @@ class NothingLeftPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = Scope.of(context), ice = Ice.of(context), capped = !s.unlimited && s.unseen > 0;
-    return SubPage(title: 'Bugünlük bu kadar', footer: capped ? PrimaryButton('Premium\'a Bak', onTap: () => openPaywall(context)) : null, children: [
+    return SubPage(title: L.t(context, 'Bugünlük bu kadar', 'That is all for today'), footer: capped ? PrimaryButton(L.t(context, 'Premium\'a Bak', 'See Premium'), onTap: () => openPaywall(context)) : null, children: [
       Text(
           capped
-              ? 'Bugünün yeni kelimelerini bitirdin. Yarın 15 yeni kelime daha açılır. Tekrarların her zaman ücretsiz.'
-              : 'Tekrarı gelen kelime kalmadı. Aralık bırakmak hatırlamayı güçlendirir; yarın devam edelim.',
+              ? L.t(context, 'Bugünün yeni kelimelerini bitirdin. Yarın 15 yeni kelime daha açılır. Tekrarların her zaman ücretsiz.', 'You finished the new words of today. 15 more open tomorrow. Reviews are always free.')
+              : L.t(context, 'Tekrarı gelen kelime kalmadı. Aralık bırakmak hatırlamayı güçlendirir; yarın devam edelim.', 'No reviews are due. A gap makes memory stronger; let us go on tomorrow.'),
           style: T.body.on(ice.ink2)),
     ]);
   }

@@ -28,15 +28,10 @@ import WidgetKit
         return
       }
       let defaults = UserDefaults(suiteName: "group.app.dilsinavihazirlik") ?? UserDefaults.standard
-      defaults.set(args["done"] as? Int ?? 0, forKey: "widget_done")
-      defaults.set(args["goal"] as? Int ?? 30, forKey: "widget_goal")
-      defaults.set(args["streak"] as? Int ?? 0, forKey: "widget_streak")
-      defaults.set(args["word"] as? String ?? "", forKey: "widget_word")
-      defaults.set(args["meaning"] as? String ?? "", forKey: "widget_meaning")
-      defaults.set(args["exam"] as? String ?? "YDS", forKey: "widget_exam")
+      defaults.set(args["days"] as? String, forKey: "widget_days")
+      defaults.set(args["exam"] as? String, forKey: "widget_exam")
       defaults.set(args["lasting"] as? Int ?? 0, forKey: "widget_lasting")
-      defaults.set(args["xp"] as? Int ?? 0, forKey: "widget_xp")
-      defaults.set(args["iconId"] as? String ?? "v1", forKey: "widget_icon_id")
+      defaults.set(args["english"] as? Bool ?? false, forKey: "widget_english")
       if #available(iOS 14.0, *) {
         WidgetCenter.shared.reloadAllTimelines()
       }
@@ -93,8 +88,9 @@ import WidgetKit
   }
 }
 
-/// Streams normalized gravity/attitude tilt [x, y] in [-1, 1] at 60Hz via CoreMotion
-/// for Apple-style 3D Spatial wallpaper parallax.
+/// Streams [tiltX, tiltY, forceX, forceY] at 60Hz via CoreMotion.
+/// Tilt is in [-1, 1], for the wallpaper parallax. Force is what a loose object on the screen
+/// feels, in g with y pointing down: gravity, less the push of the hand that moves the phone.
 final class SpatialMotionStream: NSObject, FlutterStreamHandler {
   private let manager = CMMotionManager()
   private var basePitch: Double?
@@ -118,9 +114,22 @@ final class SpatialMotionStream: NSObject, FlutterStreamHandler {
       self.basePitch = (self.basePitch ?? pitch) * 0.992 + pitch * 0.008
       let dx = max(-1.0, min(1.0, (roll - (self.baseRoll ?? roll)) / 0.42))
       let dy = max(-1.0, min(1.0, (pitch - (self.basePitch ?? pitch)) / 0.42))
-      events([dx, dy])
+      // Like the raw sensor, userAcceleration points against the push, so in free fall the sum is zero.
+      let (sx, sy) = Self.onScreen(m.gravity.x + m.userAcceleration.x, m.gravity.y + m.userAcceleration.y)
+      events([dx, dy, sx, -sy])
     }
     return nil
+  }
+
+  /// Turns a vector from the axes of the phone to the axes of the screen as it is held now.
+  private static func onScreen(_ x: Double, _ y: Double) -> (Double, Double) {
+    let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+    switch scene?.interfaceOrientation {
+    case .landscapeRight: return (-y, x)
+    case .landscapeLeft: return (y, -x)
+    case .portraitUpsideDown: return (-x, -y)
+    default: return (x, y)
+    }
   }
 
   func onCancel(withArguments arguments: Any?) -> FlutterError? {

@@ -9,6 +9,7 @@
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>tr</string>
+		<string>en</string>
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>

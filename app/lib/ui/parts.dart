@@ -1,3 +1,4 @@
+import 'l10n.dart';
 import 'dart:math';
 import 'dart:ui' as ui;
 
@@ -34,6 +35,8 @@ class IceBackground extends StatelessWidget {
       blur: s.wallpaperBlur,
       spatial: s.spatialMotion,
       customBytes: s.wallpaperBytes,
+      // On a wide screen the empty top of the drawing stays behind the title.
+      alignment: Alignment.topCenter,
       fallback: const ClassicIceBackground(),
     );
   }
@@ -119,11 +122,17 @@ class Frost extends StatelessWidget {
   final EdgeInsets padding;
   final Color? color;
 
+  /// For anything with text that lies on the background: dense enough to read over a drawing or photo.
+  static Color surface(BuildContext context) {
+    final s = Scope.of(context), ice = Ice.of(context);
+    if (s.wallpaperIndex == 0 && s.wallpaperBytes == null) return ice.mat;
+    return ice.dark ? const Color(0xD0111E31) : const Color(0xE6FFFFFF);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = Scope.of(context), ice = Ice.of(context), shape = BorderRadius.circular(radius);
-    final hasPhoto = s.wallpaperIndex != 0 || s.wallpaperBytes != null;
-    final fill = color ?? (hasPhoto ? (ice.dark ? const Color(0x9C111E31) : const Color(0xCCFFFFFF)) : ice.mat);
+    final fill = color ?? surface(context);
     return CustomPaint(
       painter: s.simple ? null : _Shade(shape, ice.shadow, 15, 10),
       child: DecoratedBox(
@@ -519,12 +528,15 @@ class Panes extends StatelessWidget {
     Widget pane(List<Widget> kids, {Widget? bottom}) => LayoutBuilder(
           builder: (_, box) => Column(children: [
             Expanded(
-              child: SingleChildScrollView(
-                clipBehavior: Clip.none,
-                padding: EdgeInsets.only(top: safe.top + 24, bottom: safe.bottom + 24),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(minHeight: centered ? max(0, box.maxHeight - safe.vertical - 48) : 0),
-                  child: Column(mainAxisAlignment: centered ? MainAxisAlignment.center : MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 18, children: [for (final (i, c) in kids.indexed) Rise(i, child: c)]),
+              child: ClipRect(
+                clipper: _AboveFooter(bottom != null),
+                child: SingleChildScrollView(
+                  clipBehavior: Clip.none,
+                  padding: EdgeInsets.only(top: safe.top + 24, bottom: safe.bottom + 24),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(minHeight: centered ? max(0, box.maxHeight - safe.vertical - 48) : 0),
+                    child: Column(mainAxisAlignment: centered ? MainAxisAlignment.center : MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 18, children: [for (final (i, c) in kids.indexed) Rise(i, child: c)]),
+                  ),
                 ),
               ),
             ),
@@ -550,6 +562,17 @@ class Panes extends StatelessWidget {
   }
 }
 
+/// Shadows may leave a pane on every side, but nothing shows through its [footer].
+class _AboveFooter extends CustomClipper<Rect> {
+  const _AboveFooter(this.footer);
+  final bool footer;
+  static const _far = 2000.0;
+  @override
+  Rect getClip(Size size) => Rect.fromLTRB(-_far, -_far, size.width + _far, size.height + (footer ? 0 : _far));
+  @override
+  bool shouldReclip(_AboveFooter o) => o.footer != footer;
+}
+
 /// A pushed page: round back button, large title, one column.
 class SubPage extends StatelessWidget {
   const SubPage({super.key, required this.title, required this.children, this.footer});
@@ -569,7 +592,7 @@ class SubPage extends StatelessWidget {
             child: Column(children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(20, safe.top + 10, 20, 6),
-                child: Align(alignment: Alignment.centerLeft, child: RoundGlass(icon: CupertinoIcons.chevron_back, label: 'Geri', onTap: () => Navigator.of(context).maybePop())),
+                child: Align(alignment: Alignment.centerLeft, child: RoundGlass(icon: CupertinoIcons.chevron_back, label: L.t(context, 'Geri', 'Back'), onTap: () => Navigator.of(context).maybePop())),
               ),
               Expanded(
                 child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [

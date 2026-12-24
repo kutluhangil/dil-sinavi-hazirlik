@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../logic/rules.dart';
 import '../services/services.dart';
+import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'account.dart';
@@ -59,7 +60,7 @@ class _LeagueScreenState extends State<LeagueScreen> {
         _myCode = results.$3;
       });
     } on AppError catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = L.error(context, e));
     }
   }
 
@@ -68,7 +69,7 @@ class _LeagueScreenState extends State<LeagueScreen> {
       final code = await Scope.read(context).cloud.friendCode(roll: true);
       if (mounted) setState(() => _myCode = code);
     } on AppError catch (e) {
-      if (mounted) await note(context, e.message);
+      if (mounted) await note(context, L.error(context, e));
     }
   }
 
@@ -84,7 +85,7 @@ class _LeagueScreenState extends State<LeagueScreen> {
       await _load();
       if (mounted) await note(context, '$nick arkadaş listene eklendi.');
     } on AppError catch (e) {
-      if (mounted) await note(context, e.message);
+      if (mounted) await note(context, L.error(context, e));
     }
   }
 
@@ -93,7 +94,7 @@ class _LeagueScreenState extends State<LeagueScreen> {
       await Scope.read(context).cloud.removeFriend(f.code);
       await _load();
     } on AppError catch (e) {
-      if (mounted) await note(context, e.message);
+      if (mounted) await note(context, L.error(context, e));
     }
   }
 

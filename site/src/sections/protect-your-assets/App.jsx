@@ -26,6 +26,6 @@ function StudyBadge() {
 export default function App() {
   return <main className="section-canvas"><div className="content-grid"><article className="protect-assets" aria-labelledby="protect-title">
     <div className="demo-panel"><StudyBadge /></div>
-    <div className="copy"><p id="protect-title" className="eyebrow">Bilimsel Aralıklı Tekrar</p><p className="description">FSRS v4.5 motoru her kelimedeki hatırlama hızını ve hata geçmişini ölçer. Unutmaya yaklaştığın anı milimetrik hesaplayarak kelimeyi kalıcı hafızana taşır.</p></div>
+    <div className="copy"><p id="protect-title" className="eyebrow">Bilimsel Aralıklı Tekrar</p><p className="description">FSRS-6 motoru her kelimedeki hatırlama hızını ve hata geçmişini ölçer. Unutmaya yaklaştığın anı milimetrik hesaplayarak kelimeyi kalıcı hafızana taşır.</p></div>
   </article></div></main>;
 }

@@ -28,7 +28,7 @@ const CHAPTERS = [
     title: 'Kelime Kartı · FSRS',
     subtitle: 'Telaffuz dinle, kartı çevir ve Biliyorum / Bilmiyorum ile ilerle.',
     heading: 'Dokun, dinle, çevir ve hafızana kilitle.',
-    desc: 'Her kartta İngiliz İngilizcesi telaffuz, IPA okunuş, bağlam cümlesi ve Türkçe çeviri yer alır. Yanıtına göre sıradaki tekrar günü otomatik hesaplanır.',
+    desc: 'Her kartta İngiliz İngilizcesi telaffuz, IPA okunuş, örnek cümle ve Türkçe çeviri yer alır. Kelimenin altındaki etiket, geçmiş sınavlarda çıkıp çıkmadığını söyler. Yanıtına göre sıradaki tekrar günü otomatik hesaplanır.',
     hints: ['Hoparlöre basıp gerçek telaffuzu dinle', '“Anlamını Göster” deyip Biliyorum / Bilmiyorum seç'],
   },
   {
@@ -46,8 +46,8 @@ const CHAPTERS = [
     short: 'Sınav',
     icon: '✓',
     title: 'Sınav Provası',
-    subtitle: 'Gerçek YDS / YÖKDİL boşluk doldurma sorusu çöz.',
-    heading: 'Öğrendiklerini gerçek sınav cümlelerinde sına.',
+    subtitle: 'YDS / YÖKDİL tarzı boşluk doldurma sorusu çöz.',
+    heading: 'Öğrendiklerini sınav tarzı cümlelerde sına.',
     desc: '10 soruluk sınav provası, öğrendiğin kelimeleri akademik boşluk doldurma cümleleriyle ölçer ve yanlışlarını Zayıf Kelimeler’e ekler.',
     hints: ['Doğru şıkkı seçip anlık geri bildirimi gör', '“Sonraki Soru” ile yeni soruya geç'],
   },
@@ -74,11 +74,11 @@ const CHAPTERS = [
 ];
 
 const CARDS = [
-  { word: 'mitigate', ipa: '/ˈmɪt.ɪ.ɡeɪt/', pos: 'fiil', tr: 'hafifletmek, azaltmak', en: 'New regulations aim to mitigate the effects of climate change.', enTr: 'Yeni düzenlemeler iklim değişikliğinin etkilerini hafifletmeyi amaçlıyor.', next: '+21 gün' },
-  { word: 'ubiquitous', ipa: '/juːˈbɪk.wɪ.təs/', pos: 'sıfat', tr: 'her yerde bulunan, yaygın', en: 'Smartphones have become ubiquitous in modern academic life.', enTr: 'Akıllı telefonlar modern akademik yaşamda her yerde bulunur hale geldi.', next: '+14 gün' },
-  { word: 'exacerbate', ipa: '/ɪɡˈzæs.ə.beɪt/', pos: 'fiil', tr: 'kötüleştirmek, şiddetlendirmek', en: 'Prolonged drought could exacerbate regional food shortages.', enTr: 'Uzun süren kuraklık bölgesel gıda kıtlığını kötüleştirebilir.', next: '+7 gün' },
-  { word: 'corroborate', ipa: '/kəˈrɒb.ə.reɪt/', pos: 'fiil', tr: 'doğrulamak, desteklemek', en: 'Recent fossils corroborate the earlier geological hypothesis.', enTr: 'Son fosiller önceki jeolojik hipotezi doğruluyor.', next: '+18 gün' },
-  { word: 'pragmatic', ipa: '/præɡˈmæt.ɪk/', pos: 'sıfat', tr: 'gerçekçi, uygulamaya dönük', en: 'The committee adopted a pragmatic approach to urban transit.', enTr: 'Komite şehir içi ulaşım için gerçekçi bir yaklaşım benimsedi.', next: '+30 gün' },
+  { word: 'mitigate', ipa: '/ˈmɪtɪɡeɪt/', past: 'Çıkmış kelime · 6 sınavda', pos: 'fiil', tr: 'hafifletmek, azaltmak', en: 'Wearing masks helped to mitigate the spread of the virus in crowded clinics.', enTr: 'Maske takmak, kalabalık kliniklerde virüsün yayılmasını azaltmaya yardımcı oldu.', next: '+21 gün' },
+  { word: 'evident', ipa: '/ˈevɪdənt/', past: 'Çıkmış soru · YDS 2021/2', pos: 'sıfat', tr: 'açık, belli, aşikâr', en: 'It was evident from his face that he was exhausted.', enTr: 'Bitkin olduğu yüzünden belliydi.', next: '+14 gün' },
+  { word: 'curtail', ipa: '/kɜːˈteɪl/', past: 'Çıkmış soru · YDS 2022/2', pos: 'fiil', tr: 'kısmak, kesintiye uğratmak', en: 'Budget cuts forced the museum to curtail its evening opening hours.', enTr: 'Bütçe kesintileri müzeyi akşam açılış saatlerini kısmaya zorladı.', next: '+7 gün' },
+  { word: 'prevalence', ipa: '/ˈprevələns/', past: 'Çıkmış soru · YDS 2021/1', pos: 'isim', tr: 'yaygınlık, prevalans', en: 'The prevalence of type 2 diabetes rises steadily with age.', enTr: 'Tip 2 diyabetin yaygınlığı yaşla birlikte giderek artar.', next: '+18 gün' },
+  { word: 'drastically', ipa: '/ˈdræstɪkli/', past: 'Çıkmış soru · YDS 2021/2', pos: 'zarf', tr: 'büyük ölçüde, sert biçimde', en: 'The new law drastically cut the number of accidents.', enTr: 'Yeni yasa kaza sayısını büyük ölçüde düşürdü.', next: '+12 gün' },
 ];
 
 const MATCH_PAIRS = [
@@ -112,10 +112,10 @@ const EXAM_QS = [
 ];
 
 const WALLPAPERS = [
-  { id: 'lib', name: 'Kütüphane Gravürü', src: '/wallpapers/wp_01_kutuphane_gravur.jpg', dark: false },
-  { id: 'obs', name: 'Gece Gözlemevi', src: '/wallpapers/wp_02_gece_gozlemevi.jpg', dark: true },
-  { id: 'bot', name: 'Botanik Defter', src: '/wallpapers/wp_03_botanik_defter.jpg', dark: false },
-  { id: 'wav', name: 'Mürekkep Dalgalar', src: '/wallpapers/wp_09_murekkep_dalgalar.jpg', dark: true },
+  { id: 'book', name: 'Konuşan Kitap', src: '/wallpapers/wp_01_konusan_kitap.jpg', dark: false },
+  { id: 'stars', name: 'Kelime Takımyıldızı', src: '/wallpapers/wp_02_kelime_takimyildizi.jpg', dark: true },
+  { id: 'garden', name: 'Kelime Bahçesi', src: '/wallpapers/wp_03_kelime_bahcesi.jpg', dark: false },
+  { id: 'lantern', name: 'Fener ve Pervaneler', src: '/wallpapers/wp_07_fener_pervaneler.jpg', dark: true },
 ];
 
 const POP_SENTENCES = [
@@ -368,13 +368,13 @@ export default function App() {
                     <div style={{display:'flex',flexDirection:'column',justifyContent:'space-between',flex:1,padding:'10px 2px 6px'}}>
                       <div>
                         <span style={{display:'inline-block',fontSize:'11px',fontWeight:700,color:'#2563eb',background:'rgba(37,99,235,0.12)',padding:'4px 10px',borderRadius:'999px'}}>
-                          1.900 Akademik Kelime · 8 Sınav
+                          3.900 Kelime · 3.000+ Çıkmış
                         </span>
                         <h3 style={{margin:'12px 0 6px',fontFamily:"'Outfit', sans-serif",fontSize:'24px',lineHeight:1.15,letterSpacing:'-0.6px'}}>
                           Kelimeleri gerçekten öğren.
                         </h3>
                         <p style={{margin:0,fontSize:'12.5px',opacity:0.75,lineHeight:1.45}}>
-                          FSRS akıllı tekrar, eşleştirme oyunu ve gerçek sınav provalarıyla kalıcı hafıza.
+                          FSRS akıllı tekrar, eşleştirme oyunu ve sınav tarzı provalarla kalıcı hafıza.
                         </p>
                       </div>
 
@@ -502,6 +502,7 @@ export default function App() {
                         <span style={{fontSize:'11px',fontWeight:700,color:'#2563eb',textTransform:'uppercase',letterSpacing:'0.08em'}}>{card.pos}</span>
                         <div style={{fontFamily:"'Outfit', sans-serif",fontSize:'29px',fontWeight:800,letterSpacing:'-0.7px'}}>{card.word}</div>
                         <div style={{fontSize:'13px',opacity:0.62}}>{card.ipa}</div>
+                        <div style={{fontSize:'12px',fontWeight:700,color:'#2563eb'}}>✓ {card.past}</div>
                         <button
                           type="button"
                           onClick={() => speakWord(card.word)}

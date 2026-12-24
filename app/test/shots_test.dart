@@ -79,7 +79,11 @@ void main() {
         f.store.setGoal(30);
         f.shop.premium = server;
         await t.pumpWidget(RepaintBoundary(key: key, child: App(store: f.store, fontFamily: 'SF')));
+        await t.runAsync(() => precacheImage(const AssetImage('assets/intro/books_stack.png'), key.currentContext!));
+        await t.pump(const Duration(milliseconds: 900));
+        await shot(t, '$name-00-dokulme');
         await settle(t);
+        await settle(t); // The words come to rest.
         await shot(t, '$name-00-acilis');
         await tap(t, find.text('Başla'));
         await shot(t, '$name-00b-giris');
@@ -123,6 +127,7 @@ void main() {
         for (final (n, tab) in const [('04-ozet', 'Özet'), ('05-lig', 'Lig'), ('06-profil', 'Profil')]) {
           if (tab == 'Lig' && !server) continue;
           await tap(t, find.bySemanticsLabel(tab));
+          if (tab == 'Profil') await settle(t); // The words come to rest.
           await shot(t, '$name-$n');
         }
         await tap(t, find.text('Kelimelerim'));

@@ -10,8 +10,8 @@ import 'package:flutter/widgets.dart';
 import 'motion.dart';
 import 'theme.dart';
 
-/// Curated Apple-style atmospheric wallpaper themes.
-/// Index 0 is the original procedural Ice facets; 1..10 are high-res 9:16 themes.
+/// Hand-inked 9:16 drawings about learning words; index 0 is the procedural ice.
+/// The drawings come from docs/arka-plan. The index is stored on the phone, so keep the order.
 class WallpaperTheme {
   const WallpaperTheme({
     required this.id,
@@ -25,6 +25,8 @@ class WallpaperTheme {
   final String id, nameTr, nameEn;
   final String? asset;
   final List<Color> previewColors;
+
+  /// Drawn with light ink on dark paper.
   final bool darkArt;
 
   String name(bool en) => en ? nameEn : nameTr;
@@ -38,62 +40,62 @@ const wallpaperThemes = <WallpaperTheme>[
     previewColors: [Color(0xFFFBFDFF), Color(0xFFC6DDF3)],
   ),
   WallpaperTheme(
-    id: 'library_etching',
-    nameTr: 'Kütüphane Gravürü',
-    nameEn: 'Library Etching',
-    asset: 'assets/wallpapers/wp_01_kutuphane_gravur.jpg',
+    id: 'talking_book',
+    nameTr: 'Konuşan Kitap',
+    nameEn: 'Talking Book',
+    asset: 'assets/wallpapers/wp_01_konusan_kitap.jpg',
     previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
   ),
   WallpaperTheme(
-    id: 'night_observatory',
-    nameTr: 'Gece Gözlemevi',
-    nameEn: 'Night Observatory',
-    asset: 'assets/wallpapers/wp_02_gece_gozlemevi.jpg',
+    id: 'word_constellations',
+    nameTr: 'Kelime Takımyıldızı',
+    nameEn: 'Word Constellations',
+    asset: 'assets/wallpapers/wp_02_kelime_takimyildizi.jpg',
     previewColors: [Color(0xFF1F1E1D), Color(0xFFD97757)],
     darkArt: true,
   ),
   WallpaperTheme(
-    id: 'botanical_folio',
-    nameTr: 'Botanik Defter',
-    nameEn: 'Botanical Folio',
-    asset: 'assets/wallpapers/wp_03_botanik_defter.jpg',
-    previewColors: [Color(0xFFF9F8F3), Color(0xFF8E9A84)],
+    id: 'word_garden',
+    nameTr: 'Kelime Bahçesi',
+    nameEn: 'Word Garden',
+    asset: 'assets/wallpapers/wp_03_kelime_bahcesi.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
   ),
   WallpaperTheme(
-    id: 'explorer_compass',
-    nameTr: 'Kâşif Pusulası',
-    nameEn: 'Explorer Compass',
-    asset: 'assets/wallpapers/wp_04_kasif_pusulasi.jpg',
-    previewColors: [Color(0xFFF8F6F0), Color(0xFFD97757)],
+    id: 'paper_boats',
+    nameTr: 'Kâğıt Gemi Yolu',
+    nameEn: 'Paper Boat River',
+    asset: 'assets/wallpapers/wp_04_kagit_gemi_yolu.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
   ),
   WallpaperTheme(
-    id: 'terracotta_arches',
-    nameTr: 'Akdeniz Kemerleri',
-    nameEn: 'Terracotta Arches',
-    asset: 'assets/wallpapers/wp_05_akdeniz_kemerleri.jpg',
-    previewColors: [Color(0xFFF8F5EF), Color(0xFFEBC9B7)],
+    id: 'word_line',
+    nameTr: 'Kelime İpi',
+    nameEn: 'Word Line',
+    asset: 'assets/wallpapers/wp_05_kelime_ipi.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
   ),
   WallpaperTheme(
-    id: 'paper_swallows',
-    nameTr: 'Kâğıt Kuşlar',
-    nameEn: 'Paper Swallows',
-    asset: 'assets/wallpapers/wp_06_kagit_kuslar.jpg',
-    previewColors: [Color(0xFFF9F8F5), Color(0xFFD97757)],
+    id: 'balloon_fleet',
+    nameTr: 'Balon Filosu',
+    nameEn: 'Balloon Fleet',
+    asset: 'assets/wallpapers/wp_06_balon_filosu.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
   ),
   WallpaperTheme(
-    id: 'midnight_study',
-    nameTr: 'Gece Okuması',
-    nameEn: 'Midnight Study',
-    asset: 'assets/wallpapers/wp_07_gece_okumasi.jpg',
-    previewColors: [Color(0xFF1B1A19), Color(0xFFD97757)],
+    id: 'paper_moths',
+    nameTr: 'Fener ve Pervaneler',
+    nameEn: 'Lantern and Moths',
+    asset: 'assets/wallpapers/wp_07_fener_pervaneler.jpg',
+    previewColors: [Color(0xFF1F1E1D), Color(0xFFD97757)],
     darkArt: true,
   ),
   WallpaperTheme(
-    id: 'horology_sketch',
-    nameTr: 'Zaman Atölyesi',
-    nameEn: 'Horology Sketch',
-    asset: 'assets/wallpapers/wp_08_zaman_atolyesi.jpg',
-    previewColors: [Color(0xFFF6F2E8), Color(0xFFD97757)],
+    id: 'memory_workshop',
+    nameTr: 'Hafıza Atölyesi',
+    nameEn: 'Memory Workshop',
+    asset: 'assets/wallpapers/wp_08_hafiza_atolyesi.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
   ),
   WallpaperTheme(
     id: 'indigo_waves',
@@ -113,31 +115,78 @@ const wallpaperThemes = <WallpaperTheme>[
   ),
 ];
 
-/// Shared native tilt hub backed by iOS CoreMotion / Android SensorManager
-/// (`EventChannel('app.dilsinavihazirlik/motion')`). Also supports interactive
-/// manual tilt (for Simulator previews & pointer devices).
+/// Swaps paper and ink but keeps every hue: ivory paper becomes charcoal, black lines become ivory,
+/// terracotta stays terracotta. Works both ways, so each drawing suits the light and the dark mode.
+const _negative = ColorFilter.matrix(<double>[
+  0.5778, -1.4396, -0.1450, 0, 280.8,
+  -0.4289, -0.4329, -0.1450, 0, 280.8,
+  -0.4289, -1.4396, 0.8617, 0, 280.8,
+  0, 0, 0, 1, 0,
+]);
+
+/// One drawing in the ink of the current mode. [width] limits the decoded size, for small previews.
+class WallpaperArt extends StatelessWidget {
+  const WallpaperArt({super.key, required this.theme, this.width, this.alignment = Alignment.center});
+  final WallpaperTheme theme;
+  final Alignment alignment;
+  final int? width;
+
+  @override
+  Widget build(BuildContext context) {
+    final file = AssetImage(theme.asset!);
+    // Painted as a decoration, the filter needs no layer of its own while the picture tilts.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: width == null ? file : ResizeImage(file, width: width),
+          fit: BoxFit.cover,
+          alignment: alignment,
+          filterQuality: FilterQuality.medium,
+          colorFilter: theme.darkArt == Ice.of(context).dark ? null : _negative,
+        ),
+      ),
+      child: const SizedBox.expand(),
+    );
+  }
+}
+
+/// Shared native motion hub backed by iOS CoreMotion / Android SensorManager
+/// (`EventChannel('app.dilsinavihazirlik/motion')`): [tilt] for the wallpaper, [force] for things
+/// that fall. Also supports interactive manual tilt (for Simulator previews & pointer devices).
+/// The sensor runs only while someone listens and the app is in front.
 class SpatialTiltHub {
   SpatialTiltHub._();
   static final instance = SpatialTiltHub._();
 
   static const _channel = EventChannel('app.dilsinavihazirlik/motion');
   final tilt = ValueNotifier<Offset>(Offset.zero);
+
+  /// What a loose object on the screen feels, in g, y pointing down. Upright and still without a sensor.
+  final force = ValueNotifier<Offset>(upright);
+  static const upright = Offset(0, 1);
+
+  AppLifecycleListener? _life;
   StreamSubscription<dynamic>? _sub;
   int _listeners = 0;
   bool _hasHardware = false;
 
   void retain() {
     _listeners++;
-    if (_listeners == 1) _start();
+    if (_listeners > 1) return;
+    _life = AppLifecycleListener(onHide: _stop, onShow: _start);
+    _start();
   }
 
   void release() {
     _listeners = max(0, _listeners - 1);
-    if (_listeners == 0) _stop();
+    if (_listeners > 0) return;
+    _life?.dispose();
+    _life = null;
+    _stop();
   }
 
   void _start() {
-    if (kIsWeb || !(Platform.isIOS || Platform.isAndroid)) return;
+    if (_sub != null || kIsWeb || !(Platform.isIOS || Platform.isAndroid)) return;
     try {
       _sub = _channel.receiveBroadcastStream().listen(
         (event) {
@@ -148,6 +197,7 @@ class SpatialTiltHub {
             // Low-pass smoothing for silky 60Hz Apple-style parallax
             final cur = tilt.value;
             tilt.value = Offset(cur.dx * 0.82 + dx * 0.18, cur.dy * 0.82 + dy * 0.18);
+            if (event.length >= 4) force.value = Offset((event[2] as num).toDouble(), (event[3] as num).toDouble());
           }
         },
         onError: (_) {},
@@ -160,6 +210,7 @@ class SpatialTiltHub {
   void _stop() {
     _sub?.cancel();
     _sub = null;
+    force.value = upright;
     if (!_hasHardware) tilt.value = Offset.zero;
   }
 
@@ -183,6 +234,7 @@ class SpatialWallpaper extends StatefulWidget {
     this.customBytes,
     this.manualTilt,
     this.fallback,
+    this.alignment = Alignment.center,
   });
 
   final int wallpaperIndex;
@@ -191,6 +243,7 @@ class SpatialWallpaper extends StatefulWidget {
   final Uint8List? customBytes;
   final Offset? manualTilt;
   final Widget? fallback;
+  final Alignment alignment;
 
   @override
   State<SpatialWallpaper> createState() => _SpatialWallpaperState();
@@ -241,7 +294,7 @@ class _SpatialWallpaperState extends State<SpatialWallpaper> {
     final sigma = isCalm ? 0.0 : widget.blur.clamp(0.0, 1.0) * 24.0;
     final rawImage = widget.customBytes != null
         ? Image.memory(widget.customBytes!, fit: BoxFit.cover, width: double.infinity, height: double.infinity, gaplessPlayback: true)
-        : Image.asset(theme.asset!, fit: BoxFit.cover, width: double.infinity, height: double.infinity, gaplessPlayback: true);
+        : WallpaperArt(theme: theme, alignment: widget.alignment);
 
     final blurred = sigma > 0.4
         ? ImageFiltered(
@@ -250,19 +303,20 @@ class _SpatialWallpaperState extends State<SpatialWallpaper> {
           )
         : rawImage;
 
-    // Keep the real iPhone wallpaper crisp & vivid; only add a light top header mist where needed.
+    // Text also lies straight on the background, so the lines of a drawing step back a little.
+    // A photo keeps its own colors by day and is darkened by night.
     final highContrast = MediaQuery.highContrastOf(context);
     final double baseVeil;
     final double topVeil;
     if (highContrast) {
       baseVeil = 0.64;
       topVeil = 0.72;
-    } else if (ice.dark) {
-      baseVeil = theme.darkArt ? 0.14 : 0.36;
-      topVeil = theme.darkArt ? 0.24 : 0.50;
+    } else if (widget.customBytes == null) {
+      baseVeil = 0.34;
+      topVeil = 0.5;
     } else {
-      baseVeil = theme.darkArt ? 0.16 : 0.04;
-      topVeil = theme.darkArt ? 0.56 : 0.26;
+      baseVeil = ice.dark ? 0.76 : 0.04;
+      topVeil = ice.dark ? 0.84 : 0.26;
     }
 
     Widget buildScene(Offset tilt) {

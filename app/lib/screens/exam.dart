@@ -61,7 +61,7 @@ class DateRow extends StatelessWidget {
     var picked = s.examDate != null && s.examDate!.isAfter(tomorrow) ? s.examDate! : tomorrow.add(const Duration(days: 60));
     final ok = await sheet<bool>(
       context,
-      title: 'Sınav tarihi',
+      title: L.read(context, 'Sınav tarihi', 'Exam date'),
       child: (c) => Column(mainAxisSize: MainAxisSize.min, children: [
         SizedBox(
           height: 200,
@@ -71,7 +71,7 @@ class DateRow extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        PrimaryButton('Kaydet', onTap: () => Navigator.of(c).pop(true)),
+        PrimaryButton(L.read(context, 'Kaydet', 'Save'), onTap: () => Navigator.of(c).pop(true)),
       ]),
     );
     if (ok ?? false) s.setExamDate(picked);
@@ -120,7 +120,7 @@ class GoalPicker extends StatelessWidget {
                   s.setGoal(g);
                 },
                 selected: g == s.goal,
-                label: 'Günde $g kelime',
+                label: L.t(context, 'Günde $g kelime', '$g words a day'),
                 radius: 21,
                 child: Container(
                   constraints: const BoxConstraints(minHeight: 48),
@@ -158,12 +158,12 @@ class PlanNote extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Scope.of(context), p = s.plan, left = s.daysLeft;
     final text = left == null || left < 0
-        ? 'Tarih eklersen sınava kadar kaç kelime göreceğini söyleriz.'
+        ? L.t(context, 'Tarih eklersen sınava kadar kaç kelime göreceğini söyleriz.', 'Add a date and we will tell you how many words you will see before the exam.')
         : p.reviewOnly
-            ? 'Sınava $left gün var. Son iki hafta yeni kelime yerine tekrar yapıyoruz.'
+            ? L.t(context, 'Sınava $left gün var. Son iki hafta yeni kelime yerine tekrar yapıyoruz.', '$left days to the exam. In the last two weeks we review instead of adding new words.')
             : p.missed == 0
-                ? 'Sınava $left gün var. Bu hedefle setin yetişiyor, son iki hafta tekrara kalıyor.'
-                : 'Sınava $left gün var. Bu hedefle yaklaşık ${roughly(s.unseen - p.missed)} yeni kelime görürsün. Temel kelimeler önce gelir.';
+                ? L.t(context, 'Sınava $left gün var. Bu hedefle setin yetişiyor, son iki hafta tekrara kalıyor.', '$left days to the exam. At this pace you finish your set, with the last two weeks left for review.')
+                : L.t(context, 'Sınava $left gün var. Bu hedefle yaklaşık ${roughly(s.unseen - p.missed)} yeni kelime görürsün. Temel kelimeler önce gelir.', '$left days to the exam. At this pace you see about ${roughly(s.unseen - p.missed)} new words. The essential ones come first.');
     return Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(text, style: T.sub.on(Ice.of(context).ink2)));
   }
 }
@@ -175,7 +175,7 @@ class ExamPage extends StatelessWidget {
     final s = Scope.of(context);
     return SubPage(title: L.t(context, 'Sınavım', 'My Exam'), children: [
       const ExamList(),
-      if (s.missingDeck case final d?) Frost(child: ListRow(leading: const IconTile(CupertinoIcons.star_fill, Ice.button), title: s.shop.available ? '${premiumDecks[d]} seti Premium ile gelir' : 'Ortak akademik kelimeler', subtitle: s.shop.available ? 'O zamana kadar ortak akademik kelimeler.' : 'Bu alanın kendi seti henüz yok.', last: true, onTap: s.shop.available ? () => openPaywall(context) : null)),
+      if (s.missingDeck case final d?) Frost(child: ListRow(leading: const IconTile(CupertinoIcons.star_fill, Ice.button), title: s.shop.available ? L.t(context, '${premiumDecks[d]} seti Premium ile gelir', 'The ${premiumDecks[d]} set comes with Premium') : L.t(context, 'Ortak akademik kelimeler', 'Shared academic words'), subtitle: s.shop.available ? L.t(context, 'O zamana kadar ortak akademik kelimeler.', 'Until then you study the shared academic words.') : L.t(context, 'Bu alanın kendi seti henüz yok.', 'This field has no set of its own yet.'), last: true, onTap: s.shop.available ? () => openPaywall(context) : null)),
       const DateRow(),
       const GoalPicker(),
       const PlanNote(),

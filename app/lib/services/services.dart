@@ -16,7 +16,7 @@ abstract class Reminders {
   Future<bool> askPermission();
 
   /// Replaces every pending reminder with [times].
-  Future<void> schedule(List<DateTime> times);
+  Future<void> schedule(List<DateTime> times, {required bool english});
 }
 
 /// The user's own files: hands a copy to the share sheet, reads one they choose.
@@ -26,22 +26,22 @@ abstract class Files {
   /// Null when the user cancels.
   Future<String?> open();
 
-  /// Picks an image (profile avatar or cover banner) from device storage/gallery. Null when cancelled.
+  /// Picks an image (profile photo or wallpaper) from device storage/gallery. Null when cancelled.
   Future<Uint8List?> pickImage() async => null;
 }
 
-/// Home screen widget bridge (Android AppWidget + iOS WidgetKit).
+/// What the home screen widget shows on one calendar day ([day] as in `dayOf`).
+typedef WidgetDay = ({int day, int done, int goal, int streak, String word, String meaning});
+
+/// Home screen widget bridge (Android AppWidget + iOS WidgetKit). The widget gets the coming
+/// days in advance, so it turns the page at midnight without the app being opened.
 abstract class HomeWidget {
   Future<void> update({
-    required int done,
-    required int goal,
-    required int streak,
-    required String word,
-    required String meaning,
-    String exam = 'YDS',
-    int lasting = 0,
-    int xp = 0,
-    String iconId = 'v1',
+    required List<WidgetDay> days,
+    required String exam,
+    required int lasting,
+    required String iconId,
+    required bool english,
   });
 }
 
@@ -71,8 +71,11 @@ enum SocialProvider { apple, google }
 
 /// Something the user can be told about, already in Turkish.
 class AppError implements Exception {
-  const AppError(this.message);
+  const AppError(this.message, [this.english]);
   final String message;
+
+  /// Missing for what can only happen with the server, which opens in Turkish first.
+  final String? english;
   @override
   String toString() => message;
 }

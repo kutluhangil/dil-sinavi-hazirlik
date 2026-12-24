@@ -12,11 +12,13 @@ POS = {"isim", "fiil", "sıfat", "zarf", "bağlaç", "edat"}
 DECKS = {  # id: (title, premium, files taken in turn)
     "saglik": ("Sağlık bilimleri", False, ["free/saglik.tsv"]),
     "akademik": ("Ortak akademik", False, ["free/akademik-1.tsv", "free/akademik-2.tsv"]),
+    "cikmis": ("Çıkmış kelimeler", False, ["free/cikmis.tsv"]),
     "yds": ("YDS ve e-TEP", False, ["free/yds-etep.tsv"]),
     "uluslararasi": ("TOEFL, PTE ve IELTS", False, ["free/toefl-ielts.tsv"]),
     "fen": ("Fen bilimleri", True, ["premium/fen.tsv"]),
     "sosyal": ("Sosyal bilimler", True, ["premium/sosyal.tsv"]),
 }
+PAST_EXAMS = 28  # exams counted in cikmis-sinavlar.tsv; the app shows the same number
 IRREGULAR = {"undergo": "underw", "arise": "aros", "deny": "deni", "imply": "impli", "overcome": "overcame", "withstand": "withstood"}
 
 
@@ -43,6 +45,16 @@ def problems(r):
     stem = r["lemma"].lower()[: max(3, len(r["lemma"]) - 2)]
     if stem not in r["en"].lower() and IRREGULAR.get(r["lemma"], "\0") not in r["en"].lower(): out.append("word missing from sentence")
     if r["lemma"].lower() in [s.lower() for s in split(r["syn"]) + split(r["ant"])]: out.append("word listed as its own synonym")
+    return out
+
+
+def past_exams():
+    """Which words really appeared in YDS and YDT: lemma -> [number of exams, sessions where it was the answer]."""
+    with (ROOT / "cikmis-sinavlar.tsv").open(encoding="utf-8", newline="") as f:
+        out = {r["lemma"]: [int(r["sinav"]), *split(r["cevap"])] for r in csv.DictReader(f, delimiter="\t")}
+    for lemma, (count, *answers) in out.items():
+        assert 0 <= count <= PAST_EXAMS and (count or answers), f"cikmis-sinavlar.tsv {lemma}: wrong count"
+        assert all(re.fullmatch(r"20\d\d/[1-3]", a) for a in answers), f"cikmis-sinavlar.tsv {lemma}: wrong session"
     return out
 
 
@@ -101,6 +113,13 @@ for deck, (_, premium, files) in DECKS.items():
     if ids and not errors:
         lock.write_text(json.dumps(ids, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
 
+past = {lemma: seen for lemma, seen in past_exams().items() if lemma in by_lemma}
+if not errors:  # the deck holds every free past-exam word: right answers first, then the most frequent
+    seen_free = [(-len(seen[1:]), -seen[0], by_lemma[lemma]) for lemma, seen in past.items() if by_lemma[lemma] < 100000]
+    missing = [w for w in rows("free/cikmis.tsv") if w["lemma"] not in past]
+    errors += [f"{w['where']} {w['lemma']}: not in cikmis-sinavlar.tsv" for w in missing]
+    members["cikmis"] = [i for *_, i in sorted(seen_free)]
+
 waiting = sorted(w["lemma"] for w in words.values() if w["lemma"] not in reviewed)
 if release and waiting: errors.append(f"{len(waiting)} words wait for expert review, e.g. {', '.join(waiting[:5])}")
 if errors: sys.exit("\n".join(errors[:40]))
@@ -108,7 +127,8 @@ if errors: sys.exit("\n".join(errors[:40]))
 free, paid = [d for d in DECKS if not DECKS[d][1]], [d for d in DECKS if DECKS[d][1]]
 bundle = {"decks": {d: members[d] for d in free},
           "words": [[i, w["lemma"], w["pos"], w["ipa"], w["tr"], w["en"], w["en_tr"], split(w["syn"]), split(w["ant"])]
-                    for i, w in sorted(words.items()) if i < 100000]}
+                    for i, w in sorted(words.items()) if i < 100000],
+          "past": {lemma: seen for lemma, seen in sorted(past.items()) if by_lemma[lemma] < 100000}}  # same file with or without premium/
 bundle["version"] = hashlib.sha256(json.dumps(bundle, ensure_ascii=False).encode()).hexdigest()[:12]
 out = ROOT.parent / "app/assets/words.json"; out.parent.mkdir(parents=True, exist_ok=True)
 out.write_text(json.dumps(bundle, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

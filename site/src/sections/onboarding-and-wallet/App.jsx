@@ -1,14 +1,14 @@
 import {useEffect,useState} from 'react';
 
 const exams = [
-  ['📘', 'YDS', '900 kelime', '#2563eb'],
-  ['🩺', 'YÖKDİL Sağlık', '750 kelime', '#0d9488'],
-  ['⚗️', 'YÖKDİL Fen', '750 kelime', '#0284c7'],
-  ['🏛️', 'YÖKDİL Sosyal', '750 kelime', '#7c3aed'],
-  ['🎓', 'e-TEP', '600 kelime', '#ea580c'],
-  ['🌐', 'TOEFL iBT', '800 kelime', '#059669'],
-  ['📝', 'PTE Academic', '650 kelime', '#1c1c1a'],
-  ['🇬🇧', 'IELTS', '800 kelime', '#e11d48'],
+  ['📘', 'YDS', '3.400+ kelime', '#2563eb'],
+  ['🩺', 'YÖKDİL Sağlık', '3.300+ kelime', '#0d9488'],
+  ['⚗️', 'YÖKDİL Fen', '3.100+ kelime', '#0284c7'],
+  ['🏛️', 'YÖKDİL Sosyal', '3.100+ kelime', '#7c3aed'],
+  ['🎓', 'e-TEP', '3.400+ kelime', '#ea580c'],
+  ['🌐', 'TOEFL iBT', '1.000+ kelime', '#059669'],
+  ['📝', 'PTE Academic', '1.000+ kelime', '#1c1c1a'],
+  ['🇬🇧', 'IELTS', '1.000+ kelime', '#e11d48'],
 ];
 
 const words = [
@@ -88,7 +88,7 @@ function WordList({active, elapsed}) {
     <>
       <div className={'token-title ' + (editing ? 'faded' : '')}><b>★</b><strong>Kişisel Liste</strong><span>⛶</span></div>
       <div className="token-tabs">
-        {editing ? <><span>⇵ Öncelik</span><b>Tamam</b></> : <><span>Kelimeler　<span className="muted">Zayıf</span></span><strong>1.900 ⋮</strong></>}
+        {editing ? <><span>⇵ Öncelik</span><b>Tamam</b></> : <><span>Kelimeler　<span className="muted">Zayıf</span></span><strong>3.900 ⋮</strong></>}
       </div>
       <div className="tokens">
         {words.map(([icon, word, tr, status, next, color], i) => (

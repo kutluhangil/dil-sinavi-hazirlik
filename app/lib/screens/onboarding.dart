@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../ui/l10n.dart';
@@ -30,6 +31,9 @@ class _OnboardingState extends State<Onboarding> {
     }
   }
 
+  /// The stores reject sign-in buttons that cannot work yet, so a release without a server goes past them.
+  bool get _asksLogin => !kReleaseMode || Scope.read(context).cloud.available;
+
   @override
   Widget build(BuildContext context) {
     final ice = Ice.of(context);
@@ -52,11 +56,11 @@ class _OnboardingState extends State<Onboarding> {
             if (isWide(context)) const IntroFeatures(),
           ],
           right: [
-            const IntroHero(),
+            IntroHero(bleed: isWide(context) ? 0 : 20),
             if (!isWide(context)) const IntroFeatures(),
           ],
           footer: Column(mainAxisSize: MainAxisSize.min, children: [
-            PrimaryButton(L.t(context, 'Başla', 'Get Started'), onTap: () => setState(() => _step = 1)),
+            PrimaryButton(L.t(context, 'Başla', 'Get Started'), onTap: () => setState(() => _step = _asksLogin ? 1 : 2)),
             LinkButton(L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
           ]),
         ),
@@ -78,7 +82,7 @@ class _OnboardingState extends State<Onboarding> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, spacing: 12, children: [
-                LinkButton(L.t(context, 'Geri', 'Back'), alignment: Alignment.centerLeft, onTap: () => setState(() => _step = 1)),
+                LinkButton(L.t(context, 'Geri', 'Back'), alignment: Alignment.centerLeft, onTap: () => setState(() => _step = _asksLogin ? 1 : 0)),
                 Flexible(
                   child: LinkButton(L.t(context, 'Gizlilik ve koşullar', 'Privacy & terms'), alignment: Alignment.centerRight, onTap: () => push(context, const LegalIndex())),
                 ),
@@ -103,12 +107,20 @@ class _OnboardingState extends State<Onboarding> {
     return PopScope(
       canPop: _step == 0,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && _step > 0) setState(() => _step--);
+        if (!didPop && _step > 0) setState(() => _step = _step == 2 && !_asksLogin ? 0 : _step - 1);
       },
       child: ColoredBox(
         color: ice.bg,
         child: Stack(children: [
-          const Positioned.fill(child: IceBackground()),
+          const Positioned.fill(child: ClassicIceBackground()),
+          // The links at the bottom stay readable on every wallpaper.
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, stops: const [.55, .9], colors: [ice.bg.withValues(alpha: 0), ice.bg.withValues(alpha: .86)]),
+              ),
+            ),
+          ),
           Positioned.fill(child: SlideSwitch(index: _step, child: page)),
         ]),
       ),

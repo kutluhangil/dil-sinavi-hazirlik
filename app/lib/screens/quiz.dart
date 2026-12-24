@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import '../logic/questions.dart';
 import '../logic/session.dart' show Answer;
 import '../logic/store.dart';
+import '../ui/l10n.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
@@ -82,8 +83,8 @@ class _QuizScreenState extends State<QuizScreen> {
           Padding(
             padding: EdgeInsets.fromLTRB(20, safe.top + 14, 20, 0),
             child: Row(spacing: 14, children: [
-              RoundGlass(icon: CupertinoIcons.xmark, label: _testing ? 'Testi kapat' : 'Soruları kapat', onTap: () => Navigator.of(context).maybePop()),
-              Expanded(flex: 4, child: ProgressBar(value: n / _all.length, label: 'Soru ${n + 1}, toplam ${_all.length}')),
+              RoundGlass(icon: CupertinoIcons.xmark, label: _testing ? L.t(context, 'Testi kapat', 'Close the test') : L.t(context, 'Soruları kapat', 'Close the questions'), onTap: () => Navigator.of(context).maybePop()),
+              Expanded(flex: 4, child: ProgressBar(value: n / _all.length, label: L.t(context, 'Soru ${n + 1}, toplam ${_all.length}', 'Question ${n + 1} of ${_all.length}'))),
               Flexible(child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, child: Text('${n + 1} / ${_all.length}', style: T.sub.bold.on(ice.ink2))))),
             ]),
           ),
@@ -95,7 +96,7 @@ class _QuizScreenState extends State<QuizScreen> {
                   radius: 38,
                   padding: const EdgeInsets.all(26),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 10, children: [
-                    Semantics(header: true, child: Text(q.prompt, style: (q.ask == Ask.gap ? T.sub.bold : T.title).on(q.ask == Ask.gap ? ice.ink2 : ice.ink))),
+                    Semantics(header: true, child: Text(L.prompt(context, q), style: (q.ask == Ask.gap ? T.sub.bold : T.title).on(q.ask == Ask.gap ? ice.ink2 : ice.ink))),
                     if (q.ask == Ask.gap) ...[
                       GapSentence(q, filled: done),
                       Text(w.enTr, style: T.sub.on(ice.ink2)),
@@ -110,9 +111,9 @@ class _QuizScreenState extends State<QuizScreen> {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 6),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 4, children: [
-                        Text(right ? 'Doğru' : 'Doğrusu: ${q.options[q.right]}', style: T.headline.on(right ? ice.tint : ice.no)),
+                        Text(right ? L.t(context, 'Doğru', 'Correct') : L.t(context, 'Doğrusu: ${q.options[q.right]}', 'Answer: ${q.options[q.right]}'), style: T.headline.on(right ? ice.tint : ice.no)),
                         Text('${w.lemma}: ${w.tr}', style: T.body.on(ice.ink)),
-                        if (w.synonyms.isNotEmpty) Text('Eş anlamlı: ${w.synonyms.join(', ')}', style: T.sub.on(ice.ink2)),
+                        if (w.synonyms.isNotEmpty) Text(L.t(context, 'Eş anlamlı: ${w.synonyms.join(', ')}', 'Synonyms: ${w.synonyms.join(', ')}'), style: T.sub.on(ice.ink2)),
                       ]),
                     ),
                   ),
@@ -126,7 +127,7 @@ class _QuizScreenState extends State<QuizScreen> {
               child: _testing
                   ? GlassButton('Bilmiyorum', onTap: () => _next(false))
                   : done
-                      ? PrimaryButton('Devam Et', onTap: () => _next(right))
+                      ? PrimaryButton(L.t(context, 'Devam Et', 'Continue'), onTap: () => _next(right))
                       : const SizedBox(width: double.infinity),
             ),
           ),
@@ -139,25 +140,25 @@ class _QuizScreenState extends State<QuizScreen> {
     final ice = Ice.of(context), right = _answers.where((a) => a.known).length, missed = [for (final a in _answers) if (!a.known) a.word.id];
     final text = _testing
         ? _moved == 0
-            ? 'Kelimelere baştan başlıyoruz.'
-            : '$_moved kelimeyi sona aldık. Önce bilmediklerini göreceksin; hiçbir kelime silinmedi.'
+            ? L.t(context, 'Kelimelere baştan başlıyoruz.', 'We start from the beginning of the words.')
+            : L.t(context, '$_moved kelimeyi sona aldık. Önce bilmediklerini göreceksin; hiçbir kelime silinmedi.', 'We moved $_moved words to the end. You will see the ones you do not know first; no word was deleted.')
         : missed.isEmpty
             ? 'Tam puan. Hepsini bildin.'
-            : 'Bu sorular tekrar planını değiştirmez. Yanlışlarını istersen şimdi kartlarla çalış.';
+            : L.t(context, 'Bu sorular tekrar planını değiştirmez. Yanlışlarını istersen şimdi kartlarla çalış.', 'These questions do not change your review plan. You can study your mistakes with cards now.');
     return Panes(nav: false, centered: true, left: [
       Center(
         child: Semantics(
-          label: '${_all.length} sorudan $right doğru',
+          label: L.t(context, '${_all.length} sorudan $right doğru', '$right of ${_all.length} correct'),
           excludeSemantics: true,
           child: Ring(value: right / _all.length, size: 168, stroke: 18, child: FittedBox(fit: BoxFit.scaleDown, child: Text('$right / ${_all.length}', style: T.large.on(ice.ink)))),
         ),
       ),
-      Semantics(header: true, child: Text(_testing ? 'Test bitti' : 'Prova bitti', textAlign: TextAlign.center, style: T.large.on(ice.ink))),
+      Semantics(header: true, child: Text(_testing ? L.t(context, 'Test bitti', 'Test finished') : L.t(context, 'Prova bitti', 'Practice finished'), textAlign: TextAlign.center, style: T.large.on(ice.ink))),
       Text(text, textAlign: TextAlign.center, style: T.body.on(ice.ink2)),
-      if (_testing) PrimaryButton('Kartlara Başla', onTap: _study) else if (missed.isNotEmpty) PrimaryButton('Yanlışları Çalış', onTap: () => _study(missed)),
-      LinkButton('Bitti', onTap: () => Navigator.of(context).pop()),
+      if (_testing) PrimaryButton(L.t(context, 'Kartlara Başla', 'Start Cards'), onTap: _study) else if (missed.isNotEmpty) PrimaryButton(L.t(context, 'Yanlışları Çalış', 'Study Mistakes'), onTap: () => _study(missed)),
+      LinkButton(L.t(context, 'Bitti', 'Done'), onTap: () => Navigator.of(context).pop()),
     ], right: [
-      HistoryCard(_answers, limit: _answers.length, missed: 'Yanlış'),
+      HistoryCard(_answers, limit: _answers.length, missed: L.t(context, 'Yanlış', 'Wrong')),
     ]);
   }
 }

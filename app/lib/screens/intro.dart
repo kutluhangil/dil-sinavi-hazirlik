@@ -5,15 +5,22 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart';
 
 import '../data/words.dart';
+import '../ui/falling_words.dart';
+import '../ui/l10n.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 
 /// Sana Learn inspired editorial opening hero: a crisp aluminum laptop perched
 /// on a studio stack of academic books, running a live Word Pop Captions kinetic
-/// typography loop driven by real vocabulary from the app's [WordBook].
+/// typography loop driven by real vocabulary from the app's [WordBook]. More words drop from above
+/// and pile up on and around the picture.
 class IntroHero extends StatefulWidget {
-  const IntroHero({super.key});
+  const IntroHero({super.key, this.bleed = 0});
+
+  /// How far the stage reaches into the page margin on both sides, to give the words more room.
+  final double bleed;
+
   @override
   State<IntroHero> createState() => _IntroHeroState();
 }
@@ -91,77 +98,88 @@ class _IntroHeroState extends State<IntroHero> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final word = _slides[_index % _slides.length];
-    return ExcludeSemantics(
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final maxW = min(box.maxWidth, 480.0);
-          final laptopW = maxW * 0.88;
-          final booksW = maxW * 0.94;
-          return Center(
-            child: SizedBox(
-              width: maxW,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _MacBookFrame(
-                    width: laptopW,
-                    word: word,
-                    beat: _beat,
-                    drift: _drift,
-                    onTap: () {
-                      if (_running) {
-                        setState(() => _index = (_index + 1) % _slides.length);
-                        _playSlide();
-                      }
-                    },
-                  ),
-                  // Flush contact overlap: aluminum base rests directly on top of the dark hardcover book.
-                  Transform.translate(
-                    offset: const Offset(0, -5),
-                    child: Stack(
-                      alignment: Alignment.topCenter,
-                      children: [
-                        // Subtle contact shadow cast by the laptop base onto the top book.
-                        Container(
-                          width: laptopW * 0.78,
-                          height: 10,
-                          decoration: const BoxDecoration(
-                            borderRadius: BorderRadius.all(Radius.elliptical(200, 12)),
-                            boxShadow: [BoxShadow(color: Color(0x520B1524), blurRadius: 12, spreadRadius: 1, offset: Offset(0, 2))],
-                          ),
+    return LayoutBuilder(builder: (context, box) {
+      final stage = min(box.maxWidth, 520.0) + widget.bleed * 2, picture = min(stage * .64, 330.0);
+      final laptop = picture * .9, lid = laptop * .62, books = picture * _booksShape;
+      final base = laptop * _MacBookFrame.lip / _MacBookFrame.width;
+      const sink = 5.0, above = 112.0;
+      final height = above + lid + base - sink + books, floor = above + lid + base - sink;
+      Rect middle(double width, double top, double h) => Rect.fromLTWH((stage - width) / 2, top, width, h);
+
+      return Center(
+        child: SizedBox(
+          width: stage - widget.bleed * 2,
+          height: height,
+          child: OverflowBox(
+            minWidth: stage,
+            maxWidth: stage,
+            child: FallingWords(
+              words: _rain,
+              height: height,
+              label: L.t(context, 'Laptop ve kitaplar, üzerlerine düşen İngilizce kelimeler', 'A laptop on books, with English words falling around them'),
+              style: T.note.bold,
+              clip: false,
+              dropFrom: 420,
+              obstacles: [
+                middle(laptop * .92, above, lid),
+                middle(laptop, above + lid, base),
+                middle(picture * .84, floor, books * .68),
+                middle(picture * .95, floor + books * .68, books * .32),
+              ],
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: SizedBox(
+                  width: picture,
+                  height: lid + base - sink + books,
+                  child: Stack(alignment: Alignment.topCenter, children: [
+                    Positioned(bottom: 0, child: Image.asset('assets/intro/books_stack.png', width: picture, height: books, fit: BoxFit.contain, filterQuality: FilterQuality.medium)),
+                    SizedBox(
+                      width: laptop,
+                      height: lid + base,
+                      child: FittedBox(
+                        child: _MacBookFrame(
+                          word: word,
+                          beat: _beat,
+                          drift: _drift,
+                          onTap: () {
+                            if (_running) {
+                              setState(() => _index = (_index + 1) % _slides.length);
+                              _playSlide();
+                            }
+                          },
                         ),
-                        SizedBox(
-                          width: booksW,
-                          child: Image.asset(
-                            'assets/intro/books_stack.png',
-                            fit: BoxFit.contain,
-                            filterQuality: FilterQuality.medium,
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-                  ),
-                ],
+                  ]),
+                ),
               ),
             ),
-          );
-        },
-      ),
-    );
+          ),
+        ),
+      );
+    });
   }
+
+  /// Height of the books picture for a width of one.
+  static const _booksShape = 574 / 900;
+
+  late final List<WordBadge> _rain = [
+    for (final (i, e) in const ['YDS', 'YÖKDİL', 'IELTS', 'TOEFL'].indexed) (text: e, colour: BadgeColour.values[i]),
+    for (final (i, w) in _slides.take(8).indexed) (text: w.lemma, colour: i % 3 == 0 ? BadgeColour.values[(i ~/ 3 + 4) % BadgeColour.values.length] : null),
+  ];
 }
 
+/// Drawn at one size and scaled as a whole, so its small print fits on every phone.
 class _MacBookFrame extends StatelessWidget {
-  const _MacBookFrame({required this.width, required this.word, required this.beat, required this.drift, required this.onTap});
-  final double width;
+  const _MacBookFrame({required this.word, required this.beat, required this.drift, required this.onTap});
+  static const width = 320.0, lip = 11.0;
   final Word word;
   final Animation<double> beat, drift;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final screenH = width * 0.62;
-    final lidW = width * 0.92;
+    const screenH = width * 0.62, lidW = width * 0.92;
     return GestureDetector(
       onTap: onTap,
       child: Column(
@@ -202,7 +220,7 @@ class _MacBookFrame extends StatelessWidget {
           // Aluminum unibody base lip + center thumb notch
           Container(
             width: width,
-            height: 11,
+            height: lip,
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
@@ -513,16 +531,16 @@ class _TagPill extends StatelessWidget {
 /// Compact Sana-style 2x2 capability grid for the welcome screen.
 class IntroFeatures extends StatelessWidget {
   const IntroFeatures({super.key});
-  static const _items = [
-    (CupertinoIcons.sparkles, 'Öğren', 'FSRS ile kalıcı tekrar'),
-    (CupertinoIcons.checkmark_shield_fill, 'Kanıtla', 'Uyarlanabilir hızlı kontrol'),
-    (CupertinoIcons.doc_text_fill, 'Prova', 'Sınav tipi sorular'),
-    (CupertinoIcons.wifi_slash, 'Çevrimdışı', 'Hesapsız ve reklamsız'),
-  ];
 
   @override
   Widget build(BuildContext context) {
     final ice = Ice.of(context);
+    final items = [
+      (CupertinoIcons.sparkles, L.t(context, 'Öğren', 'Learn'), L.t(context, 'FSRS ile kalıcı tekrar', 'Lasting recall with FSRS')),
+      (CupertinoIcons.checkmark_shield_fill, L.t(context, 'Kanıtla', 'Prove'), L.t(context, 'Uyarlanabilir hızlı kontrol', 'Adaptive quick checks')),
+      (CupertinoIcons.doc_text_fill, L.t(context, 'Prova', 'Practise'), L.t(context, 'Sınav tipi sorular', 'Exam-style questions')),
+      (CupertinoIcons.wifi_slash, L.t(context, 'Çevrimdışı', 'Offline'), L.t(context, 'Hesapsız ve reklamsız', 'No account, no ads')),
+    ];
     Widget cell((IconData, String, String) item) => Frost(
           radius: 20,
           padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
@@ -536,8 +554,8 @@ class IntroFeatures extends StatelessWidget {
         );
 
     return Column(spacing: 10, children: [
-      Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 10, children: [Expanded(child: cell(_items[0])), Expanded(child: cell(_items[1]))]),
-      Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 10, children: [Expanded(child: cell(_items[2])), Expanded(child: cell(_items[3]))]),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 10, children: [Expanded(child: cell(items[0])), Expanded(child: cell(items[1]))]),
+      Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 10, children: [Expanded(child: cell(items[2])), Expanded(child: cell(items[3]))]),
     ]);
   }
 }
@@ -549,11 +567,11 @@ class IntroPreviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final ice = Ice.of(context);
     return SubPage(
-      title: 'Dil Sınavı Hazırlık',
-      footer: PrimaryButton('Devam Et', onTap: () => Navigator.of(context).pop()),
+      title: L.t(context, 'Dil Sınavı Hazırlık', 'Exam Vocab Prep'),
+      footer: PrimaryButton(L.t(context, 'Devam Et', 'Continue'), onTap: () => Navigator.of(context).pop()),
       children: [
-        Text('Akademik sınav kelimelerini günde birkaç dakikada öğren ve gerçekten bildiğini kanıtla.', style: T.body.on(ice.ink2)),
-        const IntroHero(),
+        Text(L.t(context, 'Akademik sınav kelimelerini günde birkaç dakikada öğren ve gerçekten bildiğini kanıtla.', 'Learn academic exam words in minutes a day, and prove you really know them.'), style: T.body.on(ice.ink2)),
+        const IntroHero(bleed: 20),
         const IntroFeatures(),
       ],
     );

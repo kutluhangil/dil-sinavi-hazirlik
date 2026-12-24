@@ -14,12 +14,6 @@ class Question {
 
   /// For [Ask.gap]: the example sentence around the missing word.
   final String before, after;
-
-  String get prompt => switch (ask) {
-        Ask.meaning => '${word.lemma} ne demek?',
-        Ask.synonym => '${word.lemma} ile yakın anlamlı olan hangisi?',
-        Ask.gap => 'Boşluğa hangisi gelir?',
-      };
 }
 
 typedef _Form = ({String text, String ending, int start, int end});
@@ -54,7 +48,7 @@ class QuestionMaker {
     final used = [w], options = [right];
     for (final o in others) {
       if (options.length == 3) break;
-      if (used.any((x) => related(o, x)) || options.contains(text(o))) continue;
+      if (options.contains(text(o)) || used.any((x) => _close(o, x))) continue;
       used.add(o);
       options.add(text(o));
     }
@@ -69,6 +63,9 @@ class QuestionMaker {
     Set<String> english(Word w) => {w.lemma.toLowerCase(), for (final s in w.synonyms) s.toLowerCase()};
     return parts(a).intersection(parts(b)).isNotEmpty || english(a).intersection(english(b)).isNotEmpty;
   }
+
+  /// Also true when another word with the very same meaning is related: its meaning would be right too.
+  bool _close(Word o, Word x) => related(o, x) || _words().any((twin) => twin.tr == o.tr && related(twin, x));
 
   static bool _vowel(Word w) => RegExp('^[aeiouæɑɒʌəɜɪʊɔɛ]').hasMatch(w.ipa.replaceAll(RegExp('[ˈˌ/]'), ''));
 

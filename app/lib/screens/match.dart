@@ -121,8 +121,8 @@ class _MatchScreenState extends State<MatchScreen> {
             index: finished ? 1 : 0,
             axis: Axis.vertical,
             child: _left.isEmpty
-                ? SubPage(title: widget.title ?? 'Eşleştirme', children: [
-                    Text('Eşleştirme için en az iki farklı kelime gerekir.', style: T.body.on(ice.ink2)),
+                ? SubPage(title: widget.title ?? L.t(context, 'Eşleştirme', 'Matching'), children: [
+                    Text(L.t(context, 'Eşleştirme için en az iki farklı kelime gerekir.', 'Matching needs at least two different words.'), style: T.body.on(ice.ink2)),
                   ])
                 : finished
                     ? _result(context)
@@ -143,7 +143,7 @@ class _MatchScreenState extends State<MatchScreen> {
               ? Ice.danger
               : active
                   ? Ice.button
-                  : ice.card;
+                  : Frost.surface(context);
       final fg = bad || active ? white : done ? ice.tint : ice.ink;
       return Tap(
         onTap: done ? null : onTap,
@@ -161,7 +161,7 @@ class _MatchScreenState extends State<MatchScreen> {
           alignment: Alignment.centerLeft,
           child: Row(spacing: 8, children: [
             Expanded(child: Text(text, locale: english ? const Locale('en', 'GB') : null, style: (english ? T.headline : T.sub).on(fg))),
-            if (done) Icon(CupertinoIcons.checkmark_alt, size: 18, color: ice.tint, semanticLabel: 'eşleşti'),
+            if (done) Icon(CupertinoIcons.checkmark_alt, size: 18, color: ice.tint, semanticLabel: L.t(context, 'eşleşti', 'matched')),
           ]),
         ),
       );
@@ -176,7 +176,7 @@ class _MatchScreenState extends State<MatchScreen> {
               padding: EdgeInsets.fromLTRB(20, safe.top + 14, 20, 12),
               child: Row(spacing: 14, children: [
                 RoundGlass(icon: CupertinoIcons.xmark, label: 'Oyunu kapat', onTap: () => Navigator.of(context).maybePop()),
-                Expanded(flex: 4, child: ProgressBar(value: _matched.length / _left.length, label: '${_left.length} eşten ${_matched.length} tanesi tamam')),
+                Expanded(flex: 4, child: ProgressBar(value: _matched.length / _left.length, label: L.t(context, '${_left.length} eşten ${_matched.length} tanesi tamam', '${_matched.length} of ${_left.length} pairs done'))),
                 Flexible(child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, child: Text('${_matched.length} / ${_left.length}', style: T.sub.bold.on(ice.ink2))))),
               ]),
             ),

@@ -46,6 +46,13 @@ Dilolog ve TestBook'un Google Play sayfaları okunamadı.
 - ÖSYM soruları kopyalanmamalı. Örnek cümleler özgün yazılmalı, alan uzmanı denetlemeli.
 - 10.000 kelime ilk sürüm için fazla. Öneri: 1.500 denetlenmiş kelime (800 ortak akademik, 700 sağlık).
 
+## Çıkmış kelimeler (25 Aralık 2026)
+
+- [EnglishAFL listesi](https://github.com/Kayra0Z/ydt-kelime-listesi): 28 sınav (19 YDS, 9 YDT; 2018-2026), kelime başına sınav sayısı, CC BY-SA 4.0. Hangi dönemde geçtiği yazmıyor. Bağımsız ikinci bir listeyle karşılaştırıldı: 3.239 kelimenin 2.635'i orada da var, çelişki yok.
+- Doğru cevap dönemleri Preprise'ın herkese açık YDS kelime sayfasından. 2013-2021 için 102 cevabın 101'i bağımsız veriyle aynı sınav ve soru numarasında eşleşti; doğrulanamayan `fortifies` etiketsiz. 2022-2026 cevapları tek kaynaklı.
+- ÖSYM 2021'den sonra soruların yalnız %10'unu yayımlıyor. e-TEP, TOEFL, IELTS ve PTE geçmiş sınav yayımlamıyor.
+- Uygulamada: bütün liste (birkaç işlev sözcüğü dışında) özgün anlam ve cümlelerle yazıldı. Soru metni kopyalanmadı.
+
 ## İsim
 
 App Store (TR, ABD), Google Play araması ve .com/.app kayıtları 23 Aralık 2026'da kontrol edildi.

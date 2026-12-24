@@ -45,14 +45,12 @@ class Store extends ChangeNotifier {
     name = s['name'];
     bio = s['bio'];
     avatar = int.tryParse(s['avatar'] ?? '') ?? 0;
-    coverIndex = int.tryParse(s['cover'] ?? '') ?? 0;
-    wallpaperIndex = int.tryParse(s['wallpaper'] ?? '') ?? 1; // Default: Alpine Lake crisp iPhone wallpaper
+    wallpaperIndex = int.tryParse(s['wallpaper'] ?? '') ?? 1;
     wallpaperBlur = (double.tryParse(s['wallpaper_blur'] ?? '') ?? 0.0).clamp(0.0, 1.0);
     spatialMotion = s['spatial_motion'] != '0';
     appIcon = s['app_icon'] ?? 'v1';
     wallpaperBytes = _decodeB64(s['wallpaper_b64']);
     photoBytes = _decodeB64(s['photo_b64']);
-    coverBytes = _decodeB64(s['cover_b64']);
     lang = AppLang.byCode(s['lang']);
     tourDone = s['tour_done'] == '1';
     matchesCompleted = int.tryParse(s['matches_done'] ?? '') ?? 0;
@@ -93,14 +91,12 @@ class Store extends ChangeNotifier {
   String? name;
   String? bio;
   late int avatar;
-  late int coverIndex;
   late int wallpaperIndex;
   late double wallpaperBlur;
   late bool spatialMotion;
   late String appIcon;
   Uint8List? wallpaperBytes;
   Uint8List? photoBytes;
-  Uint8List? coverBytes;
   late AppLang lang;
   late bool tourDone;
   late int matchesCompleted;
@@ -168,10 +164,20 @@ class Store extends ChangeNotifier {
   int get today => dayOf(now());
   int? get daysLeft => examDate == null ? null : dayOf(examDate!) - today;
 
-  void setExam(Exam e) => _save(() => exam = e, 'exam', e.id);
+  void setExam(Exam e) {
+    _save(() => exam = e, 'exam', e.id);
+    refreshWidget();
+  }
   void setExamDate(DateTime? d) => _save(() => examDate = d, 'exam_date', d == null ? null : '${d.year}-${_two(d.month)}-${_two(d.day)}');
-  void setGoal(int g) => _save(() => goal = g, 'goal', '$g');
-  void setLang(AppLang l) => _save(() => lang = l, 'lang', l.code);
+  void setGoal(int g) {
+    _save(() => goal = g, 'goal', '$g');
+    refreshWidget();
+  }
+  void setLang(AppLang l) {
+    _save(() => lang = l, 'lang', l.code);
+    planReminders(); // Pending ones still carry the old language.
+    refreshWidget();
+  }
   void setWallpaper(int index) {
     wallpaperBytes = null;
     db.set('wallpaper_b64', null);
@@ -216,28 +222,36 @@ class Store extends ChangeNotifier {
     syncNow();
   }
 
+  /// How long the widget stays right without the app being opened.
+  static const _widgetDays = 14;
+
   Future<void> refreshWidget() async {
     final w = homeWidget;
     if (w == null || order.isEmpty) return;
-    final d = dailyWord;
-    final t = treasury;
+    final from = today;
     await w.update(
-      done: doneToday,
-      goal: target,
-      streak: currentStreak,
-      word: d.lemma,
-      meaning: d.tr,
+      days: [
+        for (var day = from; day < from + _widgetDays; day++)
+          (
+            day: day,
+            done: day == from ? doneToday : 0,
+            goal: day == from ? target : goal,
+            streak: streak(_completedDays, day),
+            word: wordOfDay(day).lemma,
+            meaning: wordOfDay(day).tr,
+          ),
+      ],
       exam: exam.title,
-      lasting: t.lasting,
-      xp: totalXp,
+      lasting: treasury.lasting,
       iconId: appIcon,
+      english: lang == AppLang.en,
     );
   }
 
   // ---------- Custom lists ----------
   int createList(String raw) {
     final clean = raw.trim();
-    if (clean.isEmpty) throw const AppError('Liste adı boş olamaz.');
+    if (clean.isEmpty) throw const AppError('Liste adı boş olamaz.', 'The list needs a name.');
     final name = clean.length > 40 ? clean.substring(0, 40) : clean;
     final id = db.createList(name, now().toUtc());
     customLists = db.lists();
@@ -313,35 +327,23 @@ class Store extends ChangeNotifier {
     required String nameText,
     required String bioText,
     required int avatarIndex,
-    required int cover,
     Uint8List? photo,
     bool clearPhoto = false,
-    Uint8List? coverImage,
-    bool clearCover = false,
   }) {
     final cleanName = nameText.trim();
     final cleanBio = bioText.trim();
     name = cleanName.isEmpty ? null : cleanName;
     bio = cleanBio.isEmpty ? null : cleanBio;
     avatar = avatarIndex;
-    coverIndex = cover;
     db.set('name', name);
     db.set('bio', bio);
     db.set('avatar', '$avatar');
-    db.set('cover', '$coverIndex');
     if (clearPhoto) {
       photoBytes = null;
       db.set('photo_b64', null);
     } else if (photo != null) {
       photoBytes = photo;
       db.set('photo_b64', base64Encode(photo));
-    }
-    if (clearCover) {
-      coverBytes = null;
-      db.set('cover_b64', null);
-    } else if (coverImage != null) {
-      coverBytes = coverImage;
-      db.set('cover_b64', base64Encode(coverImage));
     }
     _checkAchievements();
     notifyListeners();
@@ -371,7 +373,7 @@ class Store extends ChangeNotifier {
     return true;
   }
 
-  Future<void> planReminders() => reminders.schedule(reminder == null ? const [] : reminderTimes(now(), reminder!, skipToday: days[today]?.complete ?? false));
+  Future<void> planReminders() => reminders.schedule(reminder == null ? const [] : reminderTimes(now(), reminder!, skipToday: days[today]?.complete ?? false), english: lang == AppLang.en);
 
   void _save(VoidCallback change, String key, String? value) {
     change();
@@ -546,12 +548,15 @@ class Store extends ChangeNotifier {
 
   // ---------- Numbers for the screens ----------
   int get totalXp => days.values.fold(0, (n, d) => n + d.xp);
-  int get currentStreak => _keep('streak', () => streak({for (final e in days.entries) if (e.value.complete) e.key}, today));
+  int get currentStreak => _keep('streak', () => streak(_completedDays, today));
+  Set<int> get _completedDays => {for (final e in days.entries) if (e.value.complete) e.key};
 
   /// The word of the day never needs a connection.
-  Word get dailyWord {
+  Word get dailyWord => wordOfDay(today);
+
+  Word wordOfDay(int day) {
     final list = order;
-    return book.words[list[today % list.length]]!;
+    return book.words[list[day % list.length]]!;
   }
 
   /// Weak word ids with how often they were missed.
@@ -566,6 +571,15 @@ class Store extends ChangeNotifier {
     }
     return out;
   }
+
+  /// Words whose latest answer was right, the newest first. Progress that came from another phone
+  /// has no answers here; there a memory of two days or more counts as known.
+  List<Word> get knownWords => _keep('knownWords', () {
+        final right = db.lastAnswers();
+        final known = [for (final c in cards.values) if (book.words.containsKey(c.wordId) && (right[c.wordId] ?? c.stability >= 2)) c]
+          ..sort((a, b) => b.lastReview.compareTo(a.lastReview));
+        return List.unmodifiable([for (final c in known) book.words[c.wordId]!]);
+      });
 
   ({int lasting, int growing, int fresh}) get treasury => _keep('treasury', _treasury);
 
@@ -598,7 +612,7 @@ class Store extends ChangeNotifier {
     final s = longestStreak, met = cards.length, combo = bestCombo;
     final lastingCount = cards.values.where((c) => c.lasting).length;
     final hasCompletedDay = days.values.any((d) => d.complete) ? 1 : 0;
-    final customized = (name != null || bio != null || photoBytes != null || coverBytes != null || coverIndex > 0) ? 1 : 0;
+    final customized = (name != null || bio != null || photoBytes != null) ? 1 : 0;
     final progressById = <String, int>{
       'first_word': met,
       'ten_words': met,
@@ -760,7 +774,7 @@ class Store extends ChangeNotifier {
 
   void _erase() {
     db.eraseProgress();
-    for (final k in ['account', 'pulled_at', 'rounds', 'finished_rounds', 'name', 'bio', 'avatar', 'cover', 'photo_b64', 'cover_b64', 'matches_done', 'unlocked_achievements', 'later', 'perfect', 'ai_consent']) {
+    for (final k in ['account', 'pulled_at', 'rounds', 'finished_rounds', 'name', 'bio', 'avatar', 'photo_b64', 'wallpaper_b64', 'matches_done', 'unlocked_achievements', 'later', 'perfect', 'ai_consent']) {
       db.set(k, null);
     }
     _achievementQueue.clear();

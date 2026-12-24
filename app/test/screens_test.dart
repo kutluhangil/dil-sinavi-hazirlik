@@ -1,10 +1,13 @@
 import 'package:dilsinavihazirlik/data/words.dart';
 import 'package:dilsinavihazirlik/logic/questions.dart';
 import 'package:dilsinavihazirlik/main.dart';
+import 'package:dilsinavihazirlik/screens/open.dart';
 import 'package:dilsinavihazirlik/screens/profile.dart' show SwitchRow;
 import 'package:dilsinavihazirlik/screens/question.dart';
 import 'package:dilsinavihazirlik/screens/round.dart';
 import 'package:dilsinavihazirlik/services/services.dart';
+import 'package:dilsinavihazirlik/ui/backdrop.dart';
+import 'package:dilsinavihazirlik/ui/l10n.dart';
 import 'package:dilsinavihazirlik/ui/motion.dart';
 import 'package:dilsinavihazirlik/ui/parts.dart';
 import 'package:dilsinavihazirlik/ui/theme.dart';
@@ -92,6 +95,27 @@ void main() {
     expect(find.text('Bugün'), findsWidgets);
     expect(f.store.rounds, 1);
     await t.pump(const Duration(seconds: 6));
+  });
+
+  testWidgets('a word from a real exam says so on the card, the word page and in the list', (t) async {
+    final f = Fixture()..store.finishOnboarding(), book = f.store.book;
+    Word word(String lemma) => book.words.values.firstWhere((w) => w.lemma == lemma);
+    for (final (lemma, label) in [('deterioration', 'Çıkmış soru · YDS 2014/1'), ('agriculture', 'Çıkmış kelime · 12 sınavda')]) {
+      final w = word(lemma);
+      await t.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: Scope(store: f.store, child: FlipCard(word: w, past: book.pastUse(w), flipped: false, onSay: () {})),
+      ));
+      expect(find.text(label), findsOneWidget);
+    }
+    await open(t, f);
+    openWords(t.element(find.text('Başla')), WordFilter.past);
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(EditableText), 'agriculture');
+    await t.pumpAndSettle();
+    await tap(t, find.text('agriculture').last);
+    await t.pumpAndSettle();
+    expect(find.textContaining('12 / $pastExams (YDS ve YDT, 2018–2026)'), findsOneWidget);
   });
 
   testWidgets('a whole round ends with the summary, checks included', (t) async {
@@ -183,7 +207,7 @@ void main() {
     await tap(t, find.text('Sınav soruları'));
     for (var i = 0; i < 10; i++) {
       final q = t.widget<OptionList>(find.byType(OptionList)).question;
-      expect(find.text(q.prompt), findsOneWidget);
+      expect(find.text(L.prompt(t.element(find.byType(OptionList)), q)), findsOneWidget);
       if (q.ask == Ask.gap) expect(find.text(q.word.enTr), findsOneWidget);
       await tap(t, find.text(q.options[i < 2 ? (q.right + 1) % 3 : q.right]).last);
       expect(find.text(i < 2 ? 'Doğrusu: ${q.options[q.right]}' : 'Doğru'), findsOneWidget);
@@ -216,7 +240,7 @@ void main() {
     expect(find.text('Anlamını Göster'), findsOneWidget);
   });
 
-  testWidgets('name, bio, cover and picture are saved and unlock profile achievement', (t) async {
+  testWidgets('name, bio and picture are saved and unlock profile achievement', (t) async {
     final f = Fixture()..store.finishOnboarding();
     await open(t, f);
     await tap(t, find.text('Profil'));
@@ -337,7 +361,7 @@ void main() {
             for (var i = 0; i < 10; i++) {
               final q = t.widget<OptionList>(find.byType(OptionList)).question;
               await tap(t, find.text(q.options[(q.right + i) % 3]).last);
-              expect(t.takeException(), isNull, reason: 'question ${q.prompt}');
+              expect(t.takeException(), isNull, reason: 'question ${q.word.lemma}, ${q.ask}');
               await tap(t, find.text('Devam Et'));
             }
             expect(t.takeException(), isNull, reason: 'practice result');
@@ -553,7 +577,7 @@ void main() {
     expect(f.store.lang.code, 'en');
     expect(find.text('Wallpaper & Theme'), findsOneWidget);
     expect(find.text('App Language / Dil'), findsOneWidget);
-    await tap(t, find.byWidgetPredicate((w) => w is RoundGlass && w.label == 'Geri'));
+    await tap(t, find.byWidgetPredicate((w) => w is RoundGlass && w.label == 'Back'));
     expect(find.text('Profile'), findsWidgets);
     expect(find.text('Achievements'), findsOneWidget);
     await tap(t, find.bySemanticsLabel('Today'));
@@ -588,10 +612,41 @@ void main() {
     expect(f.store.wallpaperBlur, closeTo(0.0, 0.01));
     await tap(t, find.text('Bokeh'));
     expect(f.store.wallpaperBlur, closeTo(0.90, 0.01));
-    await t.scrollUntilVisible(find.text('Gece Gözlemevi'), 250, scrollable: find.byType(Scrollable).last);
-    await tap(t, find.text('Gece Gözlemevi'));
+    await t.scrollUntilVisible(find.text('Kelime Takımyıldızı'), 250, scrollable: find.byType(Scrollable).last);
+    await tap(t, find.text('Kelime Takımyıldızı'));
     expect(f.store.wallpaperIndex, 2);
     expect(t.takeException(), isNull);
+  });
+
+  testWidgets('leaving in the middle of a round updates the home screen widget', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    await open(t, f);
+    f.store.review(f.store.queue().first, known: true);
+    f.homeWidget.updates.clear();
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    expect(f.homeWidget.updates.single.days.first.done, 1);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump();
+  });
+
+  testWidgets('a drawing shows light paper by day and dark paper by night', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    ColorFilter? filter() {
+      final box = t.widget<DecoratedBox>(find.descendant(of: find.byType(WallpaperArt), matching: find.byType(DecoratedBox)).first);
+      return (box.decoration as BoxDecoration).image!.colorFilter;
+    }
+
+    addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
+    for (final (index, theme) in wallpaperThemes.indexed.where((e) => e.$2.asset != null)) {
+      f.store.setWallpaper(index);
+      for (final dark in const [false, true]) {
+        t.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
+        await open(t, f);
+        expect(filter() == null, theme.darkArt == dark, reason: '${theme.id}, dark: $dark');
+      }
+    }
   });
 
   testWidgets('app icon switcher switches native icon and persists selection', (t) async {
@@ -627,7 +682,7 @@ void main() {
     await t.scrollUntilVisible(find.text('Widget’ı Şimdi Güncelle'), 240, scrollable: find.byType(Scrollable).last);
     await tap(t, find.text('Widget’ı Şimdi Güncelle'));
     expect(find.text('Widget Güncellendi ✓'), findsOneWidget);
-    expect(f.homeWidget.updates.last.done, 6);
+    expect(f.homeWidget.updates.last.days.first.done, 6);
     expect(f.homeWidget.updates.last.exam, 'YDS');
     expect(t.takeException(), isNull);
   });

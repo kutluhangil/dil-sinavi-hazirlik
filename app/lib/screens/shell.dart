@@ -41,6 +41,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) _wake();
+    // The home screen comes next, maybe in the middle of a round.
+    if (state == AppLifecycleState.hidden && mounted) Scope.read(context).refreshWidget();
   }
 
   /// New day or new data: redraw, upload what is waiting, plan the reminders again.

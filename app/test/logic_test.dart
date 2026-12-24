@@ -9,6 +9,7 @@ import 'package:dilsinavihazirlik/logic/rules.dart';
 import 'package:dilsinavihazirlik/logic/session.dart';
 import 'package:dilsinavihazirlik/logic/store.dart';
 import 'package:dilsinavihazirlik/services/services.dart';
+import 'package:dilsinavihazirlik/ui/l10n.dart';
 import 'package:dilsinavihazirlik/ui/quality.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -302,6 +303,14 @@ void main() {
       expect(f.reminders.planned, isNotEmpty);
     });
 
+    test('YDS starts with right answers of real papers and ends with words that never turned up', () {
+      final book = Fixture().store.book, order = book.orderFor(Exam.yds), uses = [for (final id in order) book.pastUse(book.words[id]!)];
+      expect(uses.first!.answers, isNotEmpty);
+      expect(uses.take(3000), everyElement(isNotNull));
+      expect(uses.last, isNull);
+      expect(order.toSet(), hasLength(order.length));
+    });
+
     test('every exam has words', () {
       final f = Fixture();
       for (final e in Exam.values) {
@@ -479,7 +488,32 @@ void main() {
       expect({for (final w in words) w.tr}, hasLength(Store.matchSize));
       f.study(3);
       expect(f.homeWidget.updates, isNotEmpty);
-      expect(f.homeWidget.updates.last.done, 3);
+      expect(f.homeWidget.updates.last.days.first.done, 3);
+    });
+
+    test('the widget knows the coming days, so it is right when the app stays closed', () {
+      final f = Fixture();
+      f.study(30);
+      final days = f.homeWidget.updates.last.days, today = f.store.today;
+      expect([for (final d in days) d.day], [for (var i = 0; i < 14; i++) today + i]);
+      expect(days[0].done, 30);
+      expect(days[0].streak, 1);
+      // Tomorrow starts at zero with a new word, and the streak still stands.
+      expect((days[1].done, days[1].streak), (0, 1));
+      expect(days[1].word, isNot(days[0].word));
+      // Days without study end the streak.
+      expect(days.last.streak, 0);
+      expect(days[1].word, f.store.wordOfDay(today + 1).lemma);
+    });
+
+    test('language, exam and goal reach the widget at once', () {
+      final f = Fixture();
+      f.store.setLang(AppLang.en);
+      expect(f.homeWidget.updates.last.english, isTrue);
+      f.store.setExam(Exam.values.last);
+      expect(f.homeWidget.updates.last.exam, Exam.values.last.title);
+      f.store.setGoal(50);
+      expect(f.homeWidget.updates.last.days[1].goal, 50);
     });
 
     test('AI explanation requires explicit consent and caches per word', () async {

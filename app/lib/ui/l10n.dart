@@ -1,7 +1,9 @@
 import 'package:flutter/widgets.dart';
 
 import '../data/words.dart';
+import '../logic/questions.dart';
 import '../screens/open.dart';
+import '../services/services.dart';
 import 'parts.dart';
 
 enum AppLang {
@@ -21,6 +23,14 @@ abstract final class L {
 
   static String t(BuildContext c, String trText, String enText) => en(c) ? enText : trText;
   static String read(BuildContext c, String trText, String enText) => enRead(c) ? enText : trText;
+
+  static String error(BuildContext c, AppError e) => read(c, e.message, e.english ?? e.message);
+
+  static String prompt(BuildContext c, Question q) => switch (q.ask) {
+        Ask.meaning => t(c, '${q.word.lemma} ne demek?', 'What does ${q.word.lemma} mean?'),
+        Ask.synonym => t(c, '${q.word.lemma} ile yakın anlamlı olan hangisi?', 'Which one is close in meaning to ${q.word.lemma}?'),
+        Ask.gap => t(c, 'Boşluğa hangisi gelir?', 'Which one fills the gap?'),
+      };
 
   static const _monthsTr = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   static const _monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -54,6 +64,7 @@ abstract final class L {
   static String filterLabel(BuildContext c, WordFilter f) => en(c)
       ? switch (f) {
           WordFilter.all => 'All',
+          WordFilter.past => 'Past exams',
           WordFilter.weak => 'Weak',
           WordFilter.favourites => 'Favourites',
           WordFilter.growing => 'Learning',

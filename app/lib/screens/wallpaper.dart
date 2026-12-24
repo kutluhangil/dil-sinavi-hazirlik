@@ -29,7 +29,7 @@ class _WallpaperPageState extends State<WallpaperPage> {
         Scope.read(context).setCustomWallpaper(bytes);
       }
     } on AppError catch (e) {
-      if (mounted) await note(context, e.message);
+      if (mounted) await note(context, L.error(context, e));
     }
   }
 
@@ -90,8 +90,8 @@ class _WallpaperPageState extends State<WallpaperPage> {
                         curve: Curves.easeOutCubic,
                         transform: Matrix4.identity()
                           ..translateByDouble(-_previewTilt.dx * 10, -_previewTilt.dy * 10, 0, 1),
-                        child: Glass(
-                          radius: BorderRadius.circular(22),
+                        child: Frost(
+                          radius: 22,
                           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                           child: Column(mainAxisSize: MainAxisSize.min, spacing: 4, children: [
                             Text(
@@ -305,7 +305,7 @@ class _ThemeCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(19),
           child: Stack(fit: StackFit.expand, children: [
             if (theme.asset != null)
-              Image.asset(theme.asset!, fit: BoxFit.cover, gaplessPlayback: true)
+              WallpaperArt(theme: theme, width: 540)
             else
               DecoratedBox(
                 decoration: BoxDecoration(

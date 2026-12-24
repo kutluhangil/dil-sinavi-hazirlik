@@ -7,7 +7,6 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 ## 1. Hemen
 
 - [ ] **Premium kelimeleri yedekle.** `content/premium/` klasörü yalnız bu Mac'te; GitHub'da bilerek yok. Bir diske veya özel bir depoya kopyala.
-- [ ] **Dalı eşle.** Terminalde bir kez: `cd ~/dil-sinavi-hazirlik && git branch -u origin/main`
 - [ ] **GitHub hesabında iki adımlı doğrulamayı aç.**
 - [ ] **Depo ayarları** (github.com, depo, Settings):
   - Branches: `main` için koruma kuralı; `checks`, `app`, `android`, `ios` işleri zorunlu
@@ -23,7 +22,7 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 ## 3. Kelimeleri onaylat
 
-1.167 kelimenin hiçbiri henüz onaylı değil. Yanlış anlam, uygulamanın en büyük riski.
+4.205 kelimenin hiçbiri henüz onaylı değil. Yanlış anlam, uygulamanın en büyük riski.
 
 - [ ] Denetçi bul: akademik İngilizce için bir dil uzmanı, sağlık seti için ayrıca sağlık alanından biri.
 - [ ] Dosyaları ver: `content/free/*.tsv` ve `content/premium/*.tsv`. Excel, Numbers veya Google E-Tablolar ile açılır.
@@ -43,15 +42,17 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 - [ ] Metinleri bir hukukçuya göster, sonra "Taslak" satırlarını sil. `aydinlatma.md` sunucu fazında gerekecek, şimdi dokunma.
 - [ ] Kontrol: `python3 web/build.py --release` hata vermemeli.
-- [ ] Sayfaları yayınla: Settings, Pages, Source: GitHub Actions. Sonra Actions, "Web pages", Run workflow. Mağazalar gizlilik sayfasının adresini ister.
+- [ ] Bana "siteyi yayınla" de. Mağazaya yazılacak gizlilik adresi: https://dil-sinavi.kutluhangil.dev/gizlilik.html
 
 ## 5. Gerçek telefonda dene
 
 - [ ] Mac'e Xcode (App Store) ve [Android Studio](https://developer.android.com/studio) kur.
-- [ ] Telefonu bağla: `cd ~/dil-sinavi-hazirlik/app && ~/development/flutter/bin/flutter run --release`
+- [ ] Telefonu bağla: `cd /Volumes/ProjectClaude/dil-sinavi-hazirlik/app && flutter run --release`
 - [ ] Şunları dene:
   - Bir tur bitir; uygulamayı kapatıp aç, ilerleme duruyor mu
   - Uçak modunda çalışıyor mu
+  - İlk açılışta ve Profil'de telefonu eğ ve salla: kelimeler eğdiğin yöne kayıyor, sallayınca zıplıyor mu (simülatörde algılayıcı yok, yalnız gerçek telefonda görülür)
+  - Ana ekrana widget ekle; bir tur çalışınca sayı değişiyor mu
   - Telaffuz sesi geliyor mu
   - Yedek al, başka bir telefonda geri yükle (dosya seçici gerçek cihazda hiç denenmedi)
   - Günlük hatırlatmayı birkaç dakika sonraya kur, geliyor mu
@@ -65,7 +66,7 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 - [x] [Apple Developer Program](https://developer.apple.com/programs/) (hesap mevcut)
 - [x] [Google Play Console](https://play.google.com/console/signup) (hesap mevcut)
 - [ ] **Android imza anahtarını** oluştur ve yedekle; komut [docs/yayin.md](docs/yayin.md) içinde. Anahtarı ve parolasını kimseyle paylaşma, GitHub'a koyma.
-- [ ] **iOS imzası:** `app/ios/Runner.xcworkspace` dosyasını Xcode'da aç, Signing & Capabilities altında takımını seç.
+- [ ] **iOS imzası:** `app/ios/Runner.xcworkspace` dosyasını Xcode'da aç, Signing & Capabilities altında **Runner** ve **DailyWidgetExtension** hedeflerinin ikisinde de takımını seç. App Group (`group.app.dilsinavihazirlik`) kendiliğinden kaydolur.
 
 ## 7. Mağaza sayfaları
 

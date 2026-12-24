@@ -129,6 +129,11 @@ class Db {
           r['word_id'] as int: r['n'] as int
       };
 
+  /// Whether the latest answer to each word was right.
+  Map<int, bool> lastAnswers() => {
+        for (final r in _db.select('select word_id, rating, max(at) from events group by word_id')) r['word_id'] as int: (r['rating'] as int) >= 3
+      };
+
   int bestCombo() => _db.select('select coalesce(max(combo), 0) c from events').first['c'] as int;
 
   List<EventRow> unsynced(int limit, DateTime before) => [

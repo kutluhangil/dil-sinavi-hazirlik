@@ -14,7 +14,8 @@ Sınavın için gereken akademik kelimeleri kısa turlarla öğren.
 
 Kartı sağa kaydır: biliyorum. Sola kaydır: bilmiyorum, yarın yeniden gelsin. Uygulama "biliyorum" dediğin kelimeyi ara sıra sorar; böylece gerçekten bildiğinden emin olursun.
 
-• 900'e yakın kelime: ortak akademik ve sağlık bilimleri setleri
+• 3.900 kelime; 3.000'den fazlası 2018-2026 YDS ve YDT sınavlarında geçti
+• Kartta etiket: kelime kaç sınavda geçti, hangi dönem doğru cevaptı
 • Her kelimede Türkçe anlam, okunuş, örnek cümle, çevirisi ve eş anlamlıları
 • Boşluk doldurma ve yakın anlam sorularıyla prova
 • 20 soruluk seviye testi: bildiklerin sona kalır

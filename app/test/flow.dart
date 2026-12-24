@@ -37,8 +37,10 @@ Future<void> useTheApp(WidgetTester t) async {
     await tap(find.text('Bilmiyorum'));
   }
   await until(find.text('Bugünlük tamam'));
-  if (find.text('BAŞARIM AÇILDI').evaluate().isNotEmpty) {
-    await tap(find.text('BAŞARIM AÇILDI'));
+  // On a slow machine the notice of a new achievement comes late, and lies over the button for a while.
+  await t.pump(const Duration(seconds: 1));
+  for (var i = 0; i < 100 && find.text('BAŞARIM AÇILDI').evaluate().isNotEmpty; i++) {
+    await t.pump(const Duration(milliseconds: 200));
   }
   await tap(find.text('Bitti'));
   for (final s in ['Özet', 'Profil', 'Bugün']) {

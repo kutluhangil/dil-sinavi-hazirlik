@@ -1,65 +1,78 @@
 // iOS Home Screen & Lock Screen Widget (WidgetKit).
-// Setup in Xcode with your Apple Developer Signing Team:
-// 1. Add App Group "group.app.dilsinavihazirlik" to Runner and the DailyWidget Extension target.
-// 2. File -> New -> Target -> Widget Extension ("DailyWidget") and use this Swift file.
+// The app writes the values into the App Group "group.app.dilsinavihazirlik" (AppDelegate.swift).
 import SwiftUI
 import WidgetKit
 
+/// What the widget shows on one calendar day. The app writes the coming days in advance,
+/// so the widget turns the page at midnight without the app being opened.
+struct Day: Decodable {
+  var day = 0
+  var done = 0
+  var goal = 30
+  var streak = 0
+  var word = "ubiquitous"
+  var meaning = "her yerde bulunan, yaygın"
+}
+
 struct DailyEntry: TimelineEntry {
   let date: Date
-  let done: Int
-  let goal: Int
-  let streak: Int
-  let word: String
-  let meaning: String
+  let today: Day
   let exam: String
   let lasting: Int
-  let xp: Int
+  let english: Bool
 
-  var progress: Double {
-    min(1.0, max(0.0, Double(done) / Double(max(1, goal))))
+  var done: Int { today.done }
+  var goal: Int { max(1, today.goal) }
+  var streak: Int { today.streak }
+  var word: String { today.word }
+  var meaning: String { today.meaning }
+  var progress: Double { min(1, max(0, Double(done) / Double(goal))) }
+
+  var days: String { english ? "\(streak) d" : "\(streak) gün" }
+  var percent: String {
+    let value = Int((progress * 100).rounded())
+    return english ? "\(value)%" : "%\(value)"
   }
+
+  func text(_ turkish: String, _ englishText: String) -> String { english ? englishText : turkish }
 }
 
 struct DailyProvider: TimelineProvider {
-  private func load() -> DailyEntry {
-    let d = UserDefaults(suiteName: "group.app.dilsinavihazirlik") ?? UserDefaults.standard
-    let goal = d.integer(forKey: "widget_goal")
-    return DailyEntry(
-      date: Date(),
-      done: d.integer(forKey: "widget_done"),
-      goal: goal > 0 ? goal : 30,
-      streak: d.integer(forKey: "widget_streak"),
-      word: d.string(forKey: "widget_word") ?? "ubiquitous",
-      meaning: d.string(forKey: "widget_meaning") ?? "her yerde bulunan, yaygın",
-      exam: d.string(forKey: "widget_exam") ?? "YDS",
-      lasting: d.integer(forKey: "widget_lasting"),
-      xp: d.integer(forKey: "widget_xp")
-    )
+  /// One entry per known day, from today on. Never empty.
+  private func entries() -> [DailyEntry] {
+    let store = UserDefaults(suiteName: "group.app.dilsinavihazirlik") ?? .standard
+    let known = store.string(forKey: "widget_days").flatMap { try? JSONDecoder().decode([Day].self, from: Data($0.utf8)) } ?? []
+
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = .current
+    let now = Date(), midnight = calendar.startOfDay(for: now)
+    let today = Int(((midnight.timeIntervalSince1970 + Double(TimeZone.current.secondsFromGMT(for: midnight))) / 86400).rounded())
+
+    func entry(_ day: Day, at date: Date) -> DailyEntry {
+      DailyEntry(
+        date: date,
+        today: day,
+        exam: store.string(forKey: "widget_exam") ?? "YDS",
+        lasting: store.integer(forKey: "widget_lasting"),
+        english: store.bool(forKey: "widget_english")
+      )
+    }
+    let current = known.last { $0.day <= today } ?? known.first ?? Day()
+    return [entry(current, at: now)] + known.filter { $0.day > today }.compactMap { day in
+      calendar.date(byAdding: .day, value: day.day - today, to: midnight).map { entry(day, at: $0) }
+    }
   }
 
   func placeholder(in context: Context) -> DailyEntry {
-    DailyEntry(
-      date: Date(),
-      done: 18,
-      goal: 30,
-      streak: 11,
-      word: "ubiquitous",
-      meaning: "her yerde bulunan, yaygın",
-      exam: "YDS",
-      lasting: 84,
-      xp: 420
-    )
+    DailyEntry(date: Date(), today: Day(done: 18, streak: 11), exam: "YDS", lasting: 84, english: false)
   }
 
   func getSnapshot(in context: Context, completion: @escaping (DailyEntry) -> Void) {
-    completion(load())
+    completion(entries()[0])
   }
 
   func getTimeline(in context: Context, completion: @escaping (Timeline<DailyEntry>) -> Void) {
-    let entry = load()
-    let next = Calendar.current.date(byAdding: .hour, value: 1, to: Date()) ?? Date().addingTimeInterval(3600)
-    completion(Timeline(entries: [entry], policy: .after(next)))
+    completion(Timeline(entries: entries(), policy: .atEnd))
   }
 }
 
@@ -142,7 +155,7 @@ struct DailyWidgetView: View {
           HStack(spacing: 4) {
             Image(systemName: "flame.fill")
               .font(.system(size: 10, weight: .bold))
-            Text("\(entry.streak) gün · \(entry.done)/\(entry.goal)")
+            Text("\(entry.days) · \(entry.done)/\(entry.goal)")
               .font(.system(size: 11, weight: .bold, design: .rounded))
           }
           .opacity(0.85)
@@ -170,7 +183,7 @@ struct DailyWidgetView: View {
         ZStack {
           ProgressRing(progress: entry.progress, lineWidth: 5.5, dark: dark)
             .frame(width: 46, height: 46)
-          Text("\(Int((entry.progress * 100).rounded()))%")
+          Text(entry.percent)
             .font(.system(size: 11, weight: .heavy, design: .rounded))
             .foregroundStyle(ink)
         }
@@ -189,7 +202,7 @@ struct DailyWidgetView: View {
         .clipShape(Capsule())
       }
       Spacer(minLength: 2)
-      Text("\(entry.done)/\(entry.goal) kelime · \(entry.exam)")
+      Text("\(entry.done)/\(entry.goal) \(entry.text("kelime", "words")) · \(entry.exam)")
         .font(.system(size: 10.5, weight: .bold, design: .rounded))
         .foregroundStyle(clay)
         .lineLimit(1)
@@ -215,7 +228,7 @@ struct DailyWidgetView: View {
             Text("\(entry.done)/\(entry.goal)")
               .font(.system(size: 16, weight: .heavy, design: .rounded))
               .foregroundStyle(ink)
-            Text("bugün")
+            Text(entry.text("bugün", "today"))
               .font(.system(size: 10.5, weight: .semibold))
               .foregroundStyle(sub)
           }
@@ -224,7 +237,7 @@ struct DailyWidgetView: View {
           Image(systemName: "flame.fill")
             .font(.system(size: 11, weight: .bold))
             .foregroundStyle(Color(red: 1.0, green: 0.48, blue: 0.0))
-          Text("\(entry.streak) gün")
+          Text(entry.days)
             .font(.system(size: 11.5, weight: .bold, design: .rounded))
             .foregroundStyle(dark ? Color(red: 1.0, green: 0.75, blue: 0.45) : Color(red: 0.78, green: 0.33, blue: 0.03))
         }
@@ -242,7 +255,7 @@ struct DailyWidgetView: View {
             .foregroundStyle(ink)
             .lineLimit(1)
           Spacer()
-          Text("\(entry.lasting) kalıcı")
+          Text("\(entry.lasting) \(entry.text("kalıcı", "mastered"))")
             .font(.system(size: 11, weight: .bold, design: .rounded))
             .foregroundStyle(cobalt)
             .padding(.horizontal, 8)
@@ -252,7 +265,7 @@ struct DailyWidgetView: View {
         }
 
         VStack(alignment: .leading, spacing: 3) {
-          Text("GÜNÜN KELİMESİ")
+          Text(entry.text("GÜNÜN KELİMESİ", "WORD OF THE DAY"))
             .font(.system(size: 9.5, weight: .heavy, design: .rounded))
             .tracking(0.6)
             .foregroundStyle(clay)

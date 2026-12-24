@@ -21,7 +21,6 @@ class Backup {
     'name': (v) => v.trim().isNotEmpty && v.length <= 40,
     'bio': (v) => v.length <= 80,
     'avatar': (v) => (int.tryParse(v) ?? -1) >= 0,
-    'cover': (v) => (int.tryParse(v) ?? -1) >= 0,
     'wallpaper': (v) => (int.tryParse(v) ?? -1) >= 0,
     'wallpaper_blur': (v) => (double.tryParse(v) ?? -1) >= 0 && (double.tryParse(v) ?? 2) <= 1,
     'spatial_motion': _flag,

@@ -27,27 +27,27 @@ class FakeFiles implements Files {
 class FakeReminders implements Reminders {
   bool allow = true;
   List<DateTime> planned = const [];
+  bool plannedInEnglish = false;
   @override
   Future<bool> askPermission() async => allow;
   @override
-  Future<void> schedule(List<DateTime> times) async => planned = times;
+  Future<void> schedule(List<DateTime> times, {required bool english}) async {
+    planned = times;
+    plannedInEnglish = english;
+  }
 }
 
 class FakeHomeWidget implements HomeWidget {
-  final updates = <({int done, int goal, int streak, String word, String meaning, String exam, int lasting, int xp, String iconId})>[];
+  final updates = <({List<WidgetDay> days, String exam, int lasting, String iconId, bool english})>[];
   @override
   Future<void> update({
-    required int done,
-    required int goal,
-    required int streak,
-    required String word,
-    required String meaning,
-    String exam = 'YDS',
-    int lasting = 0,
-    int xp = 0,
-    String iconId = 'v1',
+    required List<WidgetDay> days,
+    required String exam,
+    required int lasting,
+    required String iconId,
+    required bool english,
   }) async =>
-      updates.add((done: done, goal: goal, streak: streak, word: word, meaning: meaning, exam: exam, lasting: lasting, xp: xp, iconId: iconId));
+      updates.add((days: days, exam: exam, lasting: lasting, iconId: iconId, english: english));
 }
 
 class FakeAppIconSwitcher implements AppIconSwitcher {

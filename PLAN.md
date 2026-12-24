@@ -216,9 +216,9 @@ web/, store/       yasal sayfalar, mağaza metinleri
 
 ## 8. İçerik üretimi
 
-**Bugün: 1.167 kelime taslağı** (600 ortak akademik, 300 sağlık, 150 fen, 150 sosyal; ortak olanlar bir kez sayıldı). Hiçbiri henüz uzman onayından geçmedi; `python3 content/build.py --release` onaysız kelimeyle yayını durdurur. Hedef: 1.500.
+**Bugün: 4.205 kelime taslağı** (3.920 uygulamada, 285 yalnız premium; tekrarlar bir kez sayıldı). 3.096 ücretsiz kelime 2018-2026 YDS ve YDT sınavlarında geçti. Hiçbiri henüz uzman onayından geçmedi; `python3 content/build.py --release` onaysız kelimeyle yayını durdurur. İlk hedef olan 1.500 aşıldı.
 
-1. Kelime seçimi ve taslak: anlam, tür, telaffuz, özgün örnek cümle, eş ve zıt anlam. Hazır liste kopyalanmadı.
+1. Kelime seçimi ve taslak: anlam, tür, telaffuz, özgün örnek cümle, eş ve zıt anlam. Çıkmış kelimelerin seçimi ve sayısı CC BY-SA lisanslı bir listeden gelir (`content/README.md`).
 2. Otomatik denetim: boş alan, yinelenen kelime, cümlede kelime geçiyor mu, uzunluk. **Yapıldı.**
 3. Alan uzmanı denetimi: anlam doğru mu, cümle doğal mı, tıbben doğru mu. **Bekliyor.** Onaylanan kelime `content/reviewed.txt` dosyasına yazılır.
 4. İkinci göz: İngilizce ve Türkçe dil denetimi, telaffuz yazımı.
@@ -409,7 +409,7 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 ### Faz 2: Çevrimdışı öğrenme
 - [x] SQLite ve FSRS, hızlı kontrol, zayıf kelime, günlük hedef, sınav sayacı
 - [x] Karşılama, Bugün, Özet, kelime listesi ve ayrıntısı
-- [x] 1.167 kelimelik taslak içerik ve otomatik denetim
+- [x] 1.900 kelimelik taslak içerik ve otomatik denetim
 - [ ] Alan uzmanı onayı
 
 ### Faz 3: Oyunlaştırma ve hatırlatma
@@ -486,6 +486,6 @@ Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs
 
 1. **Marka:** "Dil Sınavı Hazırlık" iki mağazada aynen çıkmadı; .com ve .app boş. Ad tanımlayıcı olduğu için marka koruması zayıf olabilir. TÜRKPATENT kontrolü yapılmadı.
 2. **Uygulama kimliği:** `app.dilsinavihazirlik`. İlk mağaza yüklemesinden sonra değişmez.
-3. **İçerik denetimi:** 1.167 kelimeyi kim onaylayacak?
+3. **İçerik denetimi:** 4.205 kelimeyi kim onaylayacak?
 4. **Hesap türü:** Şirket mi, bireysel mi? Bireysel Play hesabı 12 kişilik teste tabidir.
 5. **Fen ve sosyal setler:** Şimdi ücretsiz mi eklensin, Premium için mi beklesin? Bugün uygulamada yoklar; bu iki alan ortak akademik kelimelerle çalışır.

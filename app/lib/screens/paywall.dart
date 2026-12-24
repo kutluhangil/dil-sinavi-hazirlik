@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../services/services.dart';
+import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'legal.dart';
@@ -40,7 +41,7 @@ class _PaywallPageState extends State<PaywallPage> {
         if (o.isEmpty) _error = 'Abonelikler şu an yüklenemiyor.';
       });
     } on AppError catch (e) {
-      if (mounted) setState(() => _error = e.message);
+      if (mounted) setState(() => _error = L.error(context, e));
     }
   }
 
@@ -63,7 +64,7 @@ class _PaywallPageState extends State<PaywallPage> {
         message = 'Bu mağaza hesabında etkin bir abonelik bulunamadı.';
       }
     } on AppError catch (e) {
-      message = e.message;
+      if (mounted) message = L.error(context, e);
     }
     if (!mounted) return;
     setState(() => _busy = false);

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../data/backup.dart';
 import '../services/services.dart';
+import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'exam.dart';
@@ -40,7 +41,7 @@ class _SignInPageState extends State<SignInPage> {
     try {
       await job();
     } on AppError catch (e) {
-      _error = e.message;
+      if (mounted) _error = L.error(context, e);
     }
     if (mounted) setState(() => _busy = false);
   }
@@ -80,7 +81,7 @@ class _SignInPageState extends State<SignInPage> {
       placeholderStyle: T.body.on(ice.ink2),
       textAlign: code ? TextAlign.center : TextAlign.start,
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-      decoration: BoxDecoration(color: ice.card, borderRadius: BorderRadius.circular(26), border: Border.all(color: _error == null ? ice.edge : ice.no)),
+      decoration: BoxDecoration(color: Frost.surface(context), borderRadius: BorderRadius.circular(26), border: Border.all(color: _error == null ? ice.edge : ice.no)),
       keyboardType: code ? TextInputType.number : TextInputType.emailAddress,
       textInputAction: TextInputAction.done,
       autocorrect: false,
@@ -148,7 +149,7 @@ class _AccountPageState extends State<AccountPage> {
       final n = await s.cloud.nickname(roll: roll);
       if (mounted) setState(() => _nickname = n);
     } on AppError catch (e) {
-      if (mounted && roll) await note(context, e.message);
+      if (mounted && roll) await note(context, L.error(context, e));
     }
   }
 
@@ -159,7 +160,7 @@ class _AccountPageState extends State<AccountPage> {
     try {
       await job();
     } on AppError catch (e) {
-      message = e.message;
+      if (mounted) message = L.error(context, e);
     }
     if (!mounted) return;
     setState(() {
@@ -178,26 +179,31 @@ class _AccountPageState extends State<AccountPage> {
     final s = Scope.read(context), account = s.cloud.userId != null;
     final sure = await sheet<bool>(
       context,
-      title: account ? 'Hesabın silinsin mi?' : 'Verilerin silinsin mi?',
+      title: account ? L.read(context, 'Hesabın silinsin mi?', 'Delete your account?') : L.read(context, 'Verilerin silinsin mi?', 'Delete your data?'),
       child: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [
         Text(
-            '${account ? 'Hesabın, e-posta adresin, ' : ''}tekrar geçmişin, serin, puanların ve favorilerin ${account ? 'sunucudan ve ' : ''}bu telefondan kalıcı olarak silinir. Geri alınamaz.'
-            '${s.shop.available ? '\n\nEtkin bir aboneliğin varsa onu ayrıca mağazadan iptal etmelisin.' : ''}',
+            L.read(
+              context,
+              '${account ? 'Hesabın, e-posta adresin, ' : ''}tekrar geçmişin, serin, puanların, favorilerin ve fotoğrafların ${account ? 'sunucudan ve ' : ''}bu telefondan kalıcı olarak silinir. Geri alınamaz.'
+                  '${s.shop.available ? '\n\nEtkin bir aboneliğin varsa onu ayrıca mağazadan iptal etmelisin.' : ''}',
+              '${account ? 'Your account, your email address, your' : 'Your'} review history, streak, points, favourites and photos are deleted ${account ? 'from the server and ' : ''}from this phone forever. This cannot be undone.'
+                  '${s.shop.available ? '\n\nIf you have an active subscription, cancel it in the store as well.' : ''}',
+            ),
             style: T.body.on(Ice.of(c).ink2)),
         const SizedBox(height: 8),
-        PrimaryButton('Vazgeç', onTap: () => Navigator.of(c).pop(false)),
-        LinkButton('Kalıcı olarak sil', danger: true, onTap: () => Navigator.of(c).pop(true)),
+        PrimaryButton(L.read(context, 'Vazgeç', 'Cancel'), onTap: () => Navigator.of(c).pop(false)),
+        LinkButton(L.read(context, 'Kalıcı olarak sil', 'Delete forever'), danger: true, onTap: () => Navigator.of(c).pop(true)),
       ]),
     );
-    if (sure ?? false) await _try(s.deleteAccount, account ? 'Hesabın ve verilerin silindi.' : 'Verilerin silindi.');
+    if ((sure ?? false) && mounted) await _try(s.deleteAccount, account ? L.read(context, 'Hesabın ve verilerin silindi.', 'Your account and data were deleted.') : L.read(context, 'Verilerin silindi.', 'Your data was deleted.'));
   }
 
   @override
   Widget build(BuildContext context) {
     final s = Scope.of(context), ice = Ice.of(context), c = s.cloud;
-    return SubPage(title: c.available ? 'Hesap' : 'Verilerim', children: [
+    return SubPage(title: c.available ? L.t(context, 'Hesap', 'Account') : L.t(context, 'Verilerim', 'My data'), children: [
       if (!c.available)
-        Text('İlerlemen yalnız bu telefonda tutulur, bize gelmez. Telefon değiştirmeden önce yedeğini al, yenisinde geri yükle.', style: T.body.on(ice.ink2))
+        Text(L.t(context, 'İlerlemen yalnız bu telefonda tutulur, bize gelmez. Telefon değiştirmeden önce yedeğini al, yenisinde geri yükle.', 'Your progress stays on this phone and never reaches us. Before you change phones, make a backup and restore it on the new one.'), style: T.body.on(ice.ink2))
       else if (!c.signedIn)
         Frost(
           padding: const EdgeInsets.all(20),
@@ -223,9 +229,9 @@ class _AccountPageState extends State<AccountPage> {
       Frost(
         child: Column(children: [
           ListRow(leading: const IconTile(CupertinoIcons.square_arrow_up, Ice.button), title: c.available ? 'Verilerimi indir' : 'Yedek al', onTap: _export),
-          if (!c.signedIn) ListRow(leading: const IconTile(CupertinoIcons.square_arrow_down, Color(0xFF2E7D6B)), title: 'Yedekten geri yükle', onTap: () => restoreBackup(context)),
+          if (!c.signedIn) ListRow(leading: const IconTile(CupertinoIcons.square_arrow_down, Color(0xFF2E7D6B)), title: L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
           if (c.signedIn) ListRow(leading: const IconTile(CupertinoIcons.arrow_right_square, Color(0xFF5B6B80)), title: 'Çıkış yap', subtitle: 'İlerlemen yedeklenir ve bu telefondan kalkar.', chevron: false, onTap: () => _try(s.signOut, 'Çıkış yapıldı.')),
-          ListRow(leading: const IconTile(CupertinoIcons.trash_fill, Ice.danger), title: c.userId != null ? 'Hesabımı sil' : 'Verilerimi sil', last: true, onTap: _delete),
+          ListRow(leading: const IconTile(CupertinoIcons.trash_fill, Ice.danger), title: c.userId != null ? L.t(context, 'Hesabımı sil', 'Delete my account') : L.t(context, 'Verilerimi sil', 'Delete my data'), last: true, onTap: _delete),
         ]),
       ),
       if (_busy) Text('Bekle…', textAlign: TextAlign.center, style: T.sub.on(ice.ink2)),
@@ -242,28 +248,31 @@ Future<void> restoreBackup(BuildContext context) async {
     if (text == null) return;
     b = Backup.read(text);
   } on AppError catch (e) {
-    if (context.mounted) await note(context, e.message);
+    if (context.mounted) await note(context, L.error(context, e));
     return;
   } on FormatException {
-    if (context.mounted) await note(context, 'Bu dosya geçerli bir Dil Sınavı Hazırlık yedeği değil. Telefonundaki ilerleme değişmedi.');
+    if (context.mounted) await note(context, L.read(context, 'Bu dosya geçerli bir Dil Sınavı Hazırlık yedeği değil. Telefonundaki ilerleme değişmedi.', 'This file is not a valid Exam Vocab Prep backup. The progress on your phone did not change.'));
     return;
   }
   if (!context.mounted) return;
   final here = s.cards.length;
   final sure = await sheet<bool>(
     context,
-    title: 'Yedek yüklensin mi?',
+    title: L.read(context, 'Yedek yüklensin mi?', 'Load this backup?'),
     child: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [
       Text(
-          'Yedekte ${thousands(b.cards.length)} kelime ve ${thousands(b.xp)} XP var.'
-          '${here == 0 ? '' : ' Bu telefondaki ${thousands(here)} kelimelik ilerlemenin yerine geçer. Geri alınamaz.'}',
+          L.read(
+            context,
+            'Yedekte ${thousands(b.cards.length)} kelime ve ${thousands(b.xp)} XP var.${here == 0 ? '' : ' Bu telefondaki ${thousands(here)} kelimelik ilerlemenin yerine geçer. Geri alınamaz.'}',
+            'The backup has ${thousands(b.cards.length)} words and ${thousands(b.xp)} XP.${here == 0 ? '' : ' It replaces the progress of ${thousands(here)} words on this phone. This cannot be undone.'}',
+          ),
           style: T.body.on(Ice.of(c).ink2)),
       const SizedBox(height: 8),
-      PrimaryButton('Yedeği Yükle', onTap: () => Navigator.of(c).pop(true)),
-      LinkButton('Vazgeç', onTap: () => Navigator.of(c).pop(false)),
+      PrimaryButton(L.read(context, 'Yedeği Yükle', 'Load Backup'), onTap: () => Navigator.of(c).pop(true)),
+      LinkButton(L.read(context, 'Vazgeç', 'Cancel'), onTap: () => Navigator.of(c).pop(false)),
     ]),
   );
   if (!(sure ?? false)) return;
   s.restore(b);
-  if (context.mounted) await note(context, 'Yedeğin yüklendi.');
+  if (context.mounted) await note(context, L.read(context, 'Yedeğin yüklendi.', 'Your backup was loaded.'));
 }

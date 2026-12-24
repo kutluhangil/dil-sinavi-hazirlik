@@ -8,6 +8,7 @@ import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'exam.dart';
 import 'legal.dart';
+import 'login.dart';
 import 'open.dart';
 import 'words.dart';
 
@@ -62,12 +63,19 @@ class _SignInPageState extends State<SignInPage> {
         if (mounted) nav.pop();
       });
 
+  Future<void> _social(SocialProvider provider) => _run(() async {
+        final s = Scope.read(context), nav = Navigator.of(context);
+        await s.cloud.signInWith(provider);
+        await s.syncNow();
+        if (mounted) nav.pop();
+      });
+
   Widget _field(TextEditingController c, String hint, {bool code = false}) {
     final ice = Ice.of(context);
     return CupertinoTextField(
       controller: c,
       placeholder: hint,
-      autofocus: true,
+      autofocus: code,
       style: (code ? T.number : T.body).on(ice.ink).copyWith(letterSpacing: code ? 8 : null),
       placeholderStyle: T.body.on(ice.ink2),
       textAlign: code ? TextAlign.center : TextAlign.start,
@@ -87,6 +95,18 @@ class _SignInPageState extends State<SignInPage> {
   Widget build(BuildContext context) {
     final ice = Ice.of(context);
     return SubPage(title: _sent ? 'Kodu yaz' : 'Giriş yap', footer: PrimaryButton(_sent ? 'Onayla' : 'Kod Gönder', busy: _busy, onTap: _sent ? _verify : _send), children: [
+      if (!_sent) ...[
+        if (isApple) SocialSignInButton.apple(busy: _busy, onTap: _busy ? null : () => _social(SocialProvider.apple)),
+        SocialSignInButton.google(busy: _busy, onTap: _busy ? null : () => _social(SocialProvider.google)),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Row(spacing: 10, children: [
+            Expanded(child: Container(height: .5, color: ice.line)),
+            Text('veya e-posta ile', style: T.note.on(ice.ink2)),
+            Expanded(child: Container(height: .5, color: ice.line)),
+          ]),
+        ),
+      ],
       Text(
           _sent
               ? '${_email.text.trim()} adresine bir kod gönderdik. Birkaç dakika sürebilir, istenmeyen klasörüne de bak.'

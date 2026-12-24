@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../logic/store.dart';
+import 'backdrop.dart';
 import 'motion.dart';
 import 'theme.dart';
 
@@ -18,10 +19,30 @@ class Scope extends InheritedNotifier<Store> {
 
 // ---------- Ice background ----------
 
-/// Blurred facets of ice, drawn once into a small image and stretched.
-/// Nothing on it moves, so an idle screen costs no battery.
+/// Active app backdrop: Apple-style 3D Spatial wallpaper with adjustable Bokeh blur,
+/// or the original procedural Ice facets when Classic Ice (index 0) is selected.
 class IceBackground extends StatelessWidget {
   const IceBackground({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final s = context.dependOnInheritedWidgetOfExactType<Scope>()?.notifier;
+    if (s == null || (s.wallpaperIndex == 0 && s.wallpaperBytes == null)) {
+      return const ClassicIceBackground();
+    }
+    return SpatialWallpaper(
+      wallpaperIndex: s.wallpaperIndex,
+      blur: s.wallpaperBlur,
+      spatial: s.spatialMotion,
+      customBytes: s.wallpaperBytes,
+      fallback: const ClassicIceBackground(),
+    );
+  }
+}
+
+/// Blurred facets of ice, drawn once into a small image and stretched.
+/// Nothing on it moves, so an idle screen costs no battery.
+class ClassicIceBackground extends StatelessWidget {
+  const ClassicIceBackground({super.key});
   @override
   Widget build(BuildContext context) => RepaintBoundary(child: CustomPaint(painter: _IcePainter(Ice.of(context)), size: Size.infinite, isComplex: true));
 }
@@ -100,11 +121,13 @@ class Frost extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ice = Ice.of(context), shape = BorderRadius.circular(radius);
+    final s = Scope.of(context), ice = Ice.of(context), shape = BorderRadius.circular(radius);
+    final hasPhoto = s.wallpaperIndex != 0 || s.wallpaperBytes != null;
+    final fill = color ?? (hasPhoto ? (ice.dark ? const Color(0x9C111E31) : const Color(0xCCFFFFFF)) : ice.mat);
     return CustomPaint(
-      painter: Scope.of(context).simple ? null : _Shade(shape, ice.shadow, 15, 10),
+      painter: s.simple ? null : _Shade(shape, ice.shadow, 15, 10),
       child: DecoratedBox(
-        decoration: BoxDecoration(color: color ?? ice.mat, borderRadius: shape),
+        decoration: BoxDecoration(color: fill, borderRadius: shape),
         child: DecoratedBox(
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(borderRadius: shape, border: Border.all(color: ice.edge, width: .75)),
@@ -253,17 +276,27 @@ class GlassButton extends StatelessWidget {
 }
 
 class LinkButton extends StatelessWidget {
-  const LinkButton(this.text, {super.key, required this.onTap, this.danger = false});
+  const LinkButton(this.text, {super.key, required this.onTap, this.danger = false, this.alignment = Alignment.center});
   final String text;
   final VoidCallback? onTap;
   final bool danger;
+  final AlignmentGeometry alignment;
   @override
   Widget build(BuildContext context) => Tap(
         onTap: onTap,
         child: Container(
           constraints: const BoxConstraints(minHeight: 48),
-          alignment: Alignment.center,
-          child: Text(text, textAlign: TextAlign.center, style: T.body.on(danger ? Ice.of(context).no : Ice.of(context).tint)),
+          alignment: alignment,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: Text(
+            text,
+            textAlign: alignment == Alignment.centerLeft
+                ? TextAlign.left
+                : alignment == Alignment.centerRight
+                    ? TextAlign.right
+                    : TextAlign.center,
+            style: T.body.on(danger ? Ice.of(context).no : Ice.of(context).tint),
+          ),
         ),
       );
 }
@@ -534,10 +567,12 @@ class SubPage extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
             child: Column(children: [
+              Padding(
+                padding: EdgeInsets.fromLTRB(20, safe.top + 10, 20, 6),
+                child: Align(alignment: Alignment.centerLeft, child: RoundGlass(icon: CupertinoIcons.chevron_back, label: 'Geri', onTap: () => Navigator.of(context).maybePop())),
+              ),
               Expanded(
-                child: ListView(padding: EdgeInsets.fromLTRB(20, safe.top + 10, 20, 24), children: [
-                  Align(alignment: Alignment.centerLeft, child: RoundGlass(icon: CupertinoIcons.chevron_back, label: 'Geri', onTap: () => Navigator.of(context).maybePop())),
-                  const SizedBox(height: 14),
+                child: ListView(padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
                   Semantics(header: true, child: Text(title, style: T.large.on(ice.ink))),
                   const SizedBox(height: 14),
                   for (final c in children) Padding(padding: const EdgeInsets.only(bottom: 18), child: c),

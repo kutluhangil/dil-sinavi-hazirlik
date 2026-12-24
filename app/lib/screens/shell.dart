@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:material_ui/material_ui.dart' show Icons;
 import 'package:flutter/widgets.dart';
 
+import '../ui/l10n.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
@@ -10,6 +11,7 @@ import 'league.dart';
 import 'open.dart';
 import 'profile.dart';
 import 'stats.dart';
+import 'tour.dart';
 
 /// Tab bar plus the five main screens.
 class Shell extends StatefulWidget {
@@ -21,8 +23,7 @@ class Shell extends StatefulWidget {
 class _ShellState extends State<Shell> with WidgetsBindingObserver {
   int _tab = 0;
 
-  static const _today = (CupertinoIcons.house_fill, 'Bugün'), _cards = (CupertinoIcons.rectangle_fill_on_rectangle_fill, 'Kartlar'), _stats = (CupertinoIcons.chart_bar_fill, 'Özet');
-  static const _league = (Icons.emoji_events_rounded, 'Lig'), _profile = (CupertinoIcons.person_fill, 'Profil');
+  static const _todayId = 0, _cardsId = 1, _statsId = 2, _leagueId = 3, _profileId = 4;
 
   @override
   void initState() {
@@ -59,16 +60,30 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) {
-    // The league needs a server; without one the tab is not there at all.
-    final tabs = [_today, _cards, _stats, if (Scope.of(context).cloud.available) _league, _profile], n = tabs.length;
+    final s = Scope.of(context);
+    final hasLeague = s.cloud.available;
+    final tabs = [
+      (_todayId, CupertinoIcons.house_fill, L.t(context, 'Bugün', 'Today')),
+      (_cardsId, CupertinoIcons.rectangle_fill_on_rectangle_fill, L.t(context, 'Kartlar', 'Cards')),
+      (_statsId, CupertinoIcons.chart_bar_fill, L.t(context, 'Özet', 'Summary')),
+      if (hasLeague) (_leagueId, Icons.emoji_events_rounded, L.t(context, 'Lig', 'League')),
+      (_profileId, CupertinoIcons.person_fill, L.t(context, 'Profil', 'Profile')),
+    ];
+    final n = tabs.length;
+    if (_tab >= n) _tab = 0;
     final ice = Ice.of(context), wide = isWide(context), safe = MediaQuery.paddingOf(context);
-    final screen = switch (tabs[_tab]) { _today => const HomeScreen(), _stats => const StatsScreen(), _league => const LeagueScreen(), _ => const ProfileScreen() };
+    final screen = switch (tabs[_tab].$1) {
+      _todayId => const HomeScreen(),
+      _statsId => const StatsScreen(),
+      _leagueId => const LeagueScreen(),
+      _ => const ProfileScreen(),
+    };
 
     Widget item(int i) {
       final on = i == _tab;
-      final (icon, label) = tabs[i];
+      final (id, icon, label) = tabs[i];
       return Tap(
-        onTap: () => _go(i, tabs[i] == _cards),
+        onTap: () => _go(i, id == _cardsId),
         label: label,
         selected: on,
         shrink: false,
@@ -130,6 +145,16 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
         const Positioned.fill(child: IceBackground()),
         Positioned.fill(child: SlideSwitch(index: _tab, axis: wide ? Axis.vertical : Axis.horizontal, child: screen)),
         nav,
+        if (!s.tourDone)
+          Positioned.fill(
+            child: AppTourOverlay(
+              hasLeague: hasLeague,
+              onSelectTab: (i) {
+                if (i >= 0 && i < n && i != _tab) setState(() => _tab = i);
+              },
+              onDone: s.finishTour,
+            ),
+          ),
       ]),
     );
   }

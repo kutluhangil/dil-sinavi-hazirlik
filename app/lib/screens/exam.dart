@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import '../data/words.dart';
 import '../logic/rules.dart';
 import '../logic/store.dart';
+import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'open.dart';
@@ -20,7 +21,7 @@ class ExamList extends StatelessWidget {
         for (final e in Exam.values)
           ListRow(
             title: e.title,
-            subtitle: e.subtitle,
+            subtitle: L.examSubtitle(context, e),
             titleBold: e == s.exam,
             selected: e == s.exam,
             minHeight: 54,
@@ -45,12 +46,12 @@ class DateRow extends StatelessWidget {
       child: Column(children: [
         ListRow(
           leading: const IconTile(CupertinoIcons.calendar, Color(0xFFE5484D)),
-          title: 'Sınav tarihi',
-          value: s.examDate == null ? 'Henüz belli değil' : longDate(s.examDate!),
+          title: L.t(context, 'Sınav tarihi', 'Exam date'),
+          value: s.examDate == null ? L.t(context, 'Henüz belli değil', 'Not set yet') : L.longDate(context, s.examDate!),
           last: s.examDate == null,
           onTap: () => _pickDate(context, s),
         ),
-        if (s.examDate != null) ListRow(title: 'Tarihi kaldır', chevron: false, last: true, onTap: () => s.setExamDate(null)),
+        if (s.examDate != null) ListRow(title: L.t(context, 'Tarihi kaldır', 'Clear date'), chevron: false, last: true, onTap: () => s.setExamDate(null)),
       ]),
     );
   }
@@ -107,7 +108,7 @@ class GoalPicker extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Scope.of(context), ice = Ice.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 10, children: [
-      Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text('Günlük hedef', style: T.headline.on(ice.ink))),
+      Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(L.t(context, 'Günlük hedef', 'Daily goal'), style: T.headline.on(ice.ink))),
       Frost(
         padding: const EdgeInsets.all(5),
         child: Row(children: [
@@ -131,7 +132,7 @@ class GoalPicker extends StatelessWidget {
             ),
         ]),
       ),
-      Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text('Günde ${s.goal} kelime, yaklaşık ${(s.goal * 8 / 60).ceil()} dakika.', style: T.note.on(ice.ink2))),
+      Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(L.t(context, 'Günde ${s.goal} kelime, yaklaşık ${(s.goal * 8 / 60).ceil()} dakika.', '${s.goal} words a day, about ${(s.goal * 8 / 60).ceil()} min.'), style: T.note.on(ice.ink2))),
     ]);
   }
 }
@@ -143,8 +144,8 @@ class PlacementRow extends StatelessWidget {
   Widget build(BuildContext context) => Frost(
         child: ListRow(
             leading: const IconTile(CupertinoIcons.speedometer, Color(0xFF2E7D6B)),
-            title: 'Seviyemi ölç',
-            subtitle: '20 soru, yaklaşık 2 dakika. Bildiğin bölümleri sona alırız.',
+            title: L.t(context, 'Seviyemi ölç', 'Check my level'),
+            subtitle: L.t(context, '20 soru, yaklaşık 2 dakika. Bildiğin bölümleri sona alırız.', '20 questions, ~2 min. Moves words you already know to the end.'),
             last: true,
             onTap: onTap),
       );
@@ -172,7 +173,7 @@ class ExamPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = Scope.of(context);
-    return SubPage(title: 'Sınavım', children: [
+    return SubPage(title: L.t(context, 'Sınavım', 'My Exam'), children: [
       const ExamList(),
       if (s.missingDeck case final d?) Frost(child: ListRow(leading: const IconTile(CupertinoIcons.star_fill, Ice.button), title: s.shop.available ? '${premiumDecks[d]} seti Premium ile gelir' : 'Ortak akademik kelimeler', subtitle: s.shop.available ? 'O zamana kadar ortak akademik kelimeler.' : 'Bu alanın kendi seti henüz yok.', last: true, onTap: s.shop.available ? () => openPaywall(context) : null)),
       const DateRow(),

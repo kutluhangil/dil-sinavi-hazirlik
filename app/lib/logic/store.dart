@@ -9,6 +9,8 @@ import '../data/backup.dart';
 import '../data/db.dart';
 import '../data/words.dart';
 import '../services/services.dart';
+import '../ui/l10n.dart';
+import 'achievements.dart';
 import 'questions.dart';
 import 'rules.dart';
 
@@ -41,12 +43,33 @@ class Store extends ChangeNotifier {
     rounds = int.tryParse(s['rounds'] ?? '') ?? 0;
     finishedRounds = int.tryParse(s['finished_rounds'] ?? '') ?? 0;
     name = s['name'];
+    bio = s['bio'];
     avatar = int.tryParse(s['avatar'] ?? '') ?? 0;
+    coverIndex = int.tryParse(s['cover'] ?? '') ?? 0;
+    wallpaperIndex = int.tryParse(s['wallpaper'] ?? '') ?? 1; // Default: Alpine Lake crisp iPhone wallpaper
+    wallpaperBlur = (double.tryParse(s['wallpaper_blur'] ?? '') ?? 0.0).clamp(0.0, 1.0);
+    spatialMotion = s['spatial_motion'] != '0';
+    wallpaperBytes = _decodeB64(s['wallpaper_b64']);
+    photoBytes = _decodeB64(s['photo_b64']);
+    coverBytes = _decodeB64(s['cover_b64']);
+    lang = AppLang.byCode(s['lang']);
+    tourDone = s['tour_done'] == '1';
+    matchesCompleted = int.tryParse(s['matches_done'] ?? '') ?? 0;
+    unlockedIds = {for (final id in jsonDecode(s['unlocked_achievements'] ?? '[]') as List) id as String};
     perfect = s['perfect'] == '1';
     simpleDecided = s['simple'] != null;
     simple = simpleDecided && s['simple'] != '0';
     later = {for (final id in jsonDecode(s['later'] ?? '[]') as List) id as int};
     return s;
+  }
+
+  static Uint8List? _decodeB64(String? raw) {
+    if (raw == null || raw.isEmpty) return null;
+    try {
+      return base64Decode(raw);
+    } catch (_) {
+      return null;
+    }
   }
 
   final Db db;
@@ -66,7 +89,21 @@ class Store extends ChangeNotifier {
 
   /// Shown on the profile only; never leaves the phone except in the user's own backup.
   String? name;
+  String? bio;
   late int avatar;
+  late int coverIndex;
+  late int wallpaperIndex;
+  late double wallpaperBlur;
+  late bool spatialMotion;
+  Uint8List? wallpaperBytes;
+  Uint8List? photoBytes;
+  Uint8List? coverBytes;
+  late AppLang lang;
+  late bool tourDone;
+  late int matchesCompleted;
+  late Set<String> unlockedIds;
+  final List<AchievementDef> _achievementQueue = [];
+  AchievementDef? get activeAchievement => _achievementQueue.isEmpty ? null : _achievementQueue.first;
 
   /// All ten practice questions right at least once.
   late bool perfect;
@@ -131,6 +168,23 @@ class Store extends ChangeNotifier {
   void setExam(Exam e) => _save(() => exam = e, 'exam', e.id);
   void setExamDate(DateTime? d) => _save(() => examDate = d, 'exam_date', d == null ? null : '${d.year}-${_two(d.month)}-${_two(d.day)}');
   void setGoal(int g) => _save(() => goal = g, 'goal', '$g');
+  void setLang(AppLang l) => _save(() => lang = l, 'lang', l.code);
+  void setWallpaper(int index) {
+    wallpaperBytes = null;
+    db.set('wallpaper_b64', null);
+    _save(() => wallpaperIndex = index, 'wallpaper', '$index');
+  }
+
+  void setCustomWallpaper(Uint8List bytes) {
+    wallpaperBytes = bytes;
+    db.set('wallpaper_b64', base64Encode(bytes));
+    notifyListeners();
+  }
+
+  void setWallpaperBlur(double v) => _save(() => wallpaperBlur = v.clamp(0.0, 1.0), 'wallpaper_blur', v.clamp(0.0, 1.0).toStringAsFixed(2));
+  void setSpatialMotion(bool on) => _save(() => spatialMotion = on, 'spatial_motion', on ? '1' : '0');
+  void finishTour() => _save(() => tourDone = true, 'tour_done', '1');
+  void resetTour() => _save(() => tourDone = false, 'tour_done', '0');
   void setHaptics(bool on) => _save(() => haptics = on, 'haptics', on ? '1' : '0');
   void setSimple(bool on) => _save(() {
         simple = on;
@@ -166,6 +220,7 @@ class Store extends ChangeNotifier {
     final name = clean.length > 40 ? clean.substring(0, 40) : clean;
     final id = db.createList(name, now().toUtc());
     customLists = db.lists();
+    _checkAchievements();
     notifyListeners();
     return id;
   }
@@ -230,9 +285,63 @@ class Store extends ChangeNotifier {
     db.set('avatar', '$picture');
     avatar = picture;
     _save(() => name = t.isEmpty ? null : t, 'name', t.isEmpty ? null : t);
+    _checkAchievements(notify: true);
   }
 
-  void finishOnboarding() => _save(() => onboarded = true, 'onboarded', '1');
+  void setProfileDetails({
+    required String nameText,
+    required String bioText,
+    required int avatarIndex,
+    required int cover,
+    Uint8List? photo,
+    bool clearPhoto = false,
+    Uint8List? coverImage,
+    bool clearCover = false,
+  }) {
+    final cleanName = nameText.trim();
+    final cleanBio = bioText.trim();
+    name = cleanName.isEmpty ? null : cleanName;
+    bio = cleanBio.isEmpty ? null : cleanBio;
+    avatar = avatarIndex;
+    coverIndex = cover;
+    db.set('name', name);
+    db.set('bio', bio);
+    db.set('avatar', '$avatar');
+    db.set('cover', '$coverIndex');
+    if (clearPhoto) {
+      photoBytes = null;
+      db.set('photo_b64', null);
+    } else if (photo != null) {
+      photoBytes = photo;
+      db.set('photo_b64', base64Encode(photo));
+    }
+    if (clearCover) {
+      coverBytes = null;
+      db.set('cover_b64', null);
+    } else if (coverImage != null) {
+      coverBytes = coverImage;
+      db.set('cover_b64', base64Encode(coverImage));
+    }
+    _checkAchievements();
+    notifyListeners();
+  }
+
+  void recordMatchCompleted() {
+    matchesCompleted++;
+    db.set('matches_done', '$matchesCompleted');
+    _checkAchievements();
+    notifyListeners();
+  }
+
+  void finishOnboarding({bool markTourDone = true}) {
+    onboarded = true;
+    db.set('onboarded', '1');
+    if (markTourDone) {
+      tourDone = true;
+      db.set('tour_done', '1');
+    }
+    notifyListeners();
+  }
 
   Future<bool> setReminder(int? minutes) async {
     if (minutes != null && !await reminders.askPermission()) return false;
@@ -349,6 +458,7 @@ class Store extends ChangeNotifier {
       finishedRounds++;
       db.set('finished_rounds', '$finishedRounds');
     }
+    _checkAchievements();
     notifyListeners();
     planReminders();
     refreshWidget();
@@ -385,7 +495,10 @@ class Store extends ChangeNotifier {
   }
 
   void practiceDone(int right) {
-    if (right == practiceSize && !perfect) _save(() => perfect = true, 'perfect', '1');
+    if (right == practiceSize && !perfect) {
+      _save(() => perfect = true, 'perfect', '1');
+      _checkAchievements(notify: true);
+    }
   }
 
   // ---------- Level test ----------
@@ -458,6 +571,69 @@ class Store extends ChangeNotifier {
 
   int get bestCombo => _keep('bestCombo', db.bestCombo);
   int get studyDays => days.values.where((d) => d.words > 0).length;
+
+  /// Evaluates all 12 achievements with live progress and unlock status.
+  List<AchievementState> get achievements {
+    final s = longestStreak, met = cards.length, combo = bestCombo;
+    final lastingCount = cards.values.where((c) => c.lasting).length;
+    final hasCompletedDay = days.values.any((d) => d.complete) ? 1 : 0;
+    final customized = (name != null || bio != null || photoBytes != null || coverBytes != null || coverIndex > 0) ? 1 : 0;
+    final progressById = <String, int>{
+      'first_word': met,
+      'ten_words': met,
+      'hundred_words': met,
+      'daily_goal': hasCompletedDay,
+      'streak_3': s,
+      'streak_7': s,
+      'combo_10': combo,
+      'first_match': matchesCompleted,
+      'first_list': customLists.length,
+      'perfect_quiz': perfect ? 1 : 0,
+      'lasting_25': lastingCount,
+      'profile_pro': customized,
+    };
+    return [
+      for (final def in achievementCatalog)
+        () {
+          final p = progressById[def.id] ?? 0;
+          final earned = p >= def.target || unlockedIds.contains(def.id);
+          return AchievementState(def: def, progress: p.clamp(0, def.target), earned: earned);
+        }(),
+    ];
+  }
+
+  int get unlockedAchievementCount => achievements.where((a) => a.earned).length;
+
+  void _checkAchievements({bool notify = false}) {
+    AchievementDef? latest;
+    for (final a in achievements) {
+      if (a.earned && unlockedIds.add(a.def.id)) {
+        latest = a.def;
+      }
+    }
+    if (latest != null) {
+      _achievementQueue.add(latest);
+      db.set('unlocked_achievements', jsonEncode(unlockedIds.toList()));
+      if (notify) notifyListeners();
+    }
+  }
+
+  void dismissAchievement() {
+    if (_achievementQueue.isEmpty) return;
+    _achievementQueue.removeAt(0);
+    notifyListeners();
+  }
+
+  void clearAchievementQueue() {
+    _achievementQueue.clear();
+  }
+
+  void previewAchievement(AchievementDef def) {
+    _achievementQueue
+      ..removeWhere((d) => d.id == def.id)
+      ..insert(0, def);
+    notifyListeners();
+  }
 
   List<Badge> get badges {
     final s = longestStreak, met = cards.length, combo = bestCombo, t = treasury, all = t.lasting + t.growing + t.fresh;
@@ -563,9 +739,10 @@ class Store extends ChangeNotifier {
 
   void _erase() {
     db.eraseProgress();
-    for (final k in ['account', 'pulled_at', 'rounds', 'finished_rounds', 'name', 'avatar', 'later', 'perfect', 'ai_consent']) {
+    for (final k in ['account', 'pulled_at', 'rounds', 'finished_rounds', 'name', 'bio', 'avatar', 'cover', 'photo_b64', 'cover_b64', 'matches_done', 'unlocked_achievements', 'later', 'perfect', 'ai_consent']) {
       db.set(k, null);
     }
+    _achievementQueue.clear();
     _aiNotes.clear();
     _readSettings();
     _last = null;
@@ -581,7 +758,7 @@ class Store extends ChangeNotifier {
   /// Puts [b] in place of everything on this phone.
   void restore(Backup b) {
     db.restore(
-        settings: {for (final k in Backup.settingKeys) k: b.settings[k], 'onboarded': '1'},
+        settings: {for (final k in Backup.settingKeys) k: b.settings[k], 'onboarded': '1', 'tour_done': '1'},
         cards: b.cards,
         events: b.events,
         favourites: b.favourites,

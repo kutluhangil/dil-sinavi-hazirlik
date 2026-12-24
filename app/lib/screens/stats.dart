@@ -4,6 +4,7 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/widgets.dart';
 
 import '../logic/rules.dart';
+import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'open.dart';
@@ -31,15 +32,15 @@ class StatsScreen extends StatelessWidget {
         );
 
     return Panes(left: [
-      Semantics(header: true, child: Text('Özet', style: T.large.on(ice.ink))),
+      Semantics(header: true, child: Text(L.t(context, 'Özet', 'Summary'), style: T.large.on(ice.ink))),
       const StudyCard(tall: true),
     ], right: [
       Frost(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const CardTitle(CupertinoIcons.book_fill, 'Kelime hazinesi'),
+          CardTitle(CupertinoIcons.book_fill, L.t(context, 'Kelime hazinesi', 'Vocabulary')),
           const SizedBox(height: 6),
-          _Big(thousands(t.lasting + t.growing), 'öğrenilen kelime'),
+          _Big(thousands(t.lasting + t.growing), L.t(context, 'öğrenilen kelime', 'words learned')),
           const SizedBox(height: 12),
           ExcludeSemantics(
             child: ClipRRect(
@@ -55,28 +56,28 @@ class StatsScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          amount(ice.tint, 'Kalıcı', t.lasting, WordFilter.lasting),
-          amount(ice.mid, 'Pekişiyor', t.growing, WordFilter.growing),
-          amount(ice.low, 'Yeni', t.fresh, WordFilter.fresh),
+          amount(ice.tint, L.t(context, 'Kalıcı', 'Mastered'), t.lasting, WordFilter.lasting),
+          amount(ice.mid, L.t(context, 'Pekişiyor', 'Learning'), t.growing, WordFilter.growing),
+          amount(ice.low, L.t(context, 'Yeni', 'New'), t.fresh, WordFilter.fresh),
         ]),
       ),
       Frost(
         padding: const EdgeInsets.fromLTRB(12, 18, 12, 18),
         child: Column(spacing: 12, children: [
-          const Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: CardTitle(CupertinoIcons.arrow_2_circlepath, 'Yaklaşan tekrarlar')),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: 8), child: CardTitle(CupertinoIcons.arrow_2_circlepath, L.t(context, 'Yaklaşan tekrarlar', 'Upcoming reviews'))),
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Expanded(child: Metric('${up.tomorrow}', 'yarın')),
-            Expanded(child: Metric('${up.threeDays}', '3 gün içinde')),
-            Expanded(child: Metric('${up.week}', 'bu hafta')),
+            Expanded(child: Metric('${up.tomorrow}', L.t(context, 'yarın', 'tomorrow'))),
+            Expanded(child: Metric('${up.threeDays}', L.t(context, '3 gün içinde', 'in 3 days'))),
+            Expanded(child: Metric('${up.week}', L.t(context, 'bu hafta', 'this week'))),
           ]),
         ]),
       ),
       if (wide && weak.isNotEmpty)
         Frost(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Padding(padding: const EdgeInsets.fromLTRB(16, 18, 16, 6), child: Text('Seni zorlayanlar', style: T.headline.on(ice.ink))),
+            Padding(padding: const EdgeInsets.fromLTRB(16, 18, 16, 6), child: Text(L.t(context, 'Seni zorlayanlar', 'Tricky words'), style: T.headline.on(ice.ink))),
             for (final (i, e) in weak.indexed)
-              ListRow(title: s.book.words[e.key]!.lemma, english: true, titleBold: true, subtitle: s.book.words[e.key]!.tr, value: '${e.value} kez', chevron: false, last: i == weak.length - 1, onTap: () => openWord(context, e.key)),
+              ListRow(title: s.book.words[e.key]!.lemma, english: true, titleBold: true, subtitle: s.book.words[e.key]!.tr, value: L.t(context, '${e.value} kez', '${e.value}×'), chevron: false, last: i == weak.length - 1, onTap: () => openWord(context, e.key)),
           ]),
         ),
     ]);
@@ -109,16 +110,17 @@ class StudyCard extends StatelessWidget {
     final data = [for (var d = t - 6; d <= t; d++) (day: d, n: s.days[d]?.words ?? 0)];
     final sum = data.fold(0, (n, d) => n + d.n), top = max(s.goal * 1.15, data.fold(0, (m, d) => max(m, d.n)).toDouble());
     final height = tall && isWide(context) ? (MediaQuery.sizeOf(context).height - 440).clamp(120.0, 340.0) : 116.0;
+    final shorts = L.shortDays(context);
     return Frost(
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        const CardTitle(CupertinoIcons.chart_bar_fill, 'Çalışma'),
+        CardTitle(CupertinoIcons.chart_bar_fill, L.t(context, 'Çalışma', 'Study')),
         const SizedBox(height: 6),
-        Text('Son 7 gün', style: T.note.on(ice.ink2)),
-        _Big(thousands(sum), 'kelime'),
+        Text(L.t(context, 'Son 7 gün', 'Last 7 days'), style: T.note.on(ice.ink2)),
+        _Big(thousands(sum), L.t(context, 'kelime', 'words')),
         const SizedBox(height: 14),
         if (sum == 0)
-          Padding(padding: const EdgeInsets.symmetric(vertical: 18), child: Text('İlk turunu bitirince çalışman burada görünür.', style: T.sub.on(ice.ink2)))
+          Padding(padding: const EdgeInsets.symmetric(vertical: 18), child: Text(L.t(context, 'İlk turunu bitirince çalışman burada görünür.', 'Your pace appears here after your first round.'), style: T.sub.on(ice.ink2)))
         else ...[
           SizedBox(
             height: height,
@@ -129,7 +131,7 @@ class StudyCard extends StatelessWidget {
                 for (final d in data)
                   Expanded(
                     child: Semantics(
-                      label: '${shortDays[weekdayOf(d.day)]}, ${d.n} kelime',
+                      label: '${shorts[weekdayOf(d.day)]}, ${d.n} ${L.t(context, 'kelime', 'words')}',
                       child: TweenAnimationBuilder<double>(
                         tween: Tween(begin: still(context) ? 1 : 0, end: 1),
                         duration: Duration(milliseconds: still(context) ? 0 : 700),
@@ -147,11 +149,11 @@ class StudyCard extends StatelessWidget {
           const SizedBox(height: 7),
           ExcludeSemantics(
             child: Row(spacing: 12, children: [
-              for (final d in data) Expanded(child: FittedBox(fit: BoxFit.scaleDown, child: Text(shortDays[weekdayOf(d.day)], style: T.note.on(ice.ink2)))),
+              for (final d in data) Expanded(child: FittedBox(fit: BoxFit.scaleDown, child: Text(shorts[weekdayOf(d.day)], style: T.note.on(ice.ink2)))),
             ]),
           ),
           const SizedBox(height: 6),
-          Text('Kesikli çizgi: günlük hedefin, ${s.goal} kelime', style: T.note.on(ice.ink2)),
+          Text(L.t(context, 'Kesikli çizgi: günlük hedefin, ${s.goal} kelime', 'Dashed line: your daily goal (${s.goal} words)'), style: T.note.on(ice.ink2)),
         ],
       ]),
     );

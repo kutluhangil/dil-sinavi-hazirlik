@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../data/db.dart';
+import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'exam.dart';
@@ -16,13 +17,13 @@ class ListsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = Scope.of(context), ice = Ice.of(context), lists = s.customLists;
     return SubPage(
-      title: 'Listelerim',
-      footer: PrimaryButton('Yeni Liste', onTap: () => createListSheet(context)),
+      title: L.t(context, 'Listelerim', 'My Lists'),
+      footer: PrimaryButton(L.t(context, 'Yeni Liste', 'New List'), onTap: () => createListSheet(context)),
       children: [
         if (lists.isEmpty)
           Frost(
             padding: const EdgeInsets.all(20),
-            child: Text('Kendi kelime listelerini oluştur. Herhangi bir kelimenin sayfasından listene ekleyip kartla veya eşleştirme oyunuyla çalışabilirsin.', style: T.body.on(ice.ink2)),
+            child: Text(L.t(context, 'Kendi kelime listelerini oluştur. Herhangi bir kelimenin sayfasından listene ekleyip kartla veya eşleştirme oyunuyla çalışabilirsin.', 'Create your own word lists. Add words from any word page and study them with cards or the matching game.'), style: T.body.on(ice.ink2)),
           )
         else
           Frost(

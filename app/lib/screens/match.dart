@@ -6,6 +6,8 @@ import 'package:flutter/widgets.dart';
 
 import '../data/words.dart';
 import '../logic/session.dart' show Answer;
+import '../ui/l10n.dart';
+import '../ui/mascot.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
@@ -81,6 +83,7 @@ class _MatchScreenState extends State<MatchScreen> {
         if (_matched.length == _left.length) {
           _elapsed = DateTime.now().difference(_started);
           buzz(s, strong: true);
+          s.recordMatchCompleted();
         }
       });
       return;
@@ -180,8 +183,8 @@ class _MatchScreenState extends State<MatchScreen> {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(children: [
-                Expanded(child: Text(widget.title ?? 'Eşleştirme oyunu', style: T.headline.on(ice.ink))),
-                Text(_mistakes == 0 ? 'Hatasız' : '$_mistakes hata', style: T.sub.bold.on(_mistakes == 0 ? ice.ink2 : ice.no)),
+                Expanded(child: Text(widget.title ?? L.t(context, 'Eşleştirme oyunu', 'Matching game'), style: T.headline.on(ice.ink))),
+                Text(_mistakes == 0 ? L.t(context, 'Hatasız', 'Flawless') : L.t(context, '$_mistakes hata', '$_mistakes mistakes'), style: T.sub.bold.on(_mistakes == 0 ? ice.ink2 : ice.no)),
               ]),
             ),
             const SizedBox(height: 10),
@@ -218,31 +221,26 @@ class _MatchScreenState extends State<MatchScreen> {
       nav: false,
       centered: true,
       left: [
-        Center(
-          child: Semantics(
-            label: 'Eşleştirme tamamlandı, $secs saniye, $_mistakes hata',
-            excludeSemantics: true,
-            child: Ring(
-              value: perfect ? 1 : max(.2, (_left.length - _wrongWords.length) / _left.length),
-              size: 168,
-              stroke: 18,
-              child: FittedBox(fit: BoxFit.scaleDown, child: Text('$secs sn', style: T.large.on(ice.ink))),
-            ),
-          ),
+        const Center(child: MascotFloat(asset: MascotFloat.trophy, size: 112, bob: 5)),
+        Semantics(header: true, child: Text(perfect ? L.t(context, 'Hatasız eşleşti', 'Flawless match!') : L.t(context, 'Eşleştirme bitti', 'Match complete'), textAlign: TextAlign.center, style: T.large.on(ice.ink))),
+        Text(
+          perfect
+              ? L.t(context, 'Hepsini tek seferde eşleştirdin.', 'You matched every single pair without a miss.')
+              : L.t(context, 'Tekrar planını değiştirmez. Takıldıklarını kartlarla çalışabilirsin.', 'Does not affect your review schedule. Study missed words as cards.'),
+          textAlign: TextAlign.center,
+          style: T.body.on(ice.ink2),
         ),
-        Semantics(header: true, child: Text(perfect ? 'Hatasız eşleşti' : 'Eşleştirme bitti', textAlign: TextAlign.center, style: T.large.on(ice.ink))),
-        Text(perfect ? 'Hepsini tek seferde eşleştirdin.' : 'Tekrar planını değiştirmez. Takıldıklarını kartlarla çalışabilirsin.', textAlign: TextAlign.center, style: T.body.on(ice.ink2)),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: Metric('${_left.length}', 'çift')),
-          Expanded(child: Metric('$_mistakes', 'hata')),
-          Expanded(child: Metric('${secs}s', 'süre')),
+          Expanded(child: Metric('${_left.length}', L.t(context, 'çift', 'pairs'))),
+          Expanded(child: Metric('$_mistakes', L.t(context, 'hata', 'misses'))),
+          Expanded(child: Metric('${secs}s', L.t(context, 'süre', 'time'))),
         ]),
-        PrimaryButton('Tekrar Oyna', onTap: () => setState(_reset)),
-        if (_wrongWords.isNotEmpty) LinkButton('Takıldıklarımı kartla çalış', onTap: _studyWrong),
-        LinkButton('Bitti', onTap: () => Navigator.of(context).pop()),
+        PrimaryButton(L.t(context, 'Tekrar Oyna', 'Play Again'), onTap: () => setState(_reset)),
+        if (_wrongWords.isNotEmpty) LinkButton(L.t(context, 'Takıldıklarımı kartla çalış', 'Study missed words'), onTap: _studyWrong),
+        LinkButton(L.t(context, 'Bitti', 'Done'), onTap: () => Navigator.of(context).pop()),
       ],
       right: [
-        HistoryCard(history, limit: history.length, missed: 'Karıştı'),
+        HistoryCard(history, limit: history.length, missed: L.t(context, 'Karıştı', 'Missed')),
       ],
     );
   }

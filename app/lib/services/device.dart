@@ -63,6 +63,28 @@ class DeviceFiles implements Files {
       throw const AppError('Dosya okunamadı.');
     }
   }
+
+  @override
+  Future<Uint8List?> pickImage() async {
+    try {
+      final f = await openFile(acceptedTypeGroups: const [
+        XTypeGroup(
+          label: 'Görsel',
+          extensions: ['png', 'jpg', 'jpeg', 'webp', 'heic'],
+          mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/heic'],
+          uniformTypeIdentifiers: ['public.image'],
+        ),
+      ]);
+      if (f == null) return null;
+      if (await f.length() > 8 * 1024 * 1024) throw const AppError('Görsel 8 MB\'dan küçük olmalı.');
+      return await f.readAsBytes();
+    } on AppError {
+      rethrow;
+    } catch (e) {
+      debugPrint('image not readable: $e');
+      throw const AppError('Görsel açılamadı.');
+    }
+  }
 }
 
 class DeviceReminders implements Reminders {

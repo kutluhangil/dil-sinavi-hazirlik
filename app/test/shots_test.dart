@@ -80,9 +80,15 @@ void main() {
         f.shop.premium = server;
         await t.pumpWidget(RepaintBoundary(key: key, child: App(store: f.store, fontFamily: 'SF')));
         await settle(t);
+        await shot(t, '$name-00-acilis');
+        await tap(t, find.text('Başla'));
+        await shot(t, '$name-00b-giris');
+        await tap(t, find.text('Şimdilik atla (Deneme)'));
         await shot(t, '$name-01-basla');
         await tap(t, find.text('Devam Et'));
         await shot(t, '$name-02-hedef');
+        await tap(t, find.text('Uygulamayı Keşfet'));
+        await shot(t, '$name-02b-tur');
         await t.pumpWidget(const SizedBox());
 
         // Two weeks of study.
@@ -147,6 +153,19 @@ void main() {
         await tap(t, find.text('Deniz'));
         await shot(t, '$name-18-duzenle');
         await tap(t, find.text('Kaydet'));
+        await tap(t, find.text('Başarımlar'));
+        await shot(t, '$name-22-basarimlar');
+        await tap(t, find.text('Başarım animasyonunu dene'));
+        await shot(t, '$name-23-basarim-kutlama');
+        await tap(t, find.text('BAŞARIM AÇILDI'));
+        await back(t);
+        await t.drag(find.byType(SingleChildScrollView).first, const Offset(0, -700));
+        await settle(t);
+        await tap(t, find.text('Ayarlar'));
+        await tap(t, find.text('Arka Plan & Tema'));
+        await shot(t, '$name-24-arkaplan');
+        await back(t);
+        await back(t);
         await tap(t, find.bySemanticsLabel('Bugün'));
         await tap(t, find.text('Sınav soruları'));
         Question q() => t.widget<OptionList>(find.byType(OptionList)).question;

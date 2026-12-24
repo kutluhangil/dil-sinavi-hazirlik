@@ -41,3 +41,6 @@ flutter:
   assets:
     - assets/words.json
     - assets/legal/
+    - assets/intro/
+    - assets/art/
+    - assets/wallpapers/

@@ -23,16 +23,23 @@ Future<void> useTheApp(WidgetTester t) async {
 
   Finder tab(String s) => find.byWidgetPredicate((w) => w is Tap && w.label == s);
 
+  await tap(find.text('Başla'));
+  await tap(find.text('Şimdilik atla (Deneme)'));
   await tap(find.text('YDS'));
   await tap(find.text('Devam Et'));
   await tap(find.text('10'));
-  await tap(find.text('Kartlara Başla'));
+  await tap(find.text('Uygulamayı Keşfet'));
+  await tap(find.text('Atla'));
+  await tap(find.text('Başla'));
   // The whole goal of the day: exam questions open after ten words.
   for (var i = 0; i < 10; i++) {
     await tap(find.text('Anlamını Göster'));
     await tap(find.text('Bilmiyorum'));
   }
   await until(find.text('Bugünlük tamam'));
+  if (find.text('BAŞARIM AÇILDI').evaluate().isNotEmpty) {
+    await tap(find.text('BAŞARIM AÇILDI'));
+  }
   await tap(find.text('Bitti'));
   for (final s in ['Özet', 'Profil', 'Bugün']) {
     await tap(tab(s));

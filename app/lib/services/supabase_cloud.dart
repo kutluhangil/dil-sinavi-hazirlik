@@ -49,7 +49,7 @@ class SupabaseCloud extends Cloud {
       final s = await Supabase.initialize(
         url: Config.supabaseUrl,
         publishableKey: Config.supabaseKey,
-        authOptions: const FlutterAuthClientOptions(localStorage: _SecureSession(), detectSessionInUri: false),
+        authOptions: const FlutterAuthClientOptions(localStorage: _SecureSession(), detectSessionInUri: true),
         debug: false,
       );
       return SupabaseCloud._(s.client);
@@ -108,6 +108,18 @@ class SupabaseCloud extends Cloud {
 
   @override
   Future<void> verify(String email, String code) => _guard(() => _c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.email));
+
+  static const _redirect = 'app.dilsinavihazirlik://login-callback';
+
+  @override
+  Future<void> signInWith(SocialProvider provider) => _guard(() async {
+        final ok = await _c.auth.signInWithOAuth(
+          provider == SocialProvider.apple ? OAuthProvider.apple : OAuthProvider.google,
+          redirectTo: _redirect,
+          authScreenLaunchMode: LaunchMode.externalApplication,
+        );
+        if (!ok) throw const AppError('Giriş penceresi açılamadı. Tekrar dene.');
+      });
 
   @override
   Future<String?> ensureUserId() => _guard(() async {

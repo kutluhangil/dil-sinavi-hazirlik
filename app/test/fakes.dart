@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 import 'dart:ui' show Rect;
 
 import 'package:dilsinavihazirlik/data/db.dart';
@@ -14,10 +15,13 @@ class FakeSpeech implements Speech {
 
 class FakeFiles implements Files {
   String? shared, chosen;
+  Uint8List? pickedImage;
   @override
   Future<void> share(String name, String text, Rect? from) async => shared = text;
   @override
   Future<String?> open() async => chosen;
+  @override
+  Future<Uint8List?> pickImage() async => pickedImage;
 }
 
 class FakeReminders implements Reminders {
@@ -76,6 +80,16 @@ class FakeCloud extends Cloud {
   String? get userId => email == null ? null : 'u1';
   void _check() {
     if (!online) throw const AppError('İnternete bağlanılamadı.');
+  }
+
+  SocialProvider? lastSocial;
+
+  @override
+  Future<void> signInWith(SocialProvider provider) async {
+    _check();
+    lastSocial = provider;
+    email = '${provider.name}@example.com';
+    notifyListeners();
   }
 
   @override
@@ -197,5 +211,6 @@ class Fixture {
       store.review(id, known: missEvery == 0 || ++i % missEvery != 0);
     }
     store.endRound();
+    store.clearAchievementQueue();
   }
 }

@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'data/db.dart';
 import 'data/words.dart';
 import 'logic/store.dart';
+import 'screens/achievements.dart';
 import 'screens/onboarding.dart';
 import 'screens/shell.dart';
 import 'services/device.dart';
@@ -27,22 +28,56 @@ Future<void> main() async {
   SlowPhoneWatch(store).start();
 }
 
-class App extends StatelessWidget {
+class App extends StatefulWidget {
   const App({super.key, required this.store, this.fontFamily});
   final Store store;
   final String? fontFamily;
 
   @override
+  State<App> createState() => _AppState();
+}
+
+class _AppState extends State<App> {
+  late String _lang = widget.store.lang.code;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.store.addListener(_onStore);
+  }
+
+  @override
+  void didUpdateWidget(App old) {
+    super.didUpdateWidget(old);
+    if (old.store != widget.store) {
+      old.store.removeListener(_onStore);
+      widget.store.addListener(_onStore);
+      _lang = widget.store.lang.code;
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.store.removeListener(_onStore);
+    super.dispose();
+  }
+
+  void _onStore() {
+    final next = widget.store.lang.code;
+    if (next != _lang) setState(() => _lang = next);
+  }
+
+  @override
   Widget build(BuildContext context) => Scope(
-        store: store,
+        store: widget.store,
         child: MaterialApp(
-          title: 'Dil Sınavı Hazırlık',
+          title: _lang == 'en' ? 'Exam Vocab Prep' : 'Dil Sınavı Hazırlık',
           debugShowCheckedModeBanner: false,
-          locale: const Locale('tr'),
-          supportedLocales: const [Locale('tr')],
+          locale: Locale(_lang),
+          supportedLocales: const [Locale('tr'), Locale('en')],
           localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
-          theme: ThemeData(brightness: Brightness.light, fontFamily: fontFamily, colorSchemeSeed: Ice.button),
-          darkTheme: ThemeData(brightness: Brightness.dark, fontFamily: fontFamily, colorSchemeSeed: Ice.button),
+          theme: ThemeData(brightness: Brightness.light, fontFamily: widget.fontFamily, colorSchemeSeed: Ice.button),
+          darkTheme: ThemeData(brightness: Brightness.dark, fontFamily: widget.fontFamily, colorSchemeSeed: Ice.button),
           builder: (context, child) => AnnotatedRegion(
             value: SystemUiOverlayStyle(
               statusBarBrightness: Ice.of(context).dark ? Brightness.dark : Brightness.light,
@@ -52,9 +87,21 @@ class App extends StatelessWidget {
               systemNavigationBarColor: const Color(0x00000000),
               systemNavigationBarContrastEnforced: false,
             ),
-            child: Material(type: MaterialType.transparency, child: child),
+            child: Material(
+              type: MaterialType.transparency,
+              child: Stack(children: [
+                if (child != null) Positioned.fill(child: child),
+                const AchievementUnlockOverlay(),
+              ]),
+            ),
           ),
-          home: Builder(builder: (c) => Scope.of(c).onboarded ? const Shell() : const Onboarding()),
+          home: const _HomeGate(),
         ),
       );
+}
+
+class _HomeGate extends StatelessWidget {
+  const _HomeGate();
+  @override
+  Widget build(BuildContext context) => Scope.of(context).onboarded ? const Shell() : const Onboarding();
 }

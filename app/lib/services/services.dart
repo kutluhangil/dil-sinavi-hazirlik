@@ -25,6 +25,9 @@ abstract class Files {
 
   /// Null when the user cancels.
   Future<String?> open();
+
+  /// Picks an image (profile avatar or cover banner) from device storage/gallery. Null when cancelled.
+  Future<Uint8List?> pickImage() async => null;
 }
 
 /// Home screen widget bridge (Android AppWidget + iOS WidgetKit).
@@ -49,6 +52,8 @@ typedef LeagueRow = ({int place, String nickname, int xp, bool isMe, int tier});
 typedef FriendRow = ({int place, String nickname, String code, int xp, bool isMe, int tier});
 typedef Profile = ({Exam exam, DateTime? examDate, int goal, bool inLeague, bool aiConsent});
 
+enum SocialProvider { apple, google }
+
 /// Something the user can be told about, already in Turkish.
 class AppError implements Exception {
   const AppError(this.message);
@@ -67,6 +72,7 @@ abstract class Cloud extends ChangeNotifier {
 
   Future<void> sendCode(String email);
   Future<void> verify(String email, String code);
+  Future<void> signInWith(SocialProvider provider);
 
   /// An anonymous id, so that buying never requires an account.
   Future<String?> ensureUserId();

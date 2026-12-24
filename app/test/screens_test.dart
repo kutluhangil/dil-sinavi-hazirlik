@@ -4,6 +4,7 @@ import 'package:dilsinavihazirlik/main.dart';
 import 'package:dilsinavihazirlik/screens/profile.dart' show SwitchRow;
 import 'package:dilsinavihazirlik/screens/question.dart';
 import 'package:dilsinavihazirlik/screens/round.dart';
+import 'package:dilsinavihazirlik/services/services.dart';
 import 'package:dilsinavihazirlik/ui/motion.dart';
 import 'package:dilsinavihazirlik/ui/parts.dart';
 import 'package:dilsinavihazirlik/ui/theme.dart';
@@ -34,15 +35,30 @@ Future<void> tap(WidgetTester t, Finder f) async {
 }
 
 void main() {
-  testWidgets('a new user picks an exam and lands on the first card', (t) async {
+  testWidgets('a new user picks an exam, sees the pop-up tour, then starts cards', (t) async {
     final f = Fixture();
     await open(t, f);
+    expect(find.text('Kelimeleri gerçekten öğren.'), findsOneWidget);
+    await tap(t, find.text('Başla'));
+    await tap(t, find.text('Şimdilik atla (Deneme)'));
     await tap(t, find.text('YÖKDİL Sağlık'));
     await tap(t, find.text('Devam Et'));
     await tap(t, find.text('10'));
-    await tap(t, find.text('Kartlara Başla'));
+    await tap(t, find.text('Uygulamayı Keşfet'));
+    await t.pump(const Duration(milliseconds: 500));
+    expect((f.store.exam, f.store.goal, f.store.onboarded, f.store.tourDone), (Exam.yokdilSaglik, 10, true, false));
+    // Lands on Home with interactive pop-up tutorial instead of jumping straight into cards.
+    expect(find.text('Günlük hedefin burada'), findsOneWidget);
+    await tap(t, find.text('Sonraki'));
+    expect(find.text('Eşleştirme ve sınav soruları'), findsOneWidget);
+    await tap(t, find.text('Sonraki'));
+    expect(find.text('Hafıza durumunu takip et'), findsOneWidget);
+    await tap(t, find.text('Sonraki'));
+    expect(find.text('Profilini ve rozetlerini keşfet'), findsOneWidget);
+    await tap(t, find.text('Hadi Başlayalım!'));
+    expect(f.store.tourDone, true);
+    await tap(t, find.text('Başla'));
     await t.pump(const Duration(seconds: 1));
-    expect((f.store.exam, f.store.goal, f.store.onboarded), (Exam.yokdilSaglik, 10, true));
     expect(find.text('0 / 10'), findsOneWidget);
     expect(find.text(f.store.book.words[f.store.queue().first]!.lemma), findsOneWidget);
   });
@@ -183,6 +199,8 @@ void main() {
   testWidgets('a new user can take the level test first', (t) async {
     final f = Fixture();
     await open(t, f);
+    await tap(t, find.text('Başla'));
+    await tap(t, find.text('Şimdilik atla (Deneme)'));
     await tap(t, find.text('Devam Et'));
     await tap(t, find.text('Seviyemi ölç'));
     await t.pump(const Duration(seconds: 1));
@@ -198,15 +216,23 @@ void main() {
     expect(find.text('Anlamını Göster'), findsOneWidget);
   });
 
-  testWidgets('name and picture are saved', (t) async {
+  testWidgets('name, bio, cover and picture are saved and unlock profile achievement', (t) async {
     final f = Fixture()..store.finishOnboarding();
     await open(t, f);
     await tap(t, find.text('Profil'));
     await tap(t, find.text('Adını ekle'));
-    await t.enterText(find.byType(EditableText), 'Deniz');
+    await t.drag(find.byType(ListView).last, const Offset(0, -480));
+    await t.pumpAndSettle();
     await tap(t, find.bySemanticsLabel('Roket'));
+    await t.drag(find.byType(ListView).last, const Offset(0, -450));
+    await t.pumpAndSettle();
+    await t.enterText(find.byType(EditableText).first, 'Deniz');
+    await t.enterText(find.byType(EditableText).last, 'YDS 90+ hedefi');
     await tap(t, find.text('Kaydet'));
-    expect((f.store.name, f.store.avatar, find.text('Deniz').evaluate().length), ('Deniz', 6, 1));
+    expect((f.store.name, f.store.bio, f.store.avatar, find.text('Deniz').evaluate().length), ('Deniz', 'YDS 90+ hedefi', 6, 1));
+    expect(find.text('BAŞARIM AÇILDI'), findsOneWidget);
+    expect(find.text('Kendi Tarzın'), findsOneWidget);
+    await t.pump(const Duration(seconds: 5));
   });
 
   testWidgets('back up here, restore on a new phone; a wrong file changes nothing', (t) async {
@@ -376,6 +402,8 @@ void main() {
     expect(find.byType(BackdropFilter), findsOneWidget);
     await tap(t, find.byWidgetPredicate((w) => w is Tap && w.label == 'Profil'));
     await t.pump(const Duration(seconds: 2));
+    await t.drag(find.byType(SingleChildScrollView).first, const Offset(0, -800));
+    await t.pump(const Duration(milliseconds: 600));
     await tap(t, find.text('Ayarlar'));
     await t.pump(const Duration(seconds: 1));
     await tap(t, find.descendant(of: find.widgetWithText(SwitchRow, 'Sade görünüm'), matching: find.byType(CupertinoSwitch)));
@@ -405,6 +433,7 @@ void main() {
     }
     expect(find.text('Hatasız eşleşti'), findsOneWidget);
     await tap(t, find.text('Bitti'));
+    await t.pump(const Duration(seconds: 5));
     expect(t.takeException(), isNull);
   });
 
@@ -427,6 +456,7 @@ void main() {
     await tap(t, find.text('Listeye ekle'));
     await tap(t, find.text('Zor fiiller'));
     expect(f.store.customLists.single.wordIds, contains(sorted.first.id));
+    await t.pump(const Duration(seconds: 5));
     expect(t.takeException(), isNull);
   });
 
@@ -461,6 +491,104 @@ void main() {
     expect(f.store.aiConsent, true);
     expect(find.text('Sınav ipucu'), findsOneWidget);
     expect(f.cloud.aiCalls, [sorted.first.id]);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('Sana laptop intro cycles real words with Word Pop Captions', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false));
+    await open(t, f, still: false);
+    await t.pump(const Duration(milliseconds: 1400));
+    expect(find.textContaining('mitigate'), findsWidgets);
+    await t.pump(const Duration(milliseconds: 2800));
+    expect(find.textContaining('ubiquitous'), findsWidgets);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('login screen shows Apple+Google on iOS and only Google on Android, with skip', (t) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      final f = Fixture(cloud: FakeCloud(available: false));
+      await open(t, f);
+      await tap(t, find.text('Başla'));
+      expect(find.text('Apple ile Giriş Yap'), findsOneWidget);
+      expect(find.text('Google ile Giriş Yap'), findsOneWidget);
+      expect(find.text('Şimdilik atla (Deneme)'), findsOneWidget);
+      // Offline backend tap opens info sheet with skip CTA.
+      await tap(t, find.text('Apple ile Giriş Yap'));
+      expect(find.text('Şimdilik atla ve devam et'), findsOneWidget);
+      await tap(t, find.text('Şimdilik atla ve devam et'));
+      expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    try {
+      final f = Fixture();
+      await t.pumpWidget(const SizedBox());
+      await open(t, f);
+      await tap(t, find.text('Başla'));
+      expect(find.text('Apple ile Giriş Yap'), findsNothing);
+      expect(find.text('Google ile Giriş Yap'), findsOneWidget);
+      expect(find.text('Şimdilik atla (Deneme)'), findsOneWidget);
+      await tap(t, find.text('Google ile Giriş Yap'));
+      expect(f.cloud.lastSocial, SocialProvider.google);
+      expect(f.cloud.email, 'google@example.com');
+      expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('Turkish and English language switcher updates UI live', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    await open(t, f);
+    expect(find.text('Bugün'), findsWidgets);
+    await tap(t, find.text('Profil'));
+    await tap(t, find.text('Ayarlar'));
+    await tap(t, find.text('English'));
+    await t.pump();
+    expect(f.store.lang.code, 'en');
+    expect(find.text('Wallpaper & Theme'), findsOneWidget);
+    expect(find.text('App Language / Dil'), findsOneWidget);
+    await tap(t, find.byWidgetPredicate((w) => w is RoundGlass && w.label == 'Geri'));
+    expect(find.text('Profile'), findsWidgets);
+    expect(find.text('Achievements'), findsOneWidget);
+    await tap(t, find.bySemanticsLabel('Today'));
+    expect(find.text('Today'), findsWidgets);
+  });
+
+  testWidgets('achievements page opens and triggers unlock celebration animation', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    await tap(t, find.text('Başarımlar'));
+    expect(find.text('Başarım animasyonunu dene'), findsOneWidget);
+    await tap(t, find.text('Başarım animasyonunu dene'));
+    expect(find.text('BAŞARIM AÇILDI'), findsOneWidget);
+    await tap(t, find.text('BAŞARIM AÇILDI'));
+    expect(find.text('BAŞARIM AÇILDI'), findsNothing);
+    await t.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('wallpaper themes, bokeh blur and 3D spatial motion can be configured in Settings', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    await t.drag(find.byType(SingleChildScrollView).first, const Offset(0, -800));
+    await t.pump(const Duration(milliseconds: 500));
+    await tap(t, find.text('Ayarlar'));
+    await tap(t, find.text('Arka Plan & Tema'));
+    expect(find.text('Bokeh Buğulu'), findsOneWidget);
+    await tap(t, find.text('Bokeh Buğulu'));
+    expect(f.store.wallpaperBlur, closeTo(0.55, 0.01));
+    await tap(t, find.text('Orijinal'));
+    expect(f.store.wallpaperBlur, closeTo(0.0, 0.01));
+    await tap(t, find.text('Bokeh'));
+    expect(f.store.wallpaperBlur, closeTo(0.90, 0.01));
+    await t.scrollUntilVisible(find.text('Kömür Gravür'), 250, scrollable: find.byType(Scrollable).last);
+    await tap(t, find.text('Kömür Gravür'));
+    expect(f.store.wallpaperIndex, 2);
     expect(t.takeException(), isNull);
   });
 }

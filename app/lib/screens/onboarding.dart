@@ -1,14 +1,17 @@
 import 'package:flutter/widgets.dart';
 
+import '../ui/l10n.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'account.dart';
 import 'exam.dart';
+import 'intro.dart';
 import 'legal.dart';
+import 'login.dart';
 import 'open.dart';
 
-/// Two steps: which exam, then when and how much. No account, no permission requests.
+/// Four steps: Sana-style animated welcome hero, social login (with temporary skip), exam, then goal.
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
   @override
@@ -16,57 +19,97 @@ class Onboarding extends StatefulWidget {
 }
 
 class _OnboardingState extends State<Onboarding> {
-  bool _second = false;
+  int _step = 0;
 
   void _start({bool test = false}) {
     final nav = Navigator.of(context), s = Scope.read(context);
-    s.finishOnboarding();
-    WidgetsBinding.instance.addPostFrameCallback((_) => test ? openPlacement(nav.context) : openRound(nav.context));
+    // Land on Home with the interactive pop-up tutorial instead of jumping straight into cards.
+    s.finishOnboarding(markTourDone: test);
+    if (test) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => openPlacement(nav.context));
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final ice = Ice.of(context);
     Widget h(String t) => Semantics(header: true, child: Text(t, style: T.large.on(ice.ink)));
+    final page = switch (_step) {
+      0 => Panes(
+          key: const ValueKey(0),
+          nav: false,
+          centered: true,
+          left: [
+            Row(spacing: 10, children: [
+              const AppMark(34),
+              Expanded(child: Text(L.t(context, 'Dil Sınavı Hazırlık', 'Exam Vocab Prep'), style: T.headline.on(ice.ink2))),
+            ]),
+            h(L.t(context, 'Kelimeleri gerçekten öğren.', 'Actually learn your words.')),
+            Text(
+              L.t(context, 'YDS, YÖKDİL, TOEFL ve IELTS için günde birkaç dakikalık akıllı tekrar.', 'Smart spaced repetition in minutes a day for YDS, YÖKDİL, TOEFL & IELTS.'),
+              style: T.body.on(ice.ink2),
+            ),
+            if (isWide(context)) const IntroFeatures(),
+          ],
+          right: [
+            const IntroHero(),
+            if (!isWide(context)) const IntroFeatures(),
+          ],
+          footer: Column(mainAxisSize: MainAxisSize.min, children: [
+            PrimaryButton(L.t(context, 'Başla', 'Get Started'), onTap: () => setState(() => _step = 1)),
+            LinkButton(L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
+          ]),
+        ),
+      1 => LoginStep(
+          onContinue: () => setState(() => _step = 2),
+          onBack: () => setState(() => _step = 0),
+        ),
+      2 => Panes(
+          key: const ValueKey(2),
+          nav: false,
+          left: [
+            const Align(alignment: Alignment.centerLeft, child: AppMark(64)),
+            h(L.t(context, 'Hangi sınava hazırlanıyorsun?', 'Which exam are you studying for?')),
+            Text(L.t(context, 'Kelimelerini ve günlük hedefini buna göre seçeriz.', 'We tailor your word deck and daily goal to match.'), style: T.body.on(ice.ink2)),
+          ],
+          right: [const ExamList()],
+          footer: Column(mainAxisSize: MainAxisSize.min, children: [
+            PrimaryButton(L.t(context, 'Devam Et', 'Continue'), onTap: () => setState(() => _step = 3)),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, spacing: 12, children: [
+                LinkButton(L.t(context, 'Geri', 'Back'), alignment: Alignment.centerLeft, onTap: () => setState(() => _step = 1)),
+                Flexible(
+                  child: LinkButton(L.t(context, 'Gizlilik ve koşullar', 'Privacy & terms'), alignment: Alignment.centerRight, onTap: () => push(context, const LegalIndex())),
+                ),
+              ]),
+            ),
+          ]),
+        ),
+      _ => Panes(
+          key: const ValueKey(3),
+          nav: false,
+          left: [
+            h(L.t(context, 'Ne kadar vaktin var?', 'How much time do you have?')),
+            Text(L.t(context, 'Sınav gününü ve günlük hedefini seç. İkisini de sonradan değiştirebilirsin.', 'Pick your exam date and daily goal. You can change both anytime.'), style: T.body.on(ice.ink2)),
+          ],
+          right: [const DateRow(), const GoalPicker(), const PlanNote(), PlacementRow(onTap: () => _start(test: true))],
+          footer: Column(mainAxisSize: MainAxisSize.min, children: [
+            PrimaryButton(L.t(context, 'Uygulamayı Keşfet', 'Explore App'), onTap: _start),
+            LinkButton(L.t(context, 'Geri', 'Back'), onTap: () => setState(() => _step = 2)),
+          ]),
+        ),
+    };
     return PopScope(
-      canPop: !_second,
+      canPop: _step == 0,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _second = false);
+        if (!didPop && _step > 0) setState(() => _step--);
       },
       child: ColoredBox(
         color: ice.bg,
         child: Stack(children: [
           const Positioned.fill(child: IceBackground()),
-          Positioned.fill(
-            child: SlideSwitch(index: _second ? 1 : 0, child: _second
-                ? Panes(
-                    key: const ValueKey(2),
-                    nav: false,
-                    left: [
-                      h('Ne kadar vaktin var?'),
-                      Text('Sınav gününü ve günlük hedefini seç. İkisini de sonradan değiştirebilirsin.', style: T.body.on(ice.ink2)),
-                    ],
-                    right: [const DateRow(), const GoalPicker(), const PlanNote(), PlacementRow(onTap: () => _start(test: true))],
-                    footer: Column(mainAxisSize: MainAxisSize.min, children: [
-                      PrimaryButton('Kartlara Başla', onTap: _start),
-                      LinkButton('Geri', onTap: () => setState(() => _second = false)),
-                    ]),
-                  )
-                : Panes(
-                    key: const ValueKey(1),
-                    nav: false,
-                    left: [
-                      const Align(alignment: Alignment.centerLeft, child: AppMark(64)),
-                      h('Hangi sınava hazırlanıyorsun?'),
-                      Text('Kelimelerini ve günlük hedefini buna göre seçeriz.', style: T.body.on(ice.ink2)),
-                    ],
-                    right: [const ExamList(), LinkButton('Yedekten geri yükle', onTap: () => restoreBackup(context))],
-                    footer: Column(mainAxisSize: MainAxisSize.min, children: [
-                      PrimaryButton('Devam Et', onTap: () => setState(() => _second = true)),
-                      LinkButton('Gizlilik ve koşullar', onTap: () => push(context, const LegalIndex())),
-                    ]),
-                  )),
-          ),
+          Positioned.fill(child: SlideSwitch(index: _step, child: page)),
         ]),
       ),
     );

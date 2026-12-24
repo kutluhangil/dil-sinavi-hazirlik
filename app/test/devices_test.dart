@@ -82,11 +82,19 @@ void main() {
         final f = Fixture(cloud: FakeCloud(available: false));
         await t.pumpWidget(App(store: f.store));
         await t.pump();
+        check('intro');
+        await tap(find.text('Başla'));
+        check('login');
+        await tap(find.text('Şimdilik atla (Deneme)'));
         check('welcome');
         await tap(find.text('YDS'));
         await tap(find.text('Devam Et'));
         check('goal');
-        await tap(find.text('Kartlara Başla'));
+        await tap(find.text('Uygulamayı Keşfet'));
+        check('tour');
+        await tap(find.text('Atla'));
+        check('home');
+        await tap(find.text('Başla'));
         await t.pump(const Duration(seconds: 1));
         check('card');
         // The buttons that every round needs are inside the screen without scrolling.

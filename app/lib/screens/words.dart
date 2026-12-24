@@ -5,6 +5,7 @@ import '../data/words.dart';
 import '../logic/rules.dart';
 import '../logic/store.dart';
 import '../services/services.dart';
+import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'account.dart';
@@ -67,9 +68,9 @@ class _WordsPageState extends State<WordsPage> {
                     sliver: SliverToBoxAdapter(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 14, children: [
                         Align(alignment: Alignment.centerLeft, child: RoundGlass(icon: CupertinoIcons.chevron_back, label: 'Geri', onTap: () => Navigator.of(context).maybePop())),
-                        Semantics(header: true, child: Text('Kelimelerim', style: T.large.on(ice.ink))),
+                        Semantics(header: true, child: Text(L.t(context, 'Kelimelerim', 'My Words'), style: T.large.on(ice.ink))),
                         CupertinoSearchTextField(
-                          placeholder: 'İngilizce veya Türkçe ara',
+                          placeholder: L.t(context, 'İngilizce veya Türkçe ara', 'Search English or Turkish'),
                           style: T.body.on(ice.ink),
                           placeholderStyle: T.body.on(ice.ink2),
                           itemColor: ice.ink2,
@@ -93,7 +94,7 @@ class _WordsPageState extends State<WordsPage> {
                                     alignment: Alignment.center,
                                     padding: const EdgeInsets.symmetric(horizontal: 16),
                                     decoration: BoxDecoration(color: f == _filter ? Ice.button : ice.fill, borderRadius: BorderRadius.circular(22)),
-                                    child: Text(f.label, style: T.sub.bold.on(f == _filter ? const Color(0xFFFFFFFF) : ice.ink)),
+                                    child: Text(L.filterLabel(context, f), style: T.sub.bold.on(f == _filter ? const Color(0xFFFFFFFF) : ice.ink)),
                                   ),
                                 ),
                               ),

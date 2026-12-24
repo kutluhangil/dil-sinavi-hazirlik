@@ -10,6 +10,8 @@ import 'package:flutter/widgets.dart';
 import '../data/words.dart';
 import '../logic/rules.dart';
 import '../logic/session.dart';
+import '../ui/l10n.dart';
+import '../ui/mascot.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
@@ -181,18 +183,18 @@ class _RoundScreenState extends State<RoundScreen> {
     return Column(spacing: 6, children: [
       s.flipped
           ? Row(spacing: 12, children: [
-              Expanded(child: GlassButton('Bilmiyorum', icon: CupertinoIcons.xmark, iconColor: ice.no, onTap: () => _card.currentState?.throwTo(Way.unknown))),
-              Expanded(child: GlassButton('Biliyorum', icon: CupertinoIcons.checkmark_alt, onTap: () => _card.currentState?.throwTo(Way.know))),
+              Expanded(child: GlassButton(L.t(context, 'Bilmiyorum', 'Don\'t Know'), icon: CupertinoIcons.xmark, iconColor: ice.no, onTap: () => _card.currentState?.throwTo(Way.unknown))),
+              Expanded(child: GlassButton(L.t(context, 'Biliyorum', 'I Know'), icon: CupertinoIcons.checkmark_alt, onTap: () => _card.currentState?.throwTo(Way.know))),
             ])
-          : PrimaryButton('Anlamını Göster', onTap: s.flip),
+          : PrimaryButton(L.t(context, 'Anlamını Göster', 'Show Meaning'), onTap: s.flip),
       if (undo || !_tight(context)) ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: undo
-            ? LinkButton('Son kartı geri al', onTap: () {
+            ? LinkButton(L.t(context, 'Son kartı geri al', 'Undo last card'), onTap: () {
                 s.undo();
                 setState(() => _undoVisible = false);
               })
-            : Center(heightFactor: 1, child: Text('Sağa: biliyorum. Sola: bilmiyorum. Yukarı: favori.', textAlign: TextAlign.center, style: T.note.on(ice.ink2))),
+            : Center(heightFactor: 1, child: Text(L.t(context, 'Sağa: biliyorum. Sola: bilmiyorum. Yukarı: favori.', 'Right: know. Left: don\'t know. Up: favourite.'), textAlign: TextAlign.center, style: T.note.on(ice.ink2))),
       ),
     ]);
   }
@@ -606,29 +608,31 @@ class DoneScreen extends StatelessWidget {
           centered: true,
           left: [
             Center(
-              child: SizedBox.square(
-                dimension: 190,
-                child: Ring(value: 1, size: 190, stroke: 21, child: FittedBox(child: ExcludeSemantics(child: _DrawnTick(ice.tint)))),
-              ),
+              child: complete
+                  ? const MascotFloat(asset: MascotFloat.trophy, size: 146, bob: 5)
+                  : SizedBox.square(
+                      dimension: 190,
+                      child: Ring(value: 1, size: 190, stroke: 21, child: FittedBox(child: ExcludeSemantics(child: _DrawnTick(ice.tint)))),
+                    ),
             ),
-            Semantics(header: true, liveRegion: true, child: Text(complete ? 'Bugünlük tamam' : 'Tur bitti', textAlign: TextAlign.center, style: T.large.on(ice.ink))),
+            Semantics(header: true, liveRegion: true, child: Text(complete ? L.t(context, 'Bugünlük tamam', 'Done for today') : L.t(context, 'Tur bitti', 'Round complete'), textAlign: TextAlign.center, style: T.large.on(ice.ink))),
             Text(text, textAlign: TextAlign.center, style: T.body.on(ice.ink2)),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(child: Metric('${session.xp}', 'XP')),
-              Expanded(child: Metric('${session.known}', 'bilinen')),
-              Expanded(child: Metric('${session.best}', 'en iyi kombo')),
+              Expanded(child: Metric('${session.known}', L.t(context, 'bilinen', 'known'))),
+              Expanded(child: Metric('${session.best}', L.t(context, 'en iyi kombo', 'best combo'))),
             ]),
-            if (s.syncError != null && s.cloud.signedIn) Text('Çevrimdışısın. XP bağlanınca eklenecek.', textAlign: TextAlign.center, style: T.note.on(ice.ink2)),
+            if (s.syncError != null && s.cloud.signedIn) Text(L.t(context, 'Çevrimdışısın. XP bağlanınca eklenecek.', 'Offline. XP will sync once connected.'), textAlign: TextAlign.center, style: T.note.on(ice.ink2)),
             if (s.reminder == null && s.finishedRounds == 1) _AskReminder(),
           ],
           right: [
             if (isWide(context)) HistoryCard(session.history, limit: 6),
-            PrimaryButton('Bitti', onTap: () {
+            PrimaryButton(L.t(context, 'Bitti', 'Done'), onTap: () {
               final nav = Navigator.of(context), offer = s.rounds == 3 && s.shop.available && !s.shop.premium;
               nav.pop();
               if (offer) openPaywall(nav.context); // Once, after the third round.
             }),
-            LinkButton('Bir tur daha', onTap: () {
+            LinkButton(L.t(context, 'Bir tur daha', 'Another round'), onTap: () {
               final nav = Navigator.of(context)..pop();
               WidgetsBinding.instance.addPostFrameCallback((_) => openRound(nav.context));
             }),

@@ -3,6 +3,7 @@ package app.dilsinavihazirlik
 import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.pm.PackageManager
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -13,6 +14,19 @@ import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private val iconAliases = listOf(
+        "v1" to ".LauncherV1",
+        "v2" to ".LauncherV2",
+        "v3" to ".LauncherV3",
+        "v4" to ".LauncherV4",
+        "v5" to ".LauncherV5",
+        "v6" to ".LauncherV6",
+        "v7" to ".LauncherV7",
+        "v8" to ".LauncherV8",
+        "v9" to ".LauncherV9",
+        "v10" to ".LauncherV10",
+    )
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
@@ -27,6 +41,10 @@ class MainActivity : FlutterActivity() {
                         .putInt("streak", (call.argument<Int>("streak") ?: 0))
                         .putString("word", call.argument<String>("word") ?: "")
                         .putString("meaning", call.argument<String>("meaning") ?: "")
+                        .putString("exam", call.argument<String>("exam") ?: "YDS")
+                        .putInt("lasting", (call.argument<Int>("lasting") ?: 0))
+                        .putInt("xp", (call.argument<Int>("xp") ?: 0))
+                        .putString("iconId", call.argument<String>("iconId") ?: "v1")
                         .apply()
                     val mgr = AppWidgetManager.getInstance(applicationContext)
                     val ids = mgr.getAppWidgetIds(ComponentName(applicationContext, DailyWidgetProvider::class.java))
@@ -36,6 +54,46 @@ class MainActivity : FlutterActivity() {
                     result.success(null)
                 } else {
                     result.notImplemented()
+                }
+            }
+
+        MethodChannel(messenger, "app.dilsinavihazirlik/app_icon")
+            .setMethodCallHandler { call, result ->
+                val pm = applicationContext.packageManager
+                val pkg = applicationContext.packageName
+                when (call.method) {
+                    "getIcon" -> {
+                        val active = iconAliases.firstOrNull { (_, cls) ->
+                            val state = pm.getComponentEnabledSetting(ComponentName(pkg, "$pkg$cls"))
+                            state == PackageManager.COMPONENT_ENABLED_STATE_ENABLED
+                        }?.first ?: "v1"
+                        result.success(active)
+                    }
+                    "setIcon" -> {
+                        val id = call.argument<String>("id") ?: "v1"
+                        val target = iconAliases.firstOrNull { it.first == id }
+                        if (target == null) {
+                            result.error("bad_args", "Unknown icon id: $id", null)
+                            return@setMethodCallHandler
+                        }
+                        // Enable new alias first so the launcher icon never momentarily vanishes.
+                        pm.setComponentEnabledSetting(
+                            ComponentName(pkg, "$pkg${target.second}"),
+                            PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                            PackageManager.DONT_KILL_APP,
+                        )
+                        for ((aliasId, cls) in iconAliases) {
+                            if (aliasId != id) {
+                                pm.setComponentEnabledSetting(
+                                    ComponentName(pkg, "$pkg$cls"),
+                                    PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
+                                    PackageManager.DONT_KILL_APP,
+                                )
+                            }
+                        }
+                        result.success(true)
+                    }
+                    else -> result.notImplemented()
                 }
             }
 

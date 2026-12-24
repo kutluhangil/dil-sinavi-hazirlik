@@ -22,7 +22,7 @@ typedef Placement = ({List<Question> questions, List<List<int>> bands});
 
 /// The app's single source of truth: settings, words, progress.
 class Store extends ChangeNotifier {
-  Store({required this.db, required this.book, required this.cloud, required this.shop, required this.reminders, required this.speech, required this.files, this.homeWidget, DateTime Function()? clock})
+  Store({required this.db, required this.book, required this.cloud, required this.shop, required this.reminders, required this.speech, required this.files, this.homeWidget, this.appIconSwitcher, DateTime Function()? clock})
       : now = clock ?? DateTime.now {
     _loadPremiumDecks(_readSettings());
     _load();
@@ -49,6 +49,7 @@ class Store extends ChangeNotifier {
     wallpaperIndex = int.tryParse(s['wallpaper'] ?? '') ?? 1; // Default: Alpine Lake crisp iPhone wallpaper
     wallpaperBlur = (double.tryParse(s['wallpaper_blur'] ?? '') ?? 0.0).clamp(0.0, 1.0);
     spatialMotion = s['spatial_motion'] != '0';
+    appIcon = s['app_icon'] ?? 'v1';
     wallpaperBytes = _decodeB64(s['wallpaper_b64']);
     photoBytes = _decodeB64(s['photo_b64']);
     coverBytes = _decodeB64(s['cover_b64']);
@@ -80,6 +81,7 @@ class Store extends ChangeNotifier {
   final Speech speech;
   final Files files;
   final HomeWidget? homeWidget;
+  final AppIconSwitcher? appIconSwitcher;
   final DateTime Function() now;
 
   late bool onboarded, haptics, inLeague, aiConsent;
@@ -95,6 +97,7 @@ class Store extends ChangeNotifier {
   late int wallpaperIndex;
   late double wallpaperBlur;
   late bool spatialMotion;
+  late String appIcon;
   Uint8List? wallpaperBytes;
   Uint8List? photoBytes;
   Uint8List? coverBytes;
@@ -183,6 +186,13 @@ class Store extends ChangeNotifier {
 
   void setWallpaperBlur(double v) => _save(() => wallpaperBlur = v.clamp(0.0, 1.0), 'wallpaper_blur', v.clamp(0.0, 1.0).toStringAsFixed(2));
   void setSpatialMotion(bool on) => _save(() => spatialMotion = on, 'spatial_motion', on ? '1' : '0');
+
+  Future<bool> setAppIcon(String id) async {
+    _save(() => appIcon = id, 'app_icon', id);
+    final switched = await (appIconSwitcher?.setIcon(id) ?? Future<bool>.value(true));
+    refreshWidget();
+    return switched;
+  }
   void finishTour() => _save(() => tourDone = true, 'tour_done', '1');
   void resetTour() => _save(() => tourDone = false, 'tour_done', '0');
   void setHaptics(bool on) => _save(() => haptics = on, 'haptics', on ? '1' : '0');
@@ -210,7 +220,18 @@ class Store extends ChangeNotifier {
     final w = homeWidget;
     if (w == null || order.isEmpty) return;
     final d = dailyWord;
-    await w.update(done: doneToday, goal: target, streak: currentStreak, word: d.lemma, meaning: d.tr);
+    final t = treasury;
+    await w.update(
+      done: doneToday,
+      goal: target,
+      streak: currentStreak,
+      word: d.lemma,
+      meaning: d.tr,
+      exam: exam.title,
+      lasting: t.lasting,
+      xp: totalXp,
+      iconId: appIcon,
+    );
   }
 
   // ---------- Custom lists ----------

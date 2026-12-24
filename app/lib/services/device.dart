@@ -144,13 +144,50 @@ class DeviceHomeWidget implements HomeWidget {
   static const _channel = MethodChannel('app.dilsinavihazirlik/widget');
 
   @override
-  Future<void> update({required int done, required int goal, required int streak, required String word, required String meaning}) async {
+  Future<void> update({
+    required int done,
+    required int goal,
+    required int streak,
+    required String word,
+    required String meaning,
+    String exam = 'YDS',
+    int lasting = 0,
+    int xp = 0,
+    String iconId = 'v1',
+  }) async {
     try {
-      await _channel.invokeMethod<void>('update', {'done': done, 'goal': goal, 'streak': streak, 'word': word, 'meaning': meaning});
+      await _channel.invokeMethod<void>('update', {
+        'done': done,
+        'goal': goal,
+        'streak': streak,
+        'word': word,
+        'meaning': meaning,
+        'exam': exam,
+        'lasting': lasting,
+        'xp': xp,
+        'iconId': iconId,
+      });
     } on MissingPluginException {
       // Widget bridge not attached (e.g. desktop tests).
     } catch (e) {
       debugPrint('widget update unavailable: $e');
+    }
+  }
+}
+
+/// Switches the native iOS alternate icon or Android launcher activity-alias.
+class DeviceAppIconSwitcher implements AppIconSwitcher {
+  static const _channel = MethodChannel('app.dilsinavihazirlik/app_icon');
+
+  @override
+  Future<bool> setIcon(String id) async {
+    try {
+      return await _channel.invokeMethod<bool>('setIcon', {'id': id}) ?? false;
+    } on MissingPluginException {
+      return false;
+    } catch (e) {
+      debugPrint('app icon switch unavailable: $e');
+      return false;
     }
   }
 }

@@ -5,7 +5,7 @@
 node_modules/
 __pycache__/
 .env*
-/site/
+/site/dist/
 # Paid word sets stay out of the public repository.
 /content/premium/
 # Signing material.

@@ -1,0 +1,23 @@
+import ethereum from './assets/row-0.svg?raw';
+import usdc from './assets/row-1.svg?raw';
+
+function WalletIllustration() {
+  return <div className="panel" aria-label="Kelimeleri yıldızlama ve listeleme animasyonu">
+    <div className="wallet" aria-hidden="true">
+      <div className="asset ethereum" dangerouslySetInnerHTML={{__html: ethereum}} />
+      <div className="asset usdc" dangerouslySetInnerHTML={{__html: usdc}} />
+    </div>
+  </div>;
+}
+
+export default function App() {
+  return <main className="section-layout">
+    <section id="wallet-section" aria-labelledby="wallet-heading">
+      <WalletIllustration />
+      <div className="copy">
+        <h1 id="wallet-heading">Kelimelerini Düzenle</h1>
+        <p>Çalışma destelerin üzerinde tam kontrol sahibi ol. Zorlandığın kelimeleri tek kaydırmayla yıldızla, kişisel listelerine ayır veya sınav öncesi hızlı tekrar desteni saniyeler içinde oluştur.</p>
+      </div>
+    </section>
+  </main>;
+}

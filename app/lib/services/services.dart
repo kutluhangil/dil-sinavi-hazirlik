@@ -32,7 +32,22 @@ abstract class Files {
 
 /// Home screen widget bridge (Android AppWidget + iOS WidgetKit).
 abstract class HomeWidget {
-  Future<void> update({required int done, required int goal, required int streak, required String word, required String meaning});
+  Future<void> update({
+    required int done,
+    required int goal,
+    required int streak,
+    required String word,
+    required String meaning,
+    String exam = 'YDS',
+    int lasting = 0,
+    int xp = 0,
+    String iconId = 'v1',
+  });
+}
+
+/// Native dynamic launcher icon switcher (iOS alternate icons + Android activity-alias).
+abstract class AppIconSwitcher {
+  Future<bool> setIcon(String id);
 }
 
 typedef Offer = ({String id, String title, String price, String period});

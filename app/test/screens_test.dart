@@ -406,6 +406,8 @@ void main() {
     await t.pump(const Duration(milliseconds: 600));
     await tap(t, find.text('Ayarlar'));
     await t.pump(const Duration(seconds: 1));
+    await t.scrollUntilVisible(find.widgetWithText(SwitchRow, 'Sade görünüm'), 200, scrollable: find.byType(Scrollable).last);
+    await t.pump(const Duration(milliseconds: 300));
     await tap(t, find.descendant(of: find.widgetWithText(SwitchRow, 'Sade görünüm'), matching: find.byType(CupertinoSwitch)));
     expect(f.store.simple, isTrue);
     await t.pump(const Duration(seconds: 2));
@@ -586,9 +588,47 @@ void main() {
     expect(f.store.wallpaperBlur, closeTo(0.0, 0.01));
     await tap(t, find.text('Bokeh'));
     expect(f.store.wallpaperBlur, closeTo(0.90, 0.01));
-    await t.scrollUntilVisible(find.text('Kömür Gravür'), 250, scrollable: find.byType(Scrollable).last);
-    await tap(t, find.text('Kömür Gravür'));
+    await t.scrollUntilVisible(find.text('Gece Gözlemevi'), 250, scrollable: find.byType(Scrollable).last);
+    await tap(t, find.text('Gece Gözlemevi'));
     expect(f.store.wallpaperIndex, 2);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('app icon switcher switches native icon and persists selection', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    await t.drag(find.byType(SingleChildScrollView).first, const Offset(0, -800));
+    await t.pump(const Duration(milliseconds: 500));
+    await tap(t, find.text('Ayarlar'));
+    await tap(t, find.text('Uygulama İkonu'));
+    expect(find.text('10 Stüdyo 3D İkon'), findsOneWidget);
+    await t.ensureVisible(find.text('Gökyüzü Mavisi'));
+    await t.pump(const Duration(milliseconds: 300));
+    await tap(t, find.text('Gökyüzü Mavisi'));
+    expect(f.store.appIcon, 'v3');
+    expect(f.appIconSwitcher.switched, contains('v3'));
+    expect(f.homeWidget.updates.last.iconId, 'v3');
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('home screen widget studio shows live progress previews and refreshes widget', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    f.study(6);
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    await t.drag(find.byType(SingleChildScrollView).first, const Offset(0, -800));
+    await t.pump(const Duration(milliseconds: 500));
+    await tap(t, find.text('Ayarlar'));
+    await tap(t, find.text('Ana Ekran Widget’ı'));
+    expect(find.text('Orta Boy Widget (4×2 · iOS & Android)'), findsOneWidget);
+    expect(find.text('GÜNÜN KELİMESİ'), findsOneWidget);
+    await tap(t, find.text('Koyu Widget'));
+    await t.scrollUntilVisible(find.text('Widget’ı Şimdi Güncelle'), 240, scrollable: find.byType(Scrollable).last);
+    await tap(t, find.text('Widget’ı Şimdi Güncelle'));
+    expect(find.text('Widget Güncellendi ✓'), findsOneWidget);
+    expect(f.homeWidget.updates.last.done, 6);
+    expect(f.homeWidget.updates.last.exam, 'YDS');
     expect(t.takeException(), isNull);
   });
 }

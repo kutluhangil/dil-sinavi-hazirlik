@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gülümseyen Kitap Arkadaşı — 10 Stüdyo Logo Varyasyonu</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FF9F1C'/%3E%3Ccircle cx='12' cy='15' r='2' fill='%23171717'/%3E%3Ccircle cx='20' cy='15' r='2' fill='%23171717'/%3E%3Cpath d='M13 20 Q16 23 19 20' stroke='%23171717' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f4f0;
+      color: #171717;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid #e9e7e2;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar strong { font-size: 16px; letter-spacing: -0.3px; }
+    .topbar nav { display: flex; gap: 10px; align-items: center; }
+    .pill-link {
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #f1efea;
+      color: #171717;
+      transition: background 140ms;
+    }
+    .pill-link:hover { background: #e5e2db; }
+    .pill-link.primary { background: #171717; color: #fff; }
+    .pill-link.primary:hover { background: #2c2c2c; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+    .hero-bar {
+      margin-bottom: 30px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: #d97757;
+    }
+    .hero-bar h1 {
+      margin: 0;
+      font-family: 'Bricolage Grotesque', 'Outfit', sans-serif;
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+    .hero-bar p {
+      margin: 0;
+      max-width: 440px;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #6b6967;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    @media (max-width: 840px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e9e7e2;
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform 160ms ease, box-shadow 160ms ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.08);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #f2f0eb;
+      padding-bottom: 12px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .num {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: #171717;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: #6b6967;
+      background: #f5f3ee;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 480px) {
+      .stage { grid-template-columns: 1fr; justify-items: center; }
+    }
+    .icon-lg {
+      width: 140px;
+      height: 140px;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.06);
+    }
+    .icon-lg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+    .icon-lg svg { display: block; width: 100%; height: 100%; }
+
+    .previews {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+    }
+    .mini-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .home-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .icon-sm {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
+    }
+    .icon-sm svg { display: block; width: 100%; height: 100%; }
+    .home-chip span {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #6b6967;
+    }
+
+    .lockups {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 13px;
+      background: #faf9f6;
+      border: 1px solid #efede8;
+      width: fit-content;
+    }
+    .lockup.dark {
+      background: #161616;
+      border-color: #2b2b2b;
+      color: #fff;
+    }
+    .lockup svg {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+    .lockup span {
+      font-family: 'Outfit', 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.35px;
+    }
+    .desc {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #63615e;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>Gülümseyen Kitap Arkadaşı · 10 Stüdyo Varyasyonu</strong>
+    <nav>
+      <a class="pill-link" href="/mockup.html">10 Font Panosu</a>
+      <a class="pill-link primary" href="/">← Ana Siteye Dön</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero-bar">
+      <div>
+        <p class="eyebrow">05 · Gülümseyen Kitap Arkadaşı Serisi</p>
+        <h1>10 Farklı Stüdyo Varyasyonu</h1>
+      </div>
+      <p>Derinlikli cilt gölgesi, ayraç şeridi, parlak göz ışığı ve katmanlı kâğıt dokusuyla 10 ayrı ruh. Hangisini seçersen hem siteye hem iOS/Android uygulama ikonuna işleyeceğim.</p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script>
+    const VARS = [
+      {
+        num: 'V1',
+        name: 'Güneş Turuncusu (Stüdyo 3D)',
+        tag: 'Orijinalin Zirvesi · Sıcak & Parlak',
+        desc: 'Beğendiğin 05’in en kaliteli stüdyo hali: çok katmanlı sıcak kehribar cilt, kabartmalı sırt oyuğu, katmanlı krem sayfalar, kil kırmızısı ayraç kurdelesi ve ışıltılı gözler.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFBF0"/><stop offset="100%" stop-color="#FFE9C7"/></linearGradient>
+            <linearGradient id="cov1" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0%" stop-color="#FFB938"/><stop offset="55%" stop-color="#FF941A"/><stop offset="100%" stop-color="#EA6B0A"/></linearGradient>
+            <linearGradient id="sp1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E25812"/><stop offset="65%" stop-color="#F16A1B"/><stop offset="100%" stop-color="#C8460A"/></linearGradient>
+            <filter id="sh1" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#B44B09" flood-opacity="0.22"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg1)"/>
+          <circle cx="110" cy="28" r="18" fill="#FFD98A" opacity="0.45"/>
+          <g filter="url(#sh1)">
+            <rect x="27" y="21" width="86" height="98" rx="22" fill="url(#cov1)"/>
+            <path d="M27 43 C27 30 35 21 47 21 L47 119 C35 119 27 110 27 97 Z" fill="url(#sp1)"/>
+            <line x1="47.5" y1="22" x2="47.5" y2="118" stroke="#FFF4DC" stroke-opacity="0.32" stroke-width="1.5"/>
+            <rect x="33" y="23" width="76" height="22" rx="14" fill="#FFFFFF" opacity="0.16"/>
+            <!-- Layered cream pages at bottom -->
+            <rect x="37" y="96" width="69" height="15" rx="7.5" fill="#FFFDF7"/>
+            <line x1="44" y1="101.5" x2="99" y2="101.5" stroke="#E8DEC8" stroke-width="1.3" stroke-linecap="round"/>
+            <line x1="44" y1="105.5" x2="99" y2="105.5" stroke="#E8DEC8" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Bookmark ribbon -->
+            <path d="M84 96 L96 96 L96 123 L90 118 L84 123 Z" fill="#E64A33"/>
+          </g>
+          <!-- Expressive face -->
+          <ellipse cx="58" cy="67" rx="5.5" ry="3.5" fill="#FF5A36" opacity="0.38"/>
+          <ellipse cx="98" cy="67" rx="5.5" ry="3.5" fill="#FF5A36" opacity="0.38"/>
+          <ellipse cx="66" cy="59" rx="5.2" ry="6.6" fill="#1D1916"/>
+          <ellipse cx="90" cy="59" rx="5.2" ry="6.6" fill="#1D1916"/>
+          <circle cx="64.3" cy="56.4" r="2" fill="#FFFFFF"/>
+          <circle cx="88.3" cy="56.4" r="2" fill="#FFFFFF"/>
+          <path d="M71 71 Q78 79 85 71" stroke="#1D1916" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      },
+      {
+        num: 'V2',
+        name: 'Gözlüklü Bilge Kitap',
+        tag: 'Akademik & Çok Tatlı · YDS Ruhu',
+        desc: 'Yuvarlak modern gözlüklü, zeki ama çok sevimli kitap karakteri; sınav hazırlığı temasını tek bakışta sıcak bir kişilikle anlatır.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7F5EE"/><stop offset="100%" stop-color="#EBE6D9"/></linearGradient>
+            <linearGradient id="cov2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6A23B"/><stop offset="100%" stop-color="#D96B27"/></linearGradient>
+            <linearGradient id="sp2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#B74A14"/><stop offset="100%" stop-color="#D05B1E"/></linearGradient>
+            <filter id="sh2" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#5C2D0C" flood-opacity="0.2"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg2)"/>
+          <g filter="url(#sh2)">
+            <rect x="27" y="21" width="86" height="98" rx="22" fill="url(#cov2)"/>
+            <path d="M27 43 C27 30 35 21 46 21 L46 119 C35 119 27 110 27 97 Z" fill="url(#sp2)"/>
+            <rect x="37" y="96" width="69" height="15" rx="7.5" fill="#FFFDF8"/>
+            <line x1="45" y1="103.5" x2="98" y2="103.5" stroke="#E5DCCB" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M84 96 L95 96 L95 122 L89.5 117 L84 122 Z" fill="#2563EB"/>
+          </g>
+          <!-- Round glasses -->
+          <circle cx="65" cy="58" r="11.5" fill="#FFF8EC" fill-opacity="0.24" stroke="#1E1B18" stroke-width="3.2"/>
+          <circle cx="92" cy="58" r="11.5" fill="#FFF8EC" fill-opacity="0.24" stroke="#1E1B18" stroke-width="3.2"/>
+          <path d="M76.5 58 Q78.5 55.5 80.5 58" stroke="#1E1B18" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Eyes inside glasses -->
+          <circle cx="65.5" cy="58.5" r="4" fill="#1E1B18"/>
+          <circle cx="91.5" cy="58.5" r="4" fill="#1E1B18"/>
+          <circle cx="64" cy="56.8" r="1.6" fill="#FFFFFF"/>
+          <circle cx="90" cy="56.8" r="1.6" fill="#FFFFFF"/>
+          <path d="M72 74 Q78.5 80 85 74" stroke="#1E1B18" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      },
+      {
+        num: 'V3',
+        name: 'Gökyüzü Mavisi (Family Uyumu)',
+        tag: 'Sitedeki Maskotlarla %100 Uyum',
+        desc: 'Family’nin ikonik gökyüzü mavisi tonlarında parlak ciltli kitap arkadaşı, altın yıldız pırıltısı ve sarı ayraç kurdelesiyle sitenin doğal maskotu gibi durur.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F0F8FF"/><stop offset="100%" stop-color="#DBEFFF"/></linearGradient>
+            <linearGradient id="cov3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5EC0FF"/><stop offset="55%" stop-color="#2B9BFF"/><stop offset="100%" stop-color="#1476E8"/></linearGradient>
+            <linearGradient id="sp3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1162CC"/><stop offset="100%" stop-color="#1D7AF0"/></linearGradient>
+            <filter id="sh3" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0E4FA8" flood-opacity="0.22"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg3)"/>
+          <g filter="url(#sh3)">
+            <rect x="27" y="21" width="86" height="98" rx="22" fill="url(#cov3)"/>
+            <path d="M27 43 C27 30 35 21 46 21 L46 119 C35 119 27 110 27 97 Z" fill="url(#sp3)"/>
+            <rect x="33" y="23" width="76" height="20" rx="12" fill="#FFFFFF" opacity="0.2"/>
+            <rect x="37" y="96" width="69" height="15" rx="7.5" fill="#FFFFFF"/>
+            <line x1="45" y1="103.5" x2="98" y2="103.5" stroke="#DCE7F5" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M84 96 L96 96 L96 123 L90 118 L84 123 Z" fill="#FFBF20"/>
+          </g>
+          <ellipse cx="58" cy="66" rx="5.5" ry="3.5" fill="#FF7EA5" opacity="0.45"/>
+          <ellipse cx="98" cy="66" rx="5.5" ry="3.5" fill="#FF7EA5" opacity="0.45"/>
+          <ellipse cx="66" cy="58" rx="5.2" ry="6.5" fill="#131B26"/>
+          <ellipse cx="90" cy="58" rx="5.2" ry="6.5" fill="#131B26"/>
+          <circle cx="64.2" cy="55.5" r="2" fill="#FFFFFF"/>
+          <circle cx="88.2" cy="55.5" r="2" fill="#FFFFFF"/>
+          <path d="M71 70 Q78 78 85 70" stroke="#131B26" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M107 16 L109.5 22 L115.5 24.5 L109.5 27 L107 33 L104.5 27 L98.5 24.5 L104.5 22 Z" fill="#FFBF20"/>
+        </svg>`,
+      },
+      {
+        num: 'V4',
+        name: 'Kil & Fildişi (Claude Gravür Uyumu)',
+        tag: 'Sanatsal & Seçkin · Duvar Kâğıtlarıyla Eş',
+        desc: 'Yeni sanatsal gravür duvar kâğıtlarının fildişi (#F9F9F7) ve kil turuncusu (#D97757) paletiyle tasarlandı; şık, sıcak ve zamansız.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FAF9F5"/><stop offset="100%" stop-color="#EFECE4"/></linearGradient>
+            <linearGradient id="cov4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E4896B"/><stop offset="60%" stop-color="#D97757"/><stop offset="100%" stop-color="#BC5D3E"/></linearGradient>
+            <linearGradient id="sp4" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1F1E1D"/><stop offset="100%" stop-color="#32302E"/></linearGradient>
+            <filter id="sh4" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#3A251D" flood-opacity="0.2"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg4)"/>
+          <g filter="url(#sh4)">
+            <rect x="27" y="21" width="86" height="98" rx="22" fill="url(#cov4)"/>
+            <path d="M27 43 C27 30 35 21 47 21 L47 119 C35 119 27 110 27 97 Z" fill="url(#sp4)"/>
+            <rect x="37" y="96" width="69" height="15" rx="7.5" fill="#FAF9F5"/>
+            <line x1="45" y1="103.5" x2="98" y2="103.5" stroke="#DFD9CC" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M84 96 L95 96 L95 122 L89.5 117 L84 122 Z" fill="#1F1E1D"/>
+          </g>
+          <ellipse cx="58" cy="67" rx="5.2" ry="3.2" fill="#FFF2E8" opacity="0.35"/>
+          <ellipse cx="98" cy="67" rx="5.2" ry="3.2" fill="#FFF2E8" opacity="0.35"/>
+          <circle cx="66" cy="59" r="5.3" fill="#1F1E1D"/>
+          <circle cx="90" cy="59" r="5.3" fill="#1F1E1D"/>
+          <circle cx="64.5" cy="57.2" r="1.9" fill="#FAF9F5"/>
+          <circle cx="88.5" cy="57.2" r="1.9" fill="#FAF9F5"/>
+          <path d="M71.5 70.5 Q78 77.5 84.5 70.5" stroke="#1F1E1D" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      },
+      {
+        num: 'V5',
+        name: 'Kep Takan Kitap Arkadaşı',
+        tag: 'Sınav & Mezuniyet · Enerjik',
+        desc: 'Minik akademik kepi ve sallanan altın püskülüyle YDS, YÖKDİL, TOEFL ve IELTS hedefini neşeli bir hikâyeye dönüştürür.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFDF5"/><stop offset="100%" stop-color="#F7EED8"/></linearGradient>
+            <linearGradient id="cov5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFA933"/><stop offset="100%" stop-color="#EB7312"/></linearGradient>
+            <filter id="sh5" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#9A450A" flood-opacity="0.2"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg5)"/>
+          <g filter="url(#sh5)">
+            <rect x="29" y="34" width="82" height="86" rx="20" fill="url(#cov5)"/>
+            <path d="M29 54 C29 42 36 34 46 34 L46 120 C36 120 29 112 29 100 Z" fill="#D5570F"/>
+            <rect x="38" y="99" width="65" height="13" rx="6.5" fill="#FFFDF7"/>
+            <!-- Mini graduation cap -->
+            <g transform="translate(74 28) rotate(-8)">
+              <polygon points="0,-13 30,-2 0,9 -30,-2" fill="#1E2430"/>
+              <path d="M-15 3 L-15 11 C-15 14 -8 16 0 16 C8 16 15 14 15 11 L15 3" fill="#2E3648"/>
+              <path d="M24 0 L24 14" stroke="#FFBF20" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="24" cy="16" r="3.6" fill="#FFBF20"/>
+            </g>
+          </g>
+          <ellipse cx="59" cy="77" rx="5" ry="3.2" fill="#FF5A36" opacity="0.38"/>
+          <ellipse cx="97" cy="77" rx="5" ry="3.2" fill="#FF5A36" opacity="0.38"/>
+          <ellipse cx="67" cy="69" rx="4.8" ry="6" fill="#1D1916"/>
+          <ellipse cx="89" cy="69" rx="4.8" ry="6" fill="#1D1916"/>
+          <circle cx="65.5" cy="66.8" r="1.8" fill="#FFFFFF"/>
+          <circle cx="87.5" cy="66.8" r="1.8" fill="#FFFFFF"/>
+          <path d="M72 80 Q78 86.5 84 80" stroke="#1D1916" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      },
+      {
+        num: 'V6',
+        name: 'Açık Kanatlı Neşeli Kitap',
+        tag: 'Dinamik · Sayfalar Uçuyor',
+        desc: 'Kapağı açık, kanat gibi açılmış iki sayfalı gülümseyen kitap; akıcı okuma, hızlı öğrenme ve özgürlük hissi verir.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF8EC"/><stop offset="100%" stop-color="#FFE6C2"/></linearGradient>
+            <linearGradient id="cov6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF9A23"/><stop offset="100%" stop-color="#E56013"/></linearGradient>
+            <filter id="sh6" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#A8420C" flood-opacity="0.22"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg6)"/>
+          <g filter="url(#sh6)">
+            <!-- Cover behind open pages -->
+            <path d="M18 44 C36 35 58 38 70 49 C82 38 104 35 122 44 L118 102 C100 94 82 97 70 107 C58 97 40 94 22 102 Z" fill="url(#cov6)"/>
+            <!-- Cream open pages -->
+            <path d="M25 47 C41 40 58 43 68 52 L68 97 C57 89 41 87 28 94 Z" fill="#FFFDF8"/>
+            <path d="M115 47 C99 40 82 43 72 52 L72 97 C83 89 99 87 112 94 Z" fill="#FFF7E8"/>
+            <!-- Red ribbon bookmark -->
+            <path d="M90 42 L100 41 L100 66 L95 61 L90 66 Z" fill="#E64A33"/>
+          </g>
+          <!-- Cute eyes across pages -->
+          <circle cx="51" cy="69" r="5" fill="#1D1916"/>
+          <circle cx="89" cy="69" r="5" fill="#1D1916"/>
+          <circle cx="49.5" cy="67.2" r="1.8" fill="#FFFFFF"/>
+          <circle cx="87.5" cy="67.2" r="1.8" fill="#FFFFFF"/>
+          <ellipse cx="42" cy="76" rx="4.5" ry="2.8" fill="#FF7352" opacity="0.45"/>
+          <ellipse cx="98" cy="76" rx="4.5" ry="2.8" fill="#FF7352" opacity="0.45"/>
+          <path d="M63 79 Q70 86 77 79" stroke="#1D1916" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      },
+      {
+        num: 'V7',
+        name: 'Zümrüt Yeşili (Taze & Canlı)',
+        tag: 'iOS + Android Ana Ekran Yıldızı',
+        desc: 'Canlı zümrüt-nane yeşili cilt ve güneş sarısı ayraç kurdelesiyle telefon ana ekranında tek bakışta dikkat çeker, ferah ve modern durur.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ECFDF5"/><stop offset="100%" stop-color="#D1FAE5"/></linearGradient>
+            <linearGradient id="cov7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34D399"/><stop offset="55%" stop-color="#10B981"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+            <linearGradient id="sp7" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#047857"/><stop offset="100%" stop-color="#059669"/></linearGradient>
+            <filter id="sh7" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#065F46" flood-opacity="0.22"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg7)"/>
+          <g filter="url(#sh7)">
+            <rect x="27" y="21" width="86" height="98" rx="22" fill="url(#cov7)"/>
+            <path d="M27 43 C27 30 35 21 47 21 L47 119 C35 119 27 110 27 97 Z" fill="url(#sp7)"/>
+            <rect x="33" y="23" width="76" height="20" rx="12" fill="#FFFFFF" opacity="0.18"/>
+            <rect x="37" y="96" width="69" height="15" rx="7.5" fill="#FFFFFF"/>
+            <line x1="45" y1="103.5" x2="98" y2="103.5" stroke="#D1E7DD" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M84 96 L96 96 L96 123 L90 118 L84 123 Z" fill="#FBBF24"/>
+          </g>
+          <ellipse cx="58" cy="67" rx="5.4" ry="3.3" fill="#FFFFFF" opacity="0.32"/>
+          <ellipse cx="98" cy="67" rx="5.4" ry="3.3" fill="#FFFFFF" opacity="0.32"/>
+          <ellipse cx="66" cy="59" rx="5" ry="6.3" fill="#0B221A"/>
+          <ellipse cx="90" cy="59" rx="5" ry="6.3" fill="#0B221A"/>
+          <circle cx="64.3" cy="56.5" r="1.9" fill="#FFFFFF"/>
+          <circle cx="88.3" cy="56.5" r="1.9" fill="#FFFFFF"/>
+          <path d="M71 71 Q78 78.5 85 71" stroke="#0B221A" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      },
+      {
+        num: 'V8',
+        name: 'Gece Kömürü & Altın Kitap',
+        tag: 'Lüks Koyu Tema · Premium',
+        desc: 'Koyu kömür zemin üstünde sıcak kehribar parıltılı kitap arkadaşı ve yıldız ışıkları — koyu mod iPhone ekranlarında mücevher gibi parlar.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg8" cx="50%" cy="42%" r="68%"><stop offset="0%" stop-color="#2D2B2A"/><stop offset="100%" stop-color="#141313"/></radialGradient>
+            <linearGradient id="cov8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFCA58"/><stop offset="60%" stop-color="#F59E26"/><stop offset="100%" stop-color="#D96B16"/></linearGradient>
+            <linearGradient id="sp8" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#B84B0E"/><stop offset="100%" stop-color="#D15D14"/></linearGradient>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg8)"/>
+          <circle cx="114" cy="24" r="2.2" fill="#FFE29A" opacity="0.8"/>
+          <circle cx="22" cy="30" r="1.8" fill="#FFE29A" opacity="0.6"/>
+          <circle cx="118" cy="96" r="1.8" fill="#FFE29A" opacity="0.5"/>
+          <rect x="27" y="21" width="86" height="98" rx="22" fill="url(#cov8)"/>
+          <path d="M27 43 C27 30 35 21 47 21 L47 119 C35 119 27 110 27 97 Z" fill="url(#sp8)"/>
+          <rect x="37" y="96" width="69" height="15" rx="7.5" fill="#FFF8EA"/>
+          <path d="M84 96 L96 96 L96 123 L90 118 L84 123 Z" fill="#EF4444"/>
+          <ellipse cx="58" cy="67" rx="5.2" ry="3.2" fill="#FF5A36" opacity="0.35"/>
+          <ellipse cx="98" cy="67" rx="5.2" ry="3.2" fill="#FF5A36" opacity="0.35"/>
+          <ellipse cx="66" cy="59" rx="5.1" ry="6.4" fill="#171412"/>
+          <ellipse cx="90" cy="59" rx="5.1" ry="6.4" fill="#171412"/>
+          <circle cx="64.3" cy="56.5" r="2" fill="#FFFFFF"/>
+          <circle cx="88.3" cy="56.5" r="2" fill="#FFFFFF"/>
+          <path d="M71 71 Q78 78.5 85 71" stroke="#171412" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      },
+      {
+        num: 'V9',
+        name: '3/4 İzometrik Kitap & Yıldız',
+        tag: '3D Derinlik · Hacimli',
+        desc: 'Hafif açılı 3 boyutlu perspektif, kalın sayfa kenarı, sevimli göz kırpan/gülümseyen ifade ve üstte yüzen başarı yıldızı.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF5EB"/><stop offset="100%" stop-color="#FFE0C2"/></linearGradient>
+            <linearGradient id="cov9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF9C3B"/><stop offset="100%" stop-color="#EE5E24"/></linearGradient>
+            <filter id="sh9" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#A63B10" flood-opacity="0.24"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg9)"/>
+          <g transform="rotate(-7 70 70)" filter="url(#sh9)">
+            <!-- Back cover & page block -->
+            <rect x="33" y="25" width="80" height="94" rx="18" fill="#C94613"/>
+            <rect x="31" y="22" width="80" height="92" rx="18" fill="#FFFDF6"/>
+            <!-- Front cover -->
+            <rect x="27" y="18" width="80" height="90" rx="19" fill="url(#cov9)"/>
+            <path d="M27 37 C27 26 34 18 44 18 L44 108 C34 108 27 100 27 89 Z" fill="#D94B14"/>
+            <!-- Page edge at bottom -->
+            <path d="M35 104 L103 104 Q107 104 107 109 Q107 114 101 114 L38 114 Q31 114 31 108 Z" fill="#FFFDF7"/>
+            <!-- Face -->
+            <ellipse cx="64" cy="56" rx="5" ry="6.2" fill="#1D1916"/>
+            <path d="M82 56 Q87 51 92 56" stroke="#1D1916" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+            <circle cx="62.5" cy="53.8" r="1.9" fill="#FFFFFF"/>
+            <path d="M69 68 Q75.5 75.5 82 68" stroke="#1D1916" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+          </g>
+          <path d="M111 22 L114 29 L121 32 L114 35 L111 42 L108 35 L101 32 L108 29 Z" fill="#FFBF20"/>
+        </svg>`,
+      },
+      {
+        num: 'V10',
+        name: 'Lavanta & Mercan Pastel',
+        tag: 'Yumuşak & Modern · Özgün',
+        desc: 'Yumuşak lavanta-mor cilt, mercan sırt, krem sayfalar ve nane yeşili ayraç ile rakiplerden anında ayrışan modern pastel kitap arkadaşı.',
+        svg: `<svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F6F3FF"/><stop offset="100%" stop-color="#E7DFFF"/></linearGradient>
+            <linearGradient id="cov10" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8B72FF"/><stop offset="100%" stop-color="#6246EA"/></linearGradient>
+            <linearGradient id="sp10" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#E85D4A"/><stop offset="100%" stop-color="#FF7862"/></linearGradient>
+            <filter id="sh10" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#452CB8" flood-opacity="0.22"/></filter>
+          </defs>
+          <rect width="140" height="140" fill="url(#bg10)"/>
+          <g filter="url(#sh10)">
+            <rect x="27" y="21" width="86" height="98" rx="22" fill="url(#cov10)"/>
+            <path d="M27 43 C27 30 35 21 47 21 L47 119 C35 119 27 110 27 97 Z" fill="url(#sp10)"/>
+            <rect x="33" y="23" width="76" height="20" rx="12" fill="#FFFFFF" opacity="0.16"/>
+            <rect x="37" y="96" width="69" height="15" rx="7.5" fill="#FFFDF9"/>
+            <line x1="45" y1="103.5" x2="98" y2="103.5" stroke="#E5DEF7" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M84 96 L96 96 L96 123 L90 118 L84 123 Z" fill="#34D399"/>
+          </g>
+          <ellipse cx="58" cy="67" rx="5.5" ry="3.3" fill="#FF9EB5" opacity="0.48"/>
+          <ellipse cx="98" cy="67" rx="5.5" ry="3.3" fill="#FF9EB5" opacity="0.48"/>
+          <ellipse cx="66" cy="59" rx="5.1" ry="6.4" fill="#FFFFFF"/>
+          <ellipse cx="90" cy="59" rx="5.1" ry="6.4" fill="#FFFFFF"/>
+          <circle cx="67" cy="59.5" r="2.7" fill="#1E1838"/>
+          <circle cx="91" cy="59.5" r="2.7" fill="#1E1838"/>
+          <path d="M71.5 71 Q78 78 84.5 71" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+        </svg>`,
+      },
+    ];
+
+    document.getElementById('grid').innerHTML = VARS.map(v => `
+      <article class="card">
+        <div class="card-head">
+          <span class="badge"><span class="num">${v.num}</span>${v.name}</span>
+          <span class="tag">${v.tag}</span>
+        </div>
+        <div class="stage">
+          <div class="icon-lg">${v.svg}</div>
+          <div class="previews">
+            <div class="mini-row">
+              <div class="home-chip">
+                <div class="icon-sm">${v.svg}</div>
+                <span>Ana Ekran</span>
+              </div>
+              <div class="lockups">
+                <div class="lockup">${v.svg}<span>Dil Sınavı</span></div>
+                <div class="lockup dark">${v.svg}<span>Dil Sınavı</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="desc">${v.desc}</p>
+      </article>
+    `).join('');
+  </script>
+</body>
+</html>

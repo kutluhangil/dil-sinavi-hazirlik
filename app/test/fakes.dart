@@ -34,10 +34,29 @@ class FakeReminders implements Reminders {
 }
 
 class FakeHomeWidget implements HomeWidget {
-  final updates = <({int done, int goal, int streak, String word, String meaning})>[];
+  final updates = <({int done, int goal, int streak, String word, String meaning, String exam, int lasting, int xp, String iconId})>[];
   @override
-  Future<void> update({required int done, required int goal, required int streak, required String word, required String meaning}) async =>
-      updates.add((done: done, goal: goal, streak: streak, word: word, meaning: meaning));
+  Future<void> update({
+    required int done,
+    required int goal,
+    required int streak,
+    required String word,
+    required String meaning,
+    String exam = 'YDS',
+    int lasting = 0,
+    int xp = 0,
+    String iconId = 'v1',
+  }) async =>
+      updates.add((done: done, goal: goal, streak: streak, word: word, meaning: meaning, exam: exam, lasting: lasting, xp: xp, iconId: iconId));
+}
+
+class FakeAppIconSwitcher implements AppIconSwitcher {
+  final switched = <String>[];
+  @override
+  Future<bool> setIcon(String id) async {
+    switched.add(id);
+    return true;
+  }
 }
 
 class FakeShop extends Shop {
@@ -196,10 +215,11 @@ class Fixture {
   final files = FakeFiles();
   final reminders = FakeReminders();
   final homeWidget = FakeHomeWidget();
+  final appIconSwitcher = FakeAppIconSwitcher();
   DateTime time;
   late Store store;
 
-  Store make() => Store(db: db, book: WordBook.parse(realBook), cloud: cloud, shop: shop, reminders: reminders, speech: speech, files: files, homeWidget: homeWidget, clock: () => time);
+  Store make() => Store(db: db, book: WordBook.parse(realBook), cloud: cloud, shop: shop, reminders: reminders, speech: speech, files: files, homeWidget: homeWidget, appIconSwitcher: appIconSwitcher, clock: () => time);
 
   void later(Duration d) => time = time.add(d);
 

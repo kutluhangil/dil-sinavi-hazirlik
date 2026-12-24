@@ -14,11 +14,13 @@ import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'account.dart';
 import 'achievements.dart';
+import 'app_icon.dart';
 import 'exam.dart';
 import 'intro.dart';
 import 'legal.dart';
 import 'open.dart';
 import 'wallpaper.dart';
+import 'widget_studio.dart';
 import 'words.dart';
 
 /// Curated cover banners: 2 Family-style illustrated panoramic artworks + 4 animated gradient covers.
@@ -800,21 +802,41 @@ class SettingsPage extends StatelessWidget {
     final currentWallpaper = s.wallpaperBytes != null
         ? L.t(context, 'Özel Fotoğraf', 'Custom Photo')
         : wallpaperThemes[s.wallpaperIndex % wallpaperThemes.length].name(en);
+    final currentIcon = appIconById(s.appIcon);
     return SubPage(title: L.t(context, 'Ayarlar', 'Settings'), children: [
-      // Apple-style Wallpaper, 3D Spatial Depth & Bokeh studio entry
+      // Personalization: App Icon, Home Screen Widget, Wallpaper & 3D Spatial Depth
       Frost(
-        child: ListRow(
-          leading: const IconTile(CupertinoIcons.photo_fill_on_rectangle_fill, Ice.button),
-          title: L.t(context, 'Arka Plan & Tema', 'Wallpaper & Theme'),
-          subtitle: L.t(
-            context,
-            '10 tema · ${s.wallpaperBlur <= 0.02 ? 'Orijinal' : 'Bokeh %${(s.wallpaperBlur * 100).round()}'} · ${s.spatialMotion ? '3D Açık' : '3D Kapalı'}',
-            '10 themes · ${s.wallpaperBlur <= 0.02 ? 'Original' : 'Bokeh ${(s.wallpaperBlur * 100).round()}%'} · ${s.spatialMotion ? '3D On' : '3D Off'}',
+        child: Column(children: [
+          ListRow(
+            leading: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.asset(currentIcon.asset, width: 32, height: 32, fit: BoxFit.cover),
+            ),
+            title: L.t(context, 'Uygulama İkonu', 'App Icon'),
+            subtitle: L.t(context, '10 Stüdyo 3D ikon · Ana ekranda değiştir', '10 Studio 3D icons · Switch on Home Screen'),
+            value: currentIcon.name(en),
+            onTap: () => push(context, const AppIconPage()),
           ),
-          value: currentWallpaper,
-          last: true,
-          onTap: () => push(context, const WallpaperPage()),
-        ),
+          ListRow(
+            leading: const IconTile(CupertinoIcons.rectangle_grid_2x2_fill, Color(0xFFEA6B0A)),
+            title: L.t(context, 'Ana Ekran Widget’ı', 'Home Screen Widget'),
+            subtitle: L.t(context, 'İlerleme halkası · Seri · Günün kelimesi', 'Progress ring · Streak · Word of the day'),
+            value: '${s.doneToday}/${s.target}',
+            onTap: () => push(context, const WidgetStudioPage()),
+          ),
+          ListRow(
+            leading: const IconTile(CupertinoIcons.photo_fill_on_rectangle_fill, Ice.button),
+            title: L.t(context, 'Arka Plan & Tema', 'Wallpaper & Theme'),
+            subtitle: L.t(
+              context,
+              '10 tema · ${s.wallpaperBlur <= 0.02 ? 'Orijinal' : 'Bokeh %${(s.wallpaperBlur * 100).round()}'} · ${s.spatialMotion ? '3D Açık' : '3D Kapalı'}',
+              '10 themes · ${s.wallpaperBlur <= 0.02 ? 'Original' : 'Bokeh ${(s.wallpaperBlur * 100).round()}%'} · ${s.spatialMotion ? '3D On' : '3D Off'}',
+            ),
+            value: currentWallpaper,
+            last: true,
+            onTap: () => push(context, const WallpaperPage()),
+          ),
+        ]),
       ),
       // Language selector (Turkish / English)
       Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 10, children: [

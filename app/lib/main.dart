@@ -22,7 +22,17 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   final (dir, book, cloud, shop) = await (getApplicationSupportDirectory(), WordBook.load(), SupabaseCloud.start(), StoreShop.start()).wait;
-  final store = Store(db: Db.open('${dir.path}/progress.db'), book: book, cloud: cloud, shop: shop, reminders: DeviceReminders(), speech: DeviceSpeech(), files: DeviceFiles(), homeWidget: DeviceHomeWidget());
+  final store = Store(
+    db: Db.open('${dir.path}/progress.db'),
+    book: book,
+    cloud: cloud,
+    shop: shop,
+    reminders: DeviceReminders(),
+    speech: DeviceSpeech(),
+    files: DeviceFiles(),
+    homeWidget: DeviceHomeWidget(),
+    appIconSwitcher: DeviceAppIconSwitcher(),
+  );
   runApp(App(store: store));
   store.refreshWidget();
   SlowPhoneWatch(store).start();

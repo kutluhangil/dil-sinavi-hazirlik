@@ -33,10 +33,56 @@ import WidgetKit
       defaults.set(args["streak"] as? Int ?? 0, forKey: "widget_streak")
       defaults.set(args["word"] as? String ?? "", forKey: "widget_word")
       defaults.set(args["meaning"] as? String ?? "", forKey: "widget_meaning")
+      defaults.set(args["exam"] as? String ?? "YDS", forKey: "widget_exam")
+      defaults.set(args["lasting"] as? Int ?? 0, forKey: "widget_lasting")
+      defaults.set(args["xp"] as? Int ?? 0, forKey: "widget_xp")
+      defaults.set(args["iconId"] as? String ?? "v1", forKey: "widget_icon_id")
       if #available(iOS 14.0, *) {
         WidgetCenter.shared.reloadAllTimelines()
       }
       result(nil)
+    }
+
+    let iconChannel = FlutterMethodChannel(
+      name: "app.dilsinavihazirlik/app_icon",
+      binaryMessenger: messenger
+    )
+    iconChannel.setMethodCallHandler { call, result in
+      switch call.method {
+      case "getIcon":
+        let current = UIApplication.shared.alternateIconName
+        if let current, current.hasPrefix("AppIconV") {
+          result("v" + current.dropFirst("AppIconV".count))
+        } else {
+          result("v1")
+        }
+      case "setIcon":
+        guard let args = call.arguments as? [String: Any],
+              let id = args["id"] as? String else {
+          result(FlutterError(code: "bad_args", message: "Missing icon id", details: nil))
+          return
+        }
+        guard UIApplication.shared.supportsAlternateIcons else {
+          result(false)
+          return
+        }
+        let targetName: String? = (id == "v1") ? nil : "AppIcon" + id.uppercased()
+        if UIApplication.shared.alternateIconName == targetName {
+          result(true)
+          return
+        }
+        DispatchQueue.main.async {
+          UIApplication.shared.setAlternateIconName(targetName) { error in
+            if let error {
+              result(FlutterError(code: "icon_error", message: error.localizedDescription, details: nil))
+            } else {
+              result(true)
+            }
+          }
+        }
+      default:
+        result(FlutterMethodNotImplemented)
+      }
     }
 
     let motionChannel = FlutterEventChannel(

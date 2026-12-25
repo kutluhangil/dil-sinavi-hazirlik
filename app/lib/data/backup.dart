@@ -24,6 +24,7 @@ class Backup {
     'wallpaper': (v) => (int.tryParse(v) ?? -1) >= 0,
     'wallpaper_blur': (v) => (double.tryParse(v) ?? -1) >= 0 && (double.tryParse(v) ?? 2) <= 1,
     'spatial_motion': _flag,
+    'look': (v) => const {'auto', 'light', 'dark'}.contains(v),
     'lang': (v) => v == 'tr' || v == 'en',
     'tour_done': _flag,
     'matches_done': (v) => (int.tryParse(v) ?? -1) >= 0,

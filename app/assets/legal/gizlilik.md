@@ -1,6 +1,6 @@
 # Gizlilik politikası
 Taslak. Yayından önce bir hukukçu incelemeli.
-Son güncelleme: [yayından önce eklenecek: tarih]
+Son güncelleme: 25 Aralık 2026
 ## Kısaca
 Uygulama hesap istemez ve senden veri toplamaz. İlerlemen yalnız telefonunda tutulur; bize gelmez. Reklam, reklam kimliği ve kullanım izleme aracı yoktur.
 ## Telefonunda tutulanlar
@@ -20,4 +20,4 @@ Telefonu eğdiğinde veya salladığında arka plan ve kelimeler hareket eder. B
 ## Değişiklikler
 İleride hesap ve yedekleme eklenirse bu metin değişir ve özellik açılmadan önce uygulamada gösterilir.
 ## İletişim
-[yayından önce eklenecek: destek e-postası]
+kutluhangul@windowslive.com

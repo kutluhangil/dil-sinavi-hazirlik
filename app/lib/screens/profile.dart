@@ -619,8 +619,8 @@ class SettingsPage extends StatelessWidget {
             title: L.t(context, 'Arka Plan & Tema', 'Wallpaper & Theme'),
             subtitle: L.t(
               context,
-              '10 tema · ${s.wallpaperBlur <= 0.02 ? 'Orijinal' : 'Bokeh %${(s.wallpaperBlur * 100).round()}'} · ${s.spatialMotion ? '3D Açık' : '3D Kapalı'}',
-              '10 themes · ${s.wallpaperBlur <= 0.02 ? 'Original' : 'Bokeh ${(s.wallpaperBlur * 100).round()}%'} · ${s.spatialMotion ? '3D On' : '3D Off'}',
+              '${wallpaperThemes.length} tema · ${s.wallpaperBlur <= 0.02 ? 'Orijinal' : 'Bokeh %${(s.wallpaperBlur * 100).round()}'} · ${s.spatialMotion ? '3D Açık' : '3D Kapalı'}',
+              '${wallpaperThemes.length} themes · ${s.wallpaperBlur <= 0.02 ? 'Original' : 'Bokeh ${(s.wallpaperBlur * 100).round()}%'} · ${s.spatialMotion ? '3D On' : '3D Off'}',
             ),
             value: currentWallpaper,
             last: true,

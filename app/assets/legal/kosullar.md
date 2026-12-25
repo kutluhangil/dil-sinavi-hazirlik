@@ -1,6 +1,6 @@
 # Kullanım koşulları
 Taslak. Yayından önce bir hukukçu incelemeli.
-Son güncelleme: [yayından önce eklenecek: tarih]
+Son güncelleme: 25 Aralık 2026
 ## Uygulama ne sunar
 Dil Sınavı Hazırlık, akademik İngilizce kelimeleri kartlar ve aralıklı tekrarla çalışmanı sağlar. Sınav sonucu garantisi vermez.
 ## Bağımsızlık
@@ -14,5 +14,5 @@ Kelime anlamları ve örnek cümleler çalışma içindir. Hata görürsen deste
 ## Değişiklikler
 Koşullar değişirse uygulamada duyururuz. Önemli değişiklikler duyurudan sonra yürürlüğe girer.
 ## İletişim
-[yayından önce eklenecek: satıcı adı ve adresi]
-[yayından önce eklenecek: destek e-postası]
+Kutluhan Gül
+kutluhangul@windowslive.com

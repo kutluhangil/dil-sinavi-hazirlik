@@ -20,6 +20,15 @@ typedef Badge = ({String mark, String label, bool earned});
 /// A level test: four questions from each fifth of the words not met yet.
 typedef Placement = ({List<Question> questions, List<List<int>> bands});
 
+/// Light or dark by choice, or as the phone is set.
+enum Look {
+  auto,
+  light,
+  dark;
+
+  static Look byName(String? name) => values.asNameMap()[name] ?? auto;
+}
+
 /// The app's single source of truth: settings, words, progress.
 class Store extends ChangeNotifier {
   Store({required this.db, required this.book, required this.cloud, required this.shop, required this.reminders, required this.speech, required this.files, this.homeWidget, this.appIconSwitcher, DateTime Function()? clock})
@@ -48,6 +57,7 @@ class Store extends ChangeNotifier {
     wallpaperIndex = int.tryParse(s['wallpaper'] ?? '') ?? 1;
     wallpaperBlur = (double.tryParse(s['wallpaper_blur'] ?? '') ?? 0.0).clamp(0.0, 1.0);
     spatialMotion = s['spatial_motion'] != '0';
+    look = Look.byName(s['look']);
     appIcon = s['app_icon'] ?? 'v1';
     wallpaperBytes = _decodeB64(s['wallpaper_b64']);
     photoBytes = _decodeB64(s['photo_b64']);
@@ -94,6 +104,7 @@ class Store extends ChangeNotifier {
   late int wallpaperIndex;
   late double wallpaperBlur;
   late bool spatialMotion;
+  late Look look;
   late String appIcon;
   Uint8List? wallpaperBytes;
   Uint8List? photoBytes;
@@ -191,6 +202,7 @@ class Store extends ChangeNotifier {
   }
 
   void setWallpaperBlur(double v) => _save(() => wallpaperBlur = v.clamp(0.0, 1.0), 'wallpaper_blur', v.clamp(0.0, 1.0).toStringAsFixed(2));
+  void setLook(Look v) => _save(() => look = v, 'look', v.name);
   void setSpatialMotion(bool on) => _save(() => spatialMotion = on, 'spatial_motion', on ? '1' : '0');
 
   Future<bool> setAppIcon(String id) async {

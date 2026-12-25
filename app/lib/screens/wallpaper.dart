@@ -1,6 +1,7 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons, CupertinoSlider;
 import 'package:flutter/widgets.dart';
 
+import '../logic/store.dart';
 import '../services/services.dart';
 import '../ui/backdrop.dart';
 import '../ui/l10n.dart';
@@ -10,7 +11,7 @@ import 'profile.dart' show SwitchRow;
 import 'words.dart' show note;
 
 /// Apple-style Wallpaper & Spatial Depth studio page inside Settings.
-/// Lets users switch between 10 curated atmospheric wallpapers (+ Classic Ice + custom photo),
+/// Lets users switch between the drawn wallpapers (+ Classic Ice + custom photo), light or dark,
 /// adjust Gaussian Bokeh blur live, and test/toggle 3D spatial tilt parallax.
 class WallpaperPage extends StatefulWidget {
   const WallpaperPage({super.key});
@@ -192,33 +193,16 @@ class _WallpaperPageState extends State<WallpaperPage> {
                 activeColor: Ice.button,
                 onChanged: (v) => s.setWallpaperBlur(v),
               ),
-              Row(spacing: 8, children: [
-                for (final (label, val) in [
+              _Choices(
+                options: [
                   (L.t(context, 'Net', 'Sharp'), 0.0),
                   (L.t(context, 'Hafif', 'Soft'), 0.25),
                   (L.t(context, 'Orta', 'Medium'), 0.55),
                   (L.t(context, 'Bokeh', 'Bokeh'), 0.90),
-                ])
-                  Expanded(
-                    child: Tap(
-                      onTap: () {
-                        buzz(s);
-                        s.setWallpaperBlur(val);
-                      },
-                      selected: (s.wallpaperBlur - val).abs() < 0.08,
-                      radius: 14,
-                      child: Container(
-                        constraints: const BoxConstraints(minHeight: 38),
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: (s.wallpaperBlur - val).abs() < 0.08 ? Ice.button : ice.fill,
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: Text(label, style: T.note.bold.on((s.wallpaperBlur - val).abs() < 0.08 ? const Color(0xFFFFFFFF) : ice.ink)),
-                      ),
-                    ),
-                  ),
-              ]),
+                ],
+                selected: (v) => (s.wallpaperBlur - v).abs() < 0.08,
+                onSelect: s.setWallpaperBlur,
+              ),
             ]),
           ]),
         ),
@@ -240,7 +224,26 @@ class _WallpaperPageState extends State<WallpaperPage> {
             ),
           ]),
         ),
-        // 10 Curated Apple Themes + Classic Ice Grid
+        // The drawings follow this choice: ivory paper in light, charcoal in dark.
+        Frost(
+          padding: const EdgeInsets.all(14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 10, children: [
+            Text(L.t(context, 'Görünüm', 'Appearance'), style: T.headline.on(ice.ink)),
+            Text(
+              L.t(context, 'Açık seçersen arka planlar kemik rengi, koyu seçersen kömür rengi olur.', 'Light turns the backgrounds ivory, dark turns them charcoal.'),
+              style: T.note.on(ice.ink2),
+            ),
+            _Choices(
+              options: [
+                (L.t(context, 'Telefon gibi', 'Like phone'), Look.auto),
+                (L.t(context, 'Açık', 'Light'), Look.light),
+                (L.t(context, 'Koyu', 'Dark'), Look.dark),
+              ],
+              selected: (v) => s.look == v,
+              onSelect: s.setLook,
+            ),
+          ]),
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 6),
           child: Text(L.t(context, 'Temalar (${wallpaperThemes.length})', 'Themes (${wallpaperThemes.length})'), style: T.headline.on(ice.ink)),
@@ -276,6 +279,39 @@ class _WallpaperPageState extends State<WallpaperPage> {
         }),
       ],
     );
+  }
+}
+
+/// Equal buttons in a row, one of them chosen.
+class _Choices<V> extends StatelessWidget {
+  const _Choices({required this.options, required this.selected, required this.onSelect});
+  final List<(String, V)> options;
+  final bool Function(V) selected;
+  final ValueChanged<V> onSelect;
+
+  @override
+  Widget build(BuildContext context) {
+    final ice = Ice.of(context);
+    return Row(spacing: 8, children: [
+      for (final (label, value) in options)
+        Expanded(
+          child: Tap(
+            onTap: () {
+              buzz(Scope.read(context));
+              onSelect(value);
+            },
+            selected: selected(value),
+            radius: 14,
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 44),
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(color: selected(value) ? Ice.button : ice.fill, borderRadius: BorderRadius.circular(14)),
+              child: Text(label, textAlign: TextAlign.center, style: T.note.bold.on(selected(value) ? const Color(0xFFFFFFFF) : ice.ink)),
+            ),
+          ),
+        ),
+    ]);
   }
 }
 

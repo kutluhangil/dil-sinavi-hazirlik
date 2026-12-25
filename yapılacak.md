@@ -18,7 +18,7 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 - [ ] **Uygulama kimliği:** `app.dilsinavihazirlik`. İlk mağaza yüklemesinden sonra **değiştirilemez**. Değişecekse şimdi söyle.
 - [ ] **Hesap türü:** bireysel mi, şirket mi? Bireysel Google Play hesabında en az 12 kişiyle kesintisiz 14 gün kapalı test şartı var.
 - [ ] **Fen ve sosyal setleri** (300 satır): ücretsiz eklensin mi, Premium'u mu beklesin? Şu an uygulamada yok.
-- [ ] **Destek e-postası:** herkese görünecek. Kişisel adresin yerine ayrı bir adres aç.
+- [x] **Destek e-postası:** iki mağazada kullanılan adres.
 
 ## 3. Kelimeleri onaylat
 
@@ -26,17 +26,10 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 ## 4. Yasal metinler
 
-- [ ] `app/assets/legal/` içindeki boşlukları doldur:
-
-| Dosya | Eksik |
-|---|---|
-| `gizlilik.md` | Tarih, destek e-postası |
-| `kosullar.md` | Tarih, satıcı adı ve adresi, destek e-postası |
-| `destek.md` | Destek e-postası |
-
+- [x] `gizlilik.md`, `kosullar.md` ve `destek.md` dolduruldu: ad, destek e-postası, tarih. Adres yazılmadı; hukukçuya sor.
 - [ ] Metinleri bir hukukçuya göster, sonra "Taslak" satırlarını sil. `aydinlatma.md` sunucu fazında gerekecek, şimdi dokunma.
 - [ ] Kontrol: `python3 web/build.py --release` hata vermemeli.
-- [ ] Bana "siteyi yayınla" de. Mağazaya yazılacak gizlilik adresi: https://dil-sinavi.kutluhangil.dev/gizlilik.html
+- [ ] Hukukçu onayından sonra bana "siteyi yayınla" de. Mağazaya yazılacak gizlilik adresi: https://dil-sinavi.kutluhangil.dev/gizlilik.html
 
 ## 5. Gerçek telefonda dene
 
@@ -61,7 +54,8 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 - [x] [Google Play Console](https://play.google.com/console/signup) (hesap mevcut)
 - [x] **Android imza anahtarı** oluşturuldu: `~/.android/keys/dil-sinavi-hazirlik/upload-keystore.jks`; parola `app/android/key.properties` içinde.
 - [ ] **Anahtarı yedekle:** iki dosyayı da şifre yöneticine koy. Kimseyle paylaşma, GitHub'a koyma.
-- [ ] **iOS imzası:** Xcode, Settings, Accounts altında Apple hesabınla giriş yap, sonra `app/ios/Runner.xcworkspace` dosyasını aç. Takım projede ayarlı; App Group (`group.app.dilsinavihazirlik`) kendiliğinden kaydolur.
+- [x] **iOS imzası:** geliştirme sertifikası ve iPhone kaydı tamam; uygulama gerçek telefonda çalışıyor.
+- [ ] **Google "trader" beyanı:** 1 Şubat 2027'ye kadar Play Console, Account details, About you bölümünde ver. Gelir elde ediyorsan trader sayılabilirsin; o zaman adresin ve telefonun Play'de görünür.
 
 ## 7. Mağaza sayfaları
 

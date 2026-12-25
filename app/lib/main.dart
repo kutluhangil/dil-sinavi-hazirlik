@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations, Material, MaterialApp, MaterialType, ThemeData;
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations, Material, MaterialApp, MaterialType, ThemeData, ThemeMode;
 import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:path_provider/path_provider.dart';
@@ -50,6 +50,7 @@ class App extends StatefulWidget {
 
 class _AppState extends State<App> {
   late String _lang = widget.store.lang.code;
+  late Look _look = widget.store.look;
 
   @override
   void initState() {
@@ -64,6 +65,7 @@ class _AppState extends State<App> {
       old.store.removeListener(_onStore);
       widget.store.addListener(_onStore);
       _lang = widget.store.lang.code;
+      _look = widget.store.look;
     }
   }
 
@@ -74,8 +76,13 @@ class _AppState extends State<App> {
   }
 
   void _onStore() {
-    final next = widget.store.lang.code;
-    if (next != _lang) setState(() => _lang = next);
+    final lang = widget.store.lang.code, look = widget.store.look;
+    if (lang != _lang || look != _look) {
+      setState(() {
+        _lang = lang;
+        _look = look;
+      });
+    }
   }
 
   @override
@@ -89,7 +96,8 @@ class _AppState extends State<App> {
           localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
           theme: ThemeData(brightness: Brightness.light, fontFamily: widget.fontFamily, fontFamilyFallback: widget.fontFallback, colorSchemeSeed: Ice.button),
           darkTheme: ThemeData(brightness: Brightness.dark, fontFamily: widget.fontFamily, fontFamilyFallback: widget.fontFallback, colorSchemeSeed: Ice.button),
-          builder: (context, child) => AnnotatedRegion(
+          themeMode: switch (_look) { Look.auto => ThemeMode.system, Look.light => ThemeMode.light, Look.dark => ThemeMode.dark },
+          builder: (context, child) => _LookScope(look: _look, child: Builder(builder: (context) => AnnotatedRegion(
             value: SystemUiOverlayStyle(
               statusBarBrightness: Ice.of(context).dark ? Brightness.dark : Brightness.light,
               statusBarIconBrightness: Ice.of(context).dark ? Brightness.light : Brightness.dark,
@@ -105,10 +113,27 @@ class _AppState extends State<App> {
                 const AchievementUnlockOverlay(),
               ]),
             ),
-          ),
+          ))),
           home: const _HomeGate(),
         ),
       );
+}
+
+/// Every color reads the brightness from here, so the choice in the app wins over the phone's.
+class _LookScope extends StatelessWidget {
+  const _LookScope({required this.look, required this.child});
+  final Look look;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    return MediaQuery(
+      data: media.copyWith(
+        platformBrightness: switch (look) { Look.auto => media.platformBrightness, Look.light => Brightness.light, Look.dark => Brightness.dark },
+      ),
+      child: child,
+    );
+  }
 }
 
 class _HomeGate extends StatelessWidget {

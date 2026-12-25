@@ -1,5 +1,6 @@
 import 'package:dilsinavihazirlik/data/words.dart';
 import 'package:dilsinavihazirlik/logic/questions.dart';
+import 'package:dilsinavihazirlik/logic/store.dart';
 import 'package:dilsinavihazirlik/main.dart';
 import 'package:dilsinavihazirlik/screens/open.dart';
 import 'package:dilsinavihazirlik/screens/profile.dart' show SwitchRow;
@@ -613,6 +614,8 @@ void main() {
     await tap(t, find.text('Bokeh'));
     expect(f.store.wallpaperBlur, closeTo(0.90, 0.01));
     await t.scrollUntilVisible(find.text('Kelime Takımyıldızı'), 250, scrollable: find.byType(Scrollable).last);
+    await t.ensureVisible(find.text('Kelime Takımyıldızı'));
+    await t.pump(const Duration(milliseconds: 300));
     await tap(t, find.text('Kelime Takımyıldızı'));
     expect(f.store.wallpaperIndex, 2);
     expect(t.takeException(), isNull);
@@ -647,6 +650,30 @@ void main() {
         expect(filter() == null, theme.darkArt == dark, reason: '${theme.id}, dark: $dark');
       }
     }
+  });
+
+  testWidgets('the appearance chosen in the app wins over the phone and survives a restart', (t) async {
+    final f = Fixture(cloud: FakeCloud(available: false))..store.finishOnboarding();
+    addTearDown(t.platformDispatcher.clearPlatformBrightnessTestValue);
+    bool dark() => Ice.of(t.element(find.byType(WallpaperArt).first)).dark;
+    t.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
+    await open(t, f);
+    expect(dark(), isTrue);
+    await tap(t, find.text('Profil'));
+    await t.drag(find.byType(SingleChildScrollView).first, const Offset(0, -800));
+    await t.pump(const Duration(milliseconds: 500));
+    await tap(t, find.text('Ayarlar'));
+    await tap(t, find.text('Arka Plan & Tema'));
+    await t.scrollUntilVisible(find.text('Telefon gibi'), 250, scrollable: find.byType(Scrollable).last);
+    await tap(t, find.text('Açık'));
+    expect(f.store.look, Look.light);
+    expect(f.db.settings()['look'], 'light');
+    expect(dark(), isFalse);
+    await tap(t, find.text('Koyu'));
+    t.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    await t.pump(const Duration(milliseconds: 400));
+    expect(dark(), isTrue);
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('app icon switcher switches native icon and persists selection', (t) async {

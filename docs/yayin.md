@@ -46,6 +46,7 @@ Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı sürüme göre (26 Aralık 20
 | Apple ile giriş: neden gerektiği yazılı, atlanabilir, düğme sistemden, Google ile aynı boyda | Hazır |
 | Hangi hesapla girildiği görünür, çıkış ve silme var | Hazır |
 | Silmede Apple izninin geri alınması | Anahtar sunucuda, Apple kabul ediyor; gerçek hesapla denenecek |
-| App Store kaydı, dağıtım sertifikası, arşiv, TestFlight, App Privacy, yaş anketi, ülke ve fiyat | Yapılmadı |
+| Dağıtım sertifikası, imzalı paket | Hazır: `app/tool/appstore.sh`; `--upload` App Store Connect'e yükler |
+| App Store kaydı, TestFlight, App Privacy, yaş anketi, ülke (yalnız Türkiye) ve fiyat (ücretsiz) | Yapılmadı; kayıt için önce Paid Apps sözleşmesinin yeni sürümü kabul edilmeli |
 | Play kaydı, veri güvenliği, 12 kişiyle 14 gün kapalı test | Yapılmadı, iOS'tan sonra |
 | Banka hesabı, abonelik | Gerekmez; uygulama ücretsiz |

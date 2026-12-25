@@ -4,7 +4,7 @@ Kodla çözülemeyen, hesap, onay veya gerçek telefon isteyen işler. Sırayla 
 
 **Sıra:** önce App Store. Android işleri iOS yayına girdikten sonra.
 
-Apple ve Google ile giriş kodda hazır, sunucusu bekliyor. Adımlar: [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md).
+Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md).
 
 ## 1. Hemen
 
@@ -30,7 +30,7 @@ Apple ve Google ile giriş kodda hazır, sunucusu bekliyor. Adımlar: [docs/sunu
 ## 4. Yasal metinler
 
 - [x] `gizlilik.md`, `kosullar.md` ve `destek.md` dolduruldu: ad, destek e-postası, tarih. Adres yazılmadı; uygulama ücretsiz ve satış yok.
-- [x] Metinler KVKK (madde 5, 9, 10, 11, 13) ve App Store kurallarına göre denetlenip tamamlandı. Avukat incelemesi yapılmadı; bu haliyle yayımlama kararı senin (25 Aralık 2026). `aydinlatma.md` sunucu fazında gerekecek, şimdi dokunma.
+- [x] Metinler KVKK (madde 5, 9, 10, 11, 13) ve App Store kurallarına göre denetlenip tamamlandı. Avukat incelemesi yapılmadı; bu haliyle yayımlama kararı senin (25 Aralık 2026). Hesaplı sürüme geçirildi, aydınlatma metni sitede (26 Aralık 2026).
 - [x] `python3 web/build.py --release` geçiyor, sayfalar yayında. Mağazaya yazılacak gizlilik adresi: https://dil-sinavi.kutluhangil.dev/gizlilik.html
 
 ## 5. Gerçek telefonda dene
@@ -58,7 +58,9 @@ Apple ve Google ile giriş kodda hazır, sunucusu bekliyor. Adımlar: [docs/sunu
 - [ ] **Anahtarı yedekle:** iki dosyayı da şifre yöneticine koy. Kimseyle paylaşma, GitHub'a koyma.
 - [x] **iOS imzası:** geliştirme sertifikası ve iPhone kaydı tamam; uygulama gerçek telefonda çalışıyor.
 - [x] **Apple ile giriş anahtarı** sunucuda, Apple kabul ediyor (2026-12-26). Dosya yalnız bu Mac'te `server/` klasöründe duruyor ve yeniden indirilemez; bir kopyası şifre yöneticisinde olmalı.
-- [ ] **Giriş denemesi (iPhone):** Apple ile gir, çıkış yap, yeniden gir (ilerleme gelmeli), hesabı sil. Aynısını Google ile yap.
+- [x] **Giriş (iPhone):** Apple ve Google ile giriş çalışıyor (26 Aralık 2026).
+- [ ] **Silme denemesi (iPhone):** Apple ile girip hesabı sil; Ayarlar, adın, Apple ile Giriş Yap listesinde Hafızamda kalmamalı.
+- [ ] **Paid Apps sözleşmesi:** [App Store Connect, Business](https://appstoreconnect.apple.com/business) sayfasında yeni sürümü kabul et. Apple bunu kabul etmeden yeni uygulama kaydı açtırmıyor; banka hesabı gerekmez.
 - [ ] **KVKK:** kayıtlar Türkiye'deki sunucuda. Hukukçuya kalan soru: bağlantının Cloudflare'den geçmesi ve Apple/Google ile giriş için hangi dayanak yazılmalı; [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md), madde 5.
 - [ ] **Google "trader" beyanı:** 1 Şubat 2027'ye kadar Play Console, Account details, About you bölümünde ver. Gelir elde ediyorsan trader sayılabilirsin; o zaman adresin ve telefonun Play'de görünür.
 
@@ -71,6 +73,7 @@ Apple ve Google ile giriş kodda hazır, sunucusu bekliyor. Adımlar: [docs/sunu
 
 ## 8. Test ve yayın
 
+- [ ] Karar (26 Aralık 2026): App Store'da yalnız Türkiye, ücretsiz; incelemeye asıl rozetlerin olduğu yapı gider.
 - [ ] TestFlight (iOS) ve Play kapalı testi (Android). Bireysel hesapta 20 kişi davet et, 12'nin altına düşmesin.
 - [ ] Hataları bana ilet, düzelteyim.
 - [ ] Yayınla: Android'de %5 ile başla, iOS'ta aşamalı yayını seç.

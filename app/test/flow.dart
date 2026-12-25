@@ -21,6 +21,16 @@ Future<void> useTheApp(WidgetTester t) async {
     await t.pump(const Duration(milliseconds: 700));
   }
 
+  Future<void> finish() async {
+    await until(find.text('Bitti'));
+    // On a slow machine the notice of a new achievement comes late, and lies over the button for a while.
+    await t.pump(const Duration(seconds: 1));
+    for (var i = 0; i < 100 && find.text('BAŞARIM AÇILDI').evaluate().isNotEmpty; i++) {
+      await t.pump(const Duration(milliseconds: 200));
+    }
+    await tap(find.text('Bitti'));
+  }
+
   Finder tab(String s) => find.byWidgetPredicate((w) => w is Tap && w.label == s);
 
   await tap(find.text('Başla'));
@@ -37,12 +47,7 @@ Future<void> useTheApp(WidgetTester t) async {
     await tap(find.text('Bilmiyorum'));
   }
   await until(find.text('Bugünlük tamam'));
-  // On a slow machine the notice of a new achievement comes late, and lies over the button for a while.
-  await t.pump(const Duration(seconds: 1));
-  for (var i = 0; i < 100 && find.text('BAŞARIM AÇILDI').evaluate().isNotEmpty; i++) {
-    await t.pump(const Duration(milliseconds: 200));
-  }
-  await tap(find.text('Bitti'));
+  await finish();
   for (final s in ['Özet', 'Profil', 'Bugün']) {
     await tap(tab(s));
     expect(t.takeException(), isNull, reason: s);
@@ -54,7 +59,7 @@ Future<void> useTheApp(WidgetTester t) async {
     await tap(find.text(q.options[q.right]).last);
     await tap(find.text('Devam Et').last);
   }
-  await tap(find.text('Bitti'));
+  await finish();
   await until(tab('Bugün'));
   expect(t.takeException(), isNull);
 }

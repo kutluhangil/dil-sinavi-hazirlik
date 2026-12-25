@@ -4,7 +4,7 @@ Kodla çözülemeyen, hesap, onay veya gerçek telefon isteyen işler. Sırayla 
 
 **Sıra:** önce App Store. Android işleri iOS yayına girdikten sonra.
 
-Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md).
+Apple ve Google ile giriş kodda hazır, sunucusu bekliyor. Adımlar: [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md).
 
 ## 1. Hemen
 

@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 import '../ui/l10n.dart';
@@ -31,8 +30,11 @@ class _OnboardingState extends State<Onboarding> {
     }
   }
 
-  /// The stores reject sign-in buttons that cannot work yet, so a release without a server goes past them.
-  bool get _asksLogin => !kReleaseMode || Scope.read(context).cloud.available;
+  /// Nobody is asked twice: the session may still be there from an earlier install.
+  bool get _asksLogin {
+    final cloud = Scope.read(context).cloud;
+    return cloud.canSignIn && !cloud.signedIn;
+  }
 
   @override
   Widget build(BuildContext context) {

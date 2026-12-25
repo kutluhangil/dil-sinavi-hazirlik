@@ -10,6 +10,7 @@ import '../data/words.dart';
 import '../logic/rules.dart';
 import 'config.dart';
 import 'services.dart';
+import 'social.dart';
 
 /// Keeps the session in the Keychain / Keystore instead of plain preferences.
 class _SecureSession extends LocalStorage {
@@ -49,7 +50,7 @@ class SupabaseCloud extends Cloud {
       final s = await Supabase.initialize(
         url: Config.supabaseUrl,
         publishableKey: Config.supabaseKey,
-        authOptions: const FlutterAuthClientOptions(localStorage: _SecureSession(), detectSessionInUri: true),
+        authOptions: const FlutterAuthClientOptions(localStorage: _SecureSession(), detectSessionInUri: false),
         debug: false,
       );
       return SupabaseCloud._(s.client);
@@ -68,7 +69,7 @@ class SupabaseCloud extends Cloud {
     super.dispose();
   }
 
-  SupabaseClient get _c => _client ?? (throw const AppError('Hesap özelliği şu an kapalı.'));
+  SupabaseClient get _c => _client ?? (throw const AppError('Hesap özelliği şu an kapalı.', 'Accounts are switched off right now.'));
   User? get _user => _client?.auth.currentUser;
 
   @override
@@ -80,6 +81,26 @@ class SupabaseCloud extends Cloud {
   @override
   String? get email => _user?.email;
 
+  static bool get _isApple => defaultTargetPlatform == TargetPlatform.iOS;
+
+  @override
+  SocialProvider? get provider {
+    final name = _user?.appMetadata['provider'];
+    return SocialProvider.values.where((p) => p.name == name).firstOrNull;
+  }
+
+  @override
+  List<SocialProvider> get providers => [
+        if (available && _isApple) SocialProvider.apple,
+        if (available && Config.googleWebClientId.isNotEmpty && (!_isApple || Config.googleIosClientId.isNotEmpty)) SocialProvider.google,
+      ];
+  @override
+  bool get hasEmailCode => available && Config.emailCode;
+  @override
+  bool get hasLeague => available && Config.league;
+  @override
+  bool get hasAi => available && Config.ai;
+
   /// Turns every failure into one sentence the user can act on. Nothing personal is logged.
   Future<T> _guard<T>(Future<T> Function() body) async {
     try {
@@ -87,19 +108,20 @@ class SupabaseCloud extends Cloud {
     } on AppError {
       rethrow;
     } on AuthException catch (e) {
-      throw AppError(switch (e.code) {
-        'otp_expired' => 'Kod yanlış veya süresi dolmuş. Yeni kod iste.',
-        'over_email_send_rate_limit' || 'over_request_rate_limit' => 'Çok fazla deneme oldu. Biraz bekleyip tekrar dene.',
-        'validation_failed' || 'email_address_invalid' => 'E-posta adresini kontrol et.',
-        _ => 'Giriş yapılamadı. Biraz sonra tekrar dene.',
-      });
+      final (tr, en) = switch (e.code) {
+        'otp_expired' => ('Kod yanlış veya süresi dolmuş. Yeni kod iste.', 'The code is wrong or has expired. Ask for a new one.'),
+        'over_email_send_rate_limit' || 'over_request_rate_limit' => ('Çok fazla deneme oldu. Biraz bekleyip tekrar dene.', 'Too many tries. Wait a little and try again.'),
+        'validation_failed' || 'email_address_invalid' => ('E-posta adresini kontrol et.', 'Check the e-mail address.'),
+        _ => ('Giriş yapılamadı. Biraz sonra tekrar dene.', 'Sign-in failed. Try again in a little while.'),
+      };
+      throw AppError(tr, en);
     } on SocketException {
-      throw const AppError('İnternet bağlantısı yok.');
+      throw const AppError('İnternet bağlantısı yok.', 'No internet connection.');
     } on TimeoutException {
-      throw const AppError('Bağlantı çok yavaş. Biraz sonra tekrar dene.');
+      throw const AppError('Bağlantı çok yavaş. Biraz sonra tekrar dene.', 'The connection is very slow. Try again in a little while.');
     } catch (e) {
       debugPrint('cloud call failed: ${e.runtimeType}');
-      throw const AppError('Sunucuya ulaşılamadı. Biraz sonra tekrar dene.');
+      throw const AppError('Sunucuya ulaşılamadı. Biraz sonra tekrar dene.', 'The server could not be reached. Try again in a little while.');
     }
   }
 
@@ -109,17 +131,19 @@ class SupabaseCloud extends Cloud {
   @override
   Future<void> verify(String email, String code) => _guard(() => _c.auth.verifyOTP(email: email.trim(), token: code.trim(), type: OtpType.email));
 
-  static const _redirect = 'app.dilsinavihazirlik://login-callback';
-
   @override
-  Future<void> signInWith(SocialProvider provider) => _guard(() async {
-        final ok = await _c.auth.signInWithOAuth(
-          provider == SocialProvider.apple ? OAuthProvider.apple : OAuthProvider.google,
-          redirectTo: _redirect,
-          authScreenLaunchMode: LaunchMode.externalApplication,
-        );
-        if (!ok) throw const AppError('Giriş penceresi açılamadı. Tekrar dene.');
-      });
+  Future<bool> signInWith(SocialProvider provider) async {
+    // The user may take their time in the sheet, so only the server call is timed.
+    final proof = await (provider == SocialProvider.apple ? SocialSheets.apple() : SocialSheets.google());
+    if (proof == null) return false;
+    await _guard(() => _c.auth.signInWithIdToken(
+          provider: provider == SocialProvider.apple ? OAuthProvider.apple : OAuthProvider.google,
+          idToken: proof.idToken,
+          accessToken: proof.accessToken,
+          nonce: proof.nonce,
+        ));
+    return true;
+  }
 
   @override
   Future<String?> ensureUserId() => _guard(() async {
@@ -128,15 +152,26 @@ class SupabaseCloud extends Cloud {
       });
 
   @override
-  Future<void> signOut() => _guard(() => _c.auth.signOut(scope: SignOutScope.local));
+  Future<void> signOut() async {
+    await _guard(() => _c.auth.signOut(scope: SignOutScope.local));
+    await SocialSheets.forgetGoogle();
+  }
 
   @override
-  Future<void> deleteAccount() => _guard(() async {
-        await _c.rpc<void>('delete_account');
-        try {
-          await _c.auth.signOut(scope: SignOutScope.local);
-        } catch (_) {} // The session is already invalid on the server.
-      });
+  Future<bool> deleteAccount() async {
+    // Apple gives a code only for a fresh confirmation; with it the server takes back the permission.
+    String? code;
+    if (_isApple && (_user?.identities ?? const []).any((i) => i.provider == SocialProvider.apple.name)) {
+      code = await SocialSheets.appleCode();
+      if (code == null) return false;
+    }
+    await _guard(() => _c.functions.invoke('delete-account', body: {'apple_code': ?code}));
+    await SocialSheets.forgetGoogle(revoke: true);
+    try {
+      await _c.auth.signOut(scope: SignOutScope.local);
+    } catch (_) {} // The session is already invalid on the server.
+    return true;
+  }
 
   // ---------- Sync ----------
   static const _batch = 200;

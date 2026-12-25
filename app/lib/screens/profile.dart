@@ -594,6 +594,7 @@ class SettingsPage extends StatelessWidget {
         : wallpaperThemes[s.wallpaperIndex % wallpaperThemes.length].name(en);
     final currentIcon = appIconById(s.appIcon);
     return SubPage(title: L.t(context, 'Ayarlar', 'Settings'), children: [
+      if (s.cloud.canSignIn) const AccountCard(),
       // Personalization: App Icon, Home Screen Widget, Wallpaper & 3D Spatial Depth
       Frost(
         child: Column(children: [
@@ -662,16 +663,17 @@ class SettingsPage extends StatelessWidget {
             subtitle: L.t(context, 'Bulanıklığı ve geçiş efektlerini kapatır. Eski telefonlarda daha akıcıdır.', 'Turns off live blur and motion effects for maximum smoothness.'),
             value: s.simple,
             onChanged: s.setSimple,
-            last: !s.cloud.available,
+            last: !s.cloud.hasLeague && !s.cloud.hasAi,
           ),
-          if (s.cloud.available)
+          if (s.cloud.hasLeague)
             SwitchRow(
               title: L.t(context, 'Lige katıl', 'Join League'),
               subtitle: L.t(context, 'Kapalıyken adın hiçbir sıralamada görünmez.', 'When off, your nickname stays hidden from leaderboards.'),
               value: s.inLeague,
               onChanged: s.setInLeague,
+              last: !s.cloud.hasAi,
             ),
-          if (s.cloud.available)
+          if (s.cloud.hasAi)
             SwitchRow(
               title: L.t(context, 'Yapay zekâ açıklaması', 'AI Explanations'),
               subtitle: L.t(context, 'İstediğin kelimede kısa sınav ipucu üretir. Günlük sınır uygulanır.', 'Generates concise exam tips on demand with a daily limit.'),

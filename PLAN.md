@@ -48,7 +48,7 @@ Alt menü: Bugün, Kartlar, Özet, Profil. Lig, sunucu fazında eklenir. Aşağ�
 |---|---|---|
 | Karşılama | Sınav seçimi, sınav tarihi, günlük hedef; hemen ilk kart | Tarih yoksa "Henüz belli değil" |
 | Giriş (S) | E-posta kodu; hesap hep isteğe bağlı | Kod gelmedi, yanlış kod, çok deneme |
-| Bugün | Hedef halkası, sınava kalan gün, günün kelimesi, zayıf kelimeler | İlk gün: tek büyük "Başla" kartı |
+| Bugün | Altın varaklı nilüfer (günün kelimeleriyle açılır, dolunca bir kez konfeti), sınava kalan gün, günün kelimesi, zayıf kelimeler | İlk gün: tek büyük "Başla" kartı |
 | Kart | Kaydırma, çevirme, ses, kombo, ilerleme | Tekrar bitti: "Bugünlük tamam", istersen yeni kelime |
 | Hızlı kontrol | Üç seçenek, anında geri bildirim | Yanlışta doğru yanıt ve örnek cümle |
 | Tur sonu | XP, bilinen, en iyi kombo, seri | Çevrimdışı: "XP bağlanınca eklenecek" |

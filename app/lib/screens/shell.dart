@@ -63,7 +63,7 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final s = Scope.of(context);
-    final hasLeague = s.cloud.available;
+    final hasLeague = s.cloud.hasLeague;
     final tabs = [
       (_todayId, CupertinoIcons.house_fill, L.t(context, 'Bugün', 'Today')),
       (_cardsId, CupertinoIcons.rectangle_fill_on_rectangle_fill, L.t(context, 'Kartlar', 'Cards')),

@@ -1,34 +1,57 @@
 # Gizlilik politikası
-Taslak. Yayından önce bir hukukçu incelemeli.
-Son güncelleme: [yayından önce eklenecek: tarih]
+Son güncelleme: 25 Aralık 2026
 ## Kısaca
-Uygulama hesap açmadan kullanılır. Hesap açmazsan ilerlemen yalnız telefonunda kalır. Reklam, reklam kimliği ve kullanım izleme aracı yoktur. Verilerini satmayız.
+Uygulama hesap açmadan kullanılır. Hesap açmazsan ilerlemen yalnız telefonunda kalır. Apple veya Google ile giriş yaparsan ilerlemen yedeklenir. Reklam, reklam kimliği ve kullanım izleme aracı yoktur. Verilerini satmayız.
+## Kim sorumlu
+Uygulamayı ve sitesini Kutluhan Gül yayımlar. 6698 sayılı Kişisel Verilerin Korunması Kanunu'na (KVKK) göre veri sorumlusu odur. Ona destek@kutluhangil.dev adresinden ulaşabilirsin.
 ## Telefonunda tutulanlar
-- Seçtiğin sınav, sınav tarihi, günlük hedef ve ayarların
+- İstersen yazdığın adın, hedef notun, simgen, profil fotoğrafın ve arka plan fotoğrafın
+- Seçtiğin sınav, sınav tarihi, günlük hedef, seviye testi sonucun ve ayarların
 - Hangi kelimeyi bildiğin, tekrar zamanları, puanların, serin ve favorilerin
-Bu bilgiler hesap açmadığın sürece bize gelmez.
-## Hesap açarsan sunucuda tutulanlar
-- E-posta adresin: giriş kodu göndermek ve hesabını tanımak için
-- Yukarıdaki ilerleme bilgilerin: yedeklemek ve başka cihazda sürdürmek için
-- Rastgele üretilmiş takma adın ve haftalık puanın: ligde göstermek için. Lige katılmayı Ayarlar bölümünden kapatabilirsin.
-- Bildirdiğin kelime hataları
-## Premium alırsan
-Ödemeyi Apple veya Google alır; kart bilgini görmeyiz. Aboneliğin etkin olup olmadığını öğrenmek için RevenueCat kullanırız. Ona rastgele bir kullanıcı numarası ve satın alma kaydı gider. Hesap açmadan alırsan bu numara isimsizdir.
-## Kimlerle paylaşılır
-- Supabase: hesap ve ilerleme bilgilerini Almanya'daki (Frankfurt) sunucuda barındırır
-- RevenueCat: abonelik durumunu izler (ABD)
-- [yayından önce eklenecek: e-posta gönderim hizmeti]: giriş kodunu iletir
-Bunların dışında kimseyle paylaşmayız. Yasal zorunluluk doğarsa yalnız istenen kadarını veririz.
+Giriş yapmadığın sürece bu bilgilere erişemeyiz. Telefonunun kendi yedeklemesi açıksa Apple veya Google hesabındaki yedeğine girebilirler.
+## Giriş yaparsan sunucuda tutulanlar
+- Apple veya Google'ın bize verdiği e-posta adresin ve hesap numaran: hesabını tanımak için. Google ayrıca adını ve profil resminin adresini iletebilir; bunları uygulamada kullanmayız. Apple'dan adını istemeyiz; Apple'da E-postamı Gizle'yi seçersen gerçek adresini görmeyiz.
+- Seçtiğin sınav, sınav tarihi, günlük hedef, tekrar geçmişin, puanların, serin ve favorilerin: yedeklemek ve başka cihazda sürdürmek için
+- Bildirdiğin kelime hataları: düzeltmek için
+- Giriş zamanı ve IP adresi gibi oturum kayıtları: hesabını korumak için
+Adın, notun ve fotoğrafların sunucuya gitmez.
+## Kimlere gider
+- Supabase: hesap ve ilerleme bilgilerini Almanya'daki (Frankfurt) sunucuda bizim adımıza barındırır.
+- Apple veya Google: giriş yaparken kimliğini doğrular ve bu uygulamaya giriş yaptığını bilir.
+Bunların dışında kimseyle paylaşmayız. Kanun zorunlu kılarsa yalnız istenen kadarını veririz.
 ## Ne kadar saklanır
-Hesabın açık olduğu sürece. Hesabını silince sunucudaki kayıtların hemen silinir, yedeklerdeki kopyalar yedekleme süresi dolunca kaybolur. Apple, Google ve RevenueCat satın alma kayıtlarını kendi yasal süreleri boyunca tutar.
-## Hakların
-- Verilerini indirme: Profil, Hesap, Verilerimi indir
-- Hesabını silme: Profil, Hesap, Hesabımı sil
-- Bilgi isteme, düzeltme ve itiraz: destek adresine yaz
-KVKK kapsamındaki haklarının tamamı Aydınlatma metninde yazılıdır.
+Hesabın açık olduğu sürece. Hesabını silince sunucudaki kayıtların hemen silinir; barındırma hizmetinin yedeklerindeki kopyalar yedekleme süresi dolunca kaybolur.
+## Kontrol sende
+- Çıkış yap: Profil, Ayarlar, Çıkış yap. İlerlemen önce yedeklenir, sonra telefondan kalkar.
+- Hesabını sil: Profil, Ayarlar, Hesabımı sil. Sunucudaki ve telefondaki kayıtların silinir. Apple ile giriş yaptıysan Apple'daki iznin de geri alınır.
+- Verilerini indir: Profil, Hesap, Verilerimi indir. Yedek dosyasını nereye kaydedeceğini sen seçersin; içinde fotoğrafların yoktur.
+- Giriş yapmadıysan: Profil, Hesap bölümünden yedek al, geri yükle veya verilerini sil.
 ## Bildirimler
-Yalnız sen açarsan gelir ve telefonunda planlanır. Bildirim için sunucuya bilgi gitmez.
+Yalnız sen açarsan gelir ve telefonunda planlanır.
+## Kelimelerin sesi
+Telefonunun kendi okuma özelliği kullanılır. Ses kaydı alınmaz.
+## Hareket algılayıcısı
+Telefonu eğdiğinde veya salladığında arka plan ve kelimeler hareket eder. Bunun için algılayıcı yalnız ilgili ekran açıkken okunur; hiçbir hareket kaydedilmez, telefondan çıkmaz.
+## Bize e-posta yazarsan
+- Ne işlenir: e-posta adresin, adın ve yazdıkların.
+- Neden: yalnız sana yanıt vermek ve bildirdiğin sorunu çözmek için.
+- Hukuki sebep: başvurunu yanıtlamaktaki meşru menfaatimiz (KVKK madde 5/2-f). Veriler, gönderdiğin e-postayla elektronik yoldan alınır.
+- Kimlere gider: e-posta, Cloudflare üzerinden iletilir ve Microsoft'un e-posta hizmetinde saklanır. Bu şirketlerin sunucuları yurt dışında olabilir. Başka kimseyle paylaşılmaz, satılmaz.
+- Ne kadar kalır: yazışma bittikten sonra en çok bir yıl. Daha önce silinmesini isteyebilirsin.
+Sağlık bilgisi veya kimlik numarası gibi bilgileri yazma; bunlara ihtiyacımız yok.
+## Web sitesi
+Sitede çerez, reklam ve ziyaretçi ölçümü yoktur; ziyaret kaydı tutmayız. Site Cloudflare üzerinden yayınlanır; sayfayı sana ulaştırmak ve saldırılardan korumak için IP adresin gibi bağlantı bilgilerini Cloudflare işler.
+## Uygulama mağazası
+Uygulamayı indirdiğin mağaza kendi gizlilik politikasına uyar. Telefonunda geliştiricilerle paylaşmayı açtıysan, mağaza bize kimliğini göstermeyen çökme ve kullanım istatistikleri sunabilir.
 ## Çocuklar
-Uygulama 13 yaşından küçüklere yönelik değildir ve bilerek onlardan veri toplamayız.
-## İletişim
-[yayından önce eklenecek: destek e-postası]
+Uygulama 18 yaş ve üstü için hazırlanmıştır; bilerek çocuklardan veri toplamayız.
+## Hakların
+KVKK madde 11'e göre şunları isteyebilirsin:
+- Verinin işlenip işlenmediğini, işlendiyse amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek
+- Yurt içinde veya yurt dışında kimlere aktarıldığını bilmek
+- Yanlış veya eksikse düzeltilmesini, koşulları varsa silinmesini ve bunun aktarılan kişilere bildirilmesini istemek
+- Yalnız otomatik sistemlerle yapılan bir analizin aleyhine sonuç doğurmasına itiraz etmek
+- Kanuna aykırı işleme yüzünden zarara uğrarsan zararının giderilmesini istemek
+Başvurunu destek@kutluhangil.dev adresine yaz; en geç 30 gün içinde ücretsiz yanıtlarız. Yanıtımız yetersiz kalırsa Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin.
+## Değişiklikler
+Bu metin değişirse yeni tarihiyle uygulamada ve sitede yayımlanır.

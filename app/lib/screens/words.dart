@@ -234,25 +234,25 @@ class _WordPageState extends State<WordPage> {
         child: Column(children: [
           ListRow(title: L.t(context, 'Örneği dinle', 'Hear the example'), leading: const IconTile(CupertinoIcons.speaker_2_fill, Ice.button), chevron: false, onTap: () => s.speech.say(w.en)),
           ListRow(
-            title: 'Listeye ekle',
+            title: L.t(context, 'Listeye ekle', 'Add to a list'),
             leading: const IconTile(CupertinoIcons.folder_fill, Color(0xFF2E7D6B)),
-            value: listCount == 0 ? null : '$listCount liste',
+            value: listCount == 0 ? null : L.t(context, '$listCount liste', '$listCount lists'),
             onTap: () => pickListsSheet(context, id),
           ),
           ListRow(
             last: !s.cloud.available,
-            title: 'Sonraki tekrar',
+            title: L.t(context, 'Sonraki tekrar', 'Next review'),
             leading: const IconTile(CupertinoIcons.arrow_2_circlepath, Color(0xFFC96A00)),
             value: days == null ? L.t(context, 'Yeni kelime', 'New word') : days <= 0 ? L.t(context, 'Bugün', 'Today') : days == 1 ? L.t(context, 'Yarın', 'Tomorrow') : L.t(context, '$days gün sonra', 'In $days days'),
           ),
-          if (s.cloud.available)
+          if (s.cloud.hasAi)
             ListRow(
               title: L.t(context, 'Yapay zekâ açıklaması', 'AI explanation'),
               subtitle: _aiBusy ? L.t(context, 'Hazırlanıyor…', 'Preparing…') : aiNote != null ? L.t(context, 'Yukarıda gösteriliyor', 'Shown above') : L.t(context, 'Bağlam ve yakın anlam farkı', 'Context and close meanings'),
               leading: const IconTile(CupertinoIcons.sparkles, Color(0xFF6B4FC6)),
               onTap: _aiBusy || aiNote != null ? null : () => _explain(context, s, w),
             ),
-          if (s.cloud.available) ListRow(title: 'Hata bildir', leading: const IconTile(CupertinoIcons.flag_fill, Color(0xFF5B6B80)), last: true, onTap: () => _report(context, s, w)),
+          if (s.cloud.available) ListRow(title: L.t(context, 'Hata bildir', 'Report a mistake'), leading: const IconTile(CupertinoIcons.flag_fill, Color(0xFF5B6B80)), last: true, onTap: () => _report(context, s, w)),
         ]),
       ),
     ]);

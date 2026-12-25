@@ -6,6 +6,7 @@ import 'package:dilsinavihazirlik/data/db.dart';
 import 'package:dilsinavihazirlik/data/words.dart';
 import 'package:dilsinavihazirlik/logic/store.dart';
 import 'package:dilsinavihazirlik/services/services.dart';
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 
 class FakeSpeech implements Speech {
   final said = <String>[];
@@ -103,12 +104,30 @@ class FakeCloud extends Cloud {
 
   SocialProvider? lastSocial;
 
+  /// The user closes the sheet of Apple or Google.
+  bool closesSheet = false;
   @override
-  Future<void> signInWith(SocialProvider provider) async {
+  SocialProvider? provider;
+  @override
+  List<SocialProvider> get providers => [
+        if (available && defaultTargetPlatform == TargetPlatform.iOS) SocialProvider.apple,
+        if (available) SocialProvider.google,
+      ];
+  @override
+  bool get hasEmailCode => available;
+  @override
+  bool get hasLeague => available;
+  @override
+  bool get hasAi => available;
+
+  @override
+  Future<bool> signInWith(SocialProvider provider) async {
     _check();
-    lastSocial = provider;
+    if (closesSheet) return false;
+    lastSocial = this.provider = provider;
     email = '${provider.name}@example.com';
     notifyListeners();
+    return true;
   }
 
   @override
@@ -129,10 +148,12 @@ class FakeCloud extends Cloud {
   @override
   Future<void> signOut() async => email = null;
   @override
-  Future<void> deleteAccount() async {
+  Future<bool> deleteAccount() async {
     _check();
+    if (closesSheet) return false;
     deleted = true;
     email = null;
+    return true;
   }
 
   @override

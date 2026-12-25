@@ -134,7 +134,7 @@ class Store extends ChangeNotifier {
   late Map<int, DayRow> days;
   late List<WordListRow> customLists;
   final Map<int, String> _aiNotes = {};
-  String? syncError;
+  AppError? syncError;
   bool syncing = false;
 
   // Learning steps are empty on purpose: an unknown word comes back tomorrow, not in ten minutes.
@@ -754,7 +754,7 @@ class Store extends ChangeNotifier {
       book.addDeck(deck, words);
       notifyListeners();
     } on AppError catch (e) {
-      syncError = e.message;
+      syncError = e;
       notifyListeners();
     }
   }
@@ -769,12 +769,12 @@ class Store extends ChangeNotifier {
     if (!cloud.signedIn || syncing) return false;
     syncing = true;
     try {
-      await cloud.sync(db, (exam: exam, examDate: examDate, goal: goal, inLeague: inLeague, aiConsent: aiConsent), now: now());
+      await cloud.sync(db, (exam: exam, examDate: examDate, goal: goal, inLeague: inLeague && cloud.hasLeague, aiConsent: aiConsent && cloud.hasAi), now: now());
       _load();
       syncError = null;
       return true;
     } on AppError catch (e) {
-      syncError = e.message;
+      syncError = e;
       return false;
     } finally {
       syncing = false;
@@ -784,14 +784,19 @@ class Store extends ChangeNotifier {
 
   /// Progress is safe on the server before it leaves this phone.
   Future<void> signOut() async {
-    if (!await syncNow()) throw const AppError('İlerlemen henüz yedeklenmedi. İnternete bağlanıp tekrar dene.');
+    while (syncing) {
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    }
+    if (!await syncNow()) throw const AppError('İlerlemen henüz yedeklenmedi. İnternete bağlanıp tekrar dene.', 'Your progress is not backed up yet. Connect to the internet and try again.');
     await cloud.signOut();
     _erase();
   }
 
-  Future<void> deleteAccount() async {
-    if (cloud.userId != null) await cloud.deleteAccount();
+  /// False when the user changed their mind on the way.
+  Future<bool> deleteAccount() async {
+    if (cloud.userId != null && !await cloud.deleteAccount()) return false;
     _erase();
+    return true;
   }
 
   void _erase() {

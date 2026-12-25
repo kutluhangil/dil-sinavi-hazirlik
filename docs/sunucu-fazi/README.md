@@ -1,24 +1,24 @@
 # Sunucu fazı
 
-**Bekliyor.** 23 Aralık 2026 kararı: Supabase şimdilik bağlanmıyor.
+**Hesaplar hazırlanıyor** (25 Aralık 2026 kararı): iPhone'da Apple ve Google, Android'de Google ile giriş; Ayarlar'da çıkış ve hesap silme. Kod hazır, anahtarsız derlemede kapalı. Lig, yapay zekâ açıklaması, e-posta kodu ve Premium ayrı anahtarlarla kapalı kalır.
 
-Bu klasördeki yasal metinler ve gizlilik bildirimi, hesap ve Premium açıldığında `app/assets/legal/` ile `app/ios/Runner/PrivacyInfo.xcprivacy` yerine geçecek taslaklardır.
+Bu klasördeki `gizlilik.md`, `kosullar.md`, `destek.md` ve `PrivacyInfo.xcprivacy`, hesaplar açıldığı sürümde `app/assets/legal/` ve `app/ios/Runner/` içindekilerin yerine geçer. Yalnız hesapları anlatırlar; lig veya Premium açılırsa önce eklenmeleri gerekir.
 
-## Supabase'deki durum
+## Hesapları açma sırası
 
-`dil-sinavi-hazirlik` projesi (Frankfurt, ücretsiz plan) karar öncesinde açıldı ve yalnız `0001_init.sql` uygulandı. İçinde veri yok, uygulama ona bağlı değil. Kullanılmayacaksa Supabase panelinden durdurulabilir veya silinebilir.
+1. **Supabase projesi** (Frankfurt). Eski `dil-sinavi-hazirlik` projesi bağlı hesaplarda görünmüyor; yenisi gerekiyor.
+2. `supabase/migrations/` sırayla, sonra `supabase/seed.sql`. Security ve Performance Advisor uyarılarına bak. `SECURITY DEFINER` uyarısı `league_table`, `submit_reviews`, `my_days`, `roll_nickname`, `delete_account`, `my_friend_code`, `roll_friend_code`, `add_friend`, `remove_friend`, `friends_table`, `consume_ai_quota`, `save_word_ai_note` için bilinçlidir.
+3. **Apple:** App ID `app.dilsinavihazirlik` için Sign in with Apple açık olmalı (`Runner.entitlements` içinde; Xcode otomatik imzada kendisi açar). Supabase, Auth, Providers, Apple: Client IDs = `app.dilsinavihazirlik`. Yerel pencere kullanıldığı için Services ID ve gizli anahtar gerekmez.
+4. **Apple izninin geri alınması:** Apple Developer, Keys altında "Sign in with Apple" anahtarı oluştur. Supabase, Edge Functions, Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_CLIENT_ID` (`app.dilsinavihazirlik`), `APPLE_PRIVATE_KEY` (.p8 dosyasının içi). Sonra `delete-account` işlevini kur. Apple, hesap silinince iznin de geri alınmasını ister.
+5. **Google:** Google Cloud, Google Auth Platform'da üç istemci: Web, iOS (`app.dilsinavihazirlik`), Android (`app.dilsinavihazirlik` ve imza SHA-1'leri: yükleme anahtarı, Play imza anahtarı, deneme anahtarı). Onay ekranını yayına al, yalnız `email` ve `profile`. Supabase, Auth, Providers, Google: Client IDs = önce Web, sonra iOS.
+6. `app/config/release.json` (hepsi herkese açık değerlerdir): `SUPABASE_URL`, `SUPABASE_KEY` (`sb_publishable_...`), `GOOGLE_WEB_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID`. iOS için Google'ın ters istemci kimliğini `Info.plist` içine `CFBundleURLTypes` olarak ekle. Derleme: `--dart-define-from-file=config/release.json`.
+7. **KVKK madde 9:** Almanya'ya aktarımın dayanağı (standart sözleşme ve Kurum bildirimi gibi) `aydinlatma.md` içine yazılmadan hesaplar yayına çıkmaz. Bu adım hukukçu ister.
+8. Yasal metinleri ve gizlilik bildirimini değiştir, `web/build.py` içindeki `PAGES` listesine `aydinlatma` ekle, siteyi yayınla, App Store gizlilik yanıtlarını güncelle: E-posta, Kullanıcı kimliği, Oyun içeriği (ilerleme); hepsi kimliğe bağlı, yalnız uygulama işlevi, izleme yok.
+9. Gerçek telefonda dene: giriş, pencereyi kapatma, çıkış, yeniden giriş, silme. Silmeden sonra iPhone'da Ayarlar, Apple Hesabı, Apple ile Giriş listesinde uygulama görünmemeli.
 
-## Sıra gelince
+## Sonra açılabilecekler
 
-1. `0002_sync_league_account.sql` ve `0003_friends_ai.sql` dosyalarını çalıştır (ya da `supabase/scripts/deploy.sh` betiğini kullan).
-2. `supabase/seed.sql` ve depoda olmayan `content/premium/seed.sql` dosyalarını yükle. Onaysız kelimeler taslak kalır ve görünmez.
-3. Authentication: anonim girişi aç, e-posta şablonuna `{{ .Token }}` koy, kendi SMTP hizmetini bağla, CAPTCHA ve hız sınırlarını aç. OAuth sağlayıcıları:
-   - Redirect URL: `app.dilsinavihazirlik://login-callback`
-   - **Apple** (iOS): Apple Developer'da Sign in with Apple etkinleştir, Bundle ID `app.dilsinavihazirlik` ve Services ID bilgilerini Supabase Auth -> Providers -> Apple altına gir.
-   - **Google** (iOS + Android): Google Cloud Console'da OAuth Client ID (Web + iOS + Android SHA-1) oluşturup Supabase Auth -> Providers -> Google altına gir.
-4. Edge Function'ları kur: `revenuecat-webhook` (JWT kapalı, en az 32 karakterlik `REVENUECAT_WEBHOOK_SECRET`) ve `ai-explain` (`AI_API_URL`, `AI_API_KEY`, `AI_MODEL` sırlarıyla).
-5. RevenueCat'te `premium` hakkını, aylık ve yıllık ürünleri tanımla.
-6. Security ve Performance Advisor uyarılarını incele. `SECURITY DEFINER` uyarısı `league_table`, `submit_reviews`, `my_days`, `roll_nickname`, `delete_account`, `my_friend_code`, `roll_friend_code`, `add_friend`, `remove_friend`, `friends_table`, `consume_ai_quota`, `save_word_ai_note` için bilinçlidir.
-7. Yük testi: `SUPABASE_URL=... SUPABASE_KEY=... TEST_JWT=... k6 run supabase/tests/load.k6.js` (hedef p95 < 100 ms).
-8. Uygulamayı anahtarlarla derle: `--dart-define=SUPABASE_URL=... --dart-define=SUPABASE_KEY=sb_publishable_... --dart-define=RC_IOS_KEY=... --dart-define=RC_ANDROID_KEY=...`. Lig, Arkadaşlar, Hesap, Yapay zekâ açıklaması ve Premium kendiliğinden görünür.
-9. Yasal metinleri, gizlilik bildirimini ve mağaza veri beyanlarını değiştir.
+- **Lig ve arkadaşlar:** `LEAGUE=true`. **Yapay zekâ açıklaması:** `AI=true`, `ai-explain` işlevi ve `AI_API_URL`, `AI_API_KEY`, `AI_MODEL` sırları.
+- **E-posta kodu:** `EMAIL_CODE=true`; e-posta şablonunda `{{ .Token }}`, kendi SMTP hizmeti, CAPTCHA ve hız sınırları.
+- **Premium:** `RC_IOS_KEY`, `RC_ANDROID_KEY`; `revenuecat-webhook` işlevi (JWT kapalı, en az 32 karakterlik `REVENUECAT_WEBHOOK_SECRET`), RevenueCat'te `premium` hakkı, anonim giriş, `content/premium/seed.sql`.
+- Yük testi: `SUPABASE_URL=... SUPABASE_KEY=... TEST_JWT=... k6 run supabase/tests/load.k6.js` (hedef p95 < 100 ms).

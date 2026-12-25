@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons, CupertinoTextField;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -8,7 +10,6 @@ import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'exam.dart';
-import 'legal.dart';
 import 'login.dart';
 import 'open.dart';
 import 'words.dart';
@@ -47,9 +48,9 @@ class _SignInPageState extends State<SignInPage> {
   }
 
   Future<void> _send() async {
-    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$').hasMatch(_email.text.trim())) return setState(() => _error = 'E-posta adresini kontrol et.');
+    if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$').hasMatch(_email.text.trim())) return setState(() => _error = L.read(context, 'E-posta adresini kontrol et.', 'Check the e-mail address.'));
     final wait = _next.difference(DateTime.now()).inSeconds;
-    if (wait > 0) return setState(() => _error = 'Yeni kod için $wait saniye bekle.');
+    if (wait > 0) return setState(() => _error = L.read(context, 'Yeni kod için $wait saniye bekle.', 'Wait $wait seconds for a new code.'));
     await _run(() async {
       await Scope.read(context).cloud.sendCode(_email.text);
       _sent = true;
@@ -60,13 +61,6 @@ class _SignInPageState extends State<SignInPage> {
   Future<void> _verify() => _run(() async {
         final s = Scope.read(context), nav = Navigator.of(context);
         await s.cloud.verify(_email.text, _code.text);
-        await s.syncNow();
-        if (mounted) nav.pop();
-      });
-
-  Future<void> _social(SocialProvider provider) => _run(() async {
-        final s = Scope.read(context), nav = Navigator.of(context);
-        await s.cloud.signInWith(provider);
         await s.syncNow();
         if (mounted) nav.pop();
       });
@@ -94,36 +88,149 @@ class _SignInPageState extends State<SignInPage> {
 
   @override
   Widget build(BuildContext context) {
-    final ice = Ice.of(context);
-    return SubPage(title: _sent ? 'Kodu yaz' : 'Giriş yap', footer: PrimaryButton(_sent ? 'Onayla' : 'Kod Gönder', busy: _busy, onTap: _sent ? _verify : _send), children: [
-      if (!_sent) ...[
-        if (isApple) SocialSignInButton.apple(busy: _busy, onTap: _busy ? null : () => _social(SocialProvider.apple)),
-        SocialSignInButton.google(busy: _busy, onTap: _busy ? null : () => _social(SocialProvider.google)),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Row(spacing: 10, children: [
-            Expanded(child: Container(height: .5, color: ice.line)),
-            Text('veya e-posta ile', style: T.note.on(ice.ink2)),
-            Expanded(child: Container(height: .5, color: ice.line)),
-          ]),
-        ),
-      ],
-      Text(
-          _sent
-              ? '${_email.text.trim()} adresine bir kod gönderdik. Birkaç dakika sürebilir, istenmeyen klasörüne de bak.'
-              : 'E-postana tek kullanımlık bir kod göndeririz. Parola yok. İlerlemen yedeklenir, ligde yarışabilirsin.',
-          style: T.body.on(ice.ink2)),
-      _sent ? _field(_code, 'Kod', code: true) : _field(_email, 'E-posta adresin'),
-      if (_error != null) Semantics(liveRegion: true, child: Text(_error!, style: T.sub.on(ice.no))),
-      if (_sent)
-        LinkButton('Yeni kod gönder', onTap: _busy ? null : _send)
-      else
-        Wrap(children: [
-          Text('Devam etmeden önce okuyabilirsin: ', style: T.note.on(ice.ink2)),
-          LinkButton('Aydınlatma metni', onTap: () => push(context, const LegalPage(LegalDoc.aydinlatma))),
-        ]),
-    ]);
+    final ice = Ice.of(context), cloud = Scope.of(context).cloud;
+    return SubPage(
+        title: _sent ? L.t(context, 'Kodu yaz', 'Enter the code') : L.t(context, 'Giriş yap', 'Sign in'),
+        footer: cloud.hasEmailCode ? PrimaryButton(_sent ? L.t(context, 'Onayla', 'Confirm') : L.t(context, 'Kod Gönder', 'Send Code'), busy: _busy, onTap: _sent ? _verify : _send) : null,
+        children: [
+          Text(
+              _sent
+                  ? L.t(context, '${_email.text.trim()} adresine bir kod gönderdik. Birkaç dakika sürebilir, istenmeyen klasörüne de bak.', 'We sent a code to ${_email.text.trim()}. It can take a few minutes; check the spam folder too.')
+                  : L.t(context, 'İlerlemen yedeklenir, başka cihazda kaldığın yerden sürer. İstersen giriş yapmadan da kullanabilirsin.', 'Your progress is backed up and goes on where you left off on another device. You can also use the app without signing in.'),
+              style: T.body.on(ice.ink2)),
+          if (!_sent) SocialSignIn(onDone: () => Navigator.of(context).pop()),
+          if (cloud.hasEmailCode) ...[
+            if (!_sent && cloud.providers.isNotEmpty) const OrLine(),
+            _sent ? _field(_code, L.t(context, 'Kod', 'Code'), code: true) : _field(_email, L.t(context, 'E-posta adresin', 'Your e-mail address')),
+            if (_error != null) Semantics(liveRegion: true, child: Text(_error!, style: T.sub.on(ice.no))),
+          ],
+          if (_sent)
+            LinkButton(L.t(context, 'Yeni kod gönder', 'Send a new code'), onTap: _busy ? null : _send)
+          else
+            const LegalLinks(),
+        ]);
   }
+}
+
+/// How the user is signed in, with the ways out: sign out and delete.
+class AccountCard extends StatelessWidget {
+  const AccountCard({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final s = Scope.of(context), c = s.cloud;
+    if (!c.signedIn) {
+      return Frost(
+        child: ListRow(
+          leading: const IconTile(CupertinoIcons.person_crop_circle_fill, Color(0xFF4A5BC0)),
+          title: L.t(context, 'Giriş yap', 'Sign in'),
+          subtitle: L.t(context, 'İlerlemen yedeklenir, başka cihazda sürer.', 'Backs up your progress and carries it to other devices.'),
+          last: true,
+          onTap: () => push(context, const SignInPage()),
+        ),
+      );
+    }
+    return Frost(
+      child: Column(children: [
+        ListRow(
+          leading: const IconTile(CupertinoIcons.person_crop_circle_fill, Color(0xFF4A5BC0)),
+          title: switch (c.provider) {
+            SocialProvider.apple => L.t(context, 'Apple ile giriş yapıldı', 'Using Sign in with Apple'),
+            SocialProvider.google => L.t(context, 'Google ile giriş yapıldı', 'Signed in with Google'),
+            null => L.t(context, 'E-posta ile giriş yapıldı', 'Signed in with e-mail'),
+          },
+          subtitle: c.email,
+        ),
+        ListRow(
+          leading: const IconTile(CupertinoIcons.arrow_right_square, Color(0xFF5B6B80)),
+          title: L.t(context, 'Çıkış yap', 'Sign out'),
+          chevron: false,
+          onTap: () => signOutFlow(context),
+        ),
+        const DeleteRow(),
+      ]),
+    );
+  }
+}
+
+class DeleteRow extends StatelessWidget {
+  const DeleteRow({super.key});
+  @override
+  Widget build(BuildContext context) => ListRow(
+        leading: const IconTile(CupertinoIcons.trash_fill, Ice.danger),
+        title: Scope.of(context).cloud.userId != null ? L.t(context, 'Hesabımı sil', 'Delete my account') : L.t(context, 'Verilerimi sil', 'Delete my data'),
+        chevron: false,
+        last: true,
+        onTap: () => deleteFlow(context),
+      );
+}
+
+/// Runs [job] behind a closed curtain, then says [done] or what went wrong. A job that returns false was called off.
+Future<void> _behindCurtain(BuildContext context, Future<bool> Function() job, String done) async {
+  final nav = Navigator.of(context, rootNavigator: true), wait = L.read(context, 'Bekle…', 'Please wait…');
+  final curtain = PageRouteBuilder<void>(
+    opaque: false,
+    barrierColor: const Color(0x660B1524),
+    pageBuilder: (c, _, _) => PopScope(
+      canPop: false,
+      child: Center(child: Glass(radius: BorderRadius.circular(26), color: Ice.of(c).sheet, padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 20), child: Text(wait, style: T.headline.on(Ice.of(c).ink)))),
+    ),
+  );
+  unawaited(nav.push(curtain));
+  String? message;
+  try {
+    if (await job()) message = done;
+  } on AppError catch (e) {
+    if (context.mounted) message = L.error(context, e);
+  } finally {
+    if (curtain.isActive) nav.removeRoute(curtain);
+  }
+  if (message != null && context.mounted) await note(context, message);
+}
+
+Future<void> signOutFlow(BuildContext context) async {
+  final s = Scope.read(context), done = L.read(context, 'Çıkış yapıldı.', 'You are signed out.');
+  final sure = await sheet<bool>(
+    context,
+    title: L.read(context, 'Çıkış yapılsın mı?', 'Sign out?'),
+    child: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [
+      Text(
+          L.read(context, 'İlerlemen önce hesabına yedeklenir, sonra bu telefondan kalkar. Yeniden giriş yapınca geri gelir.',
+              'Your progress is first backed up to your account and then removed from this phone. It comes back when you sign in again.'),
+          style: T.body.on(Ice.of(c).ink2)),
+      const SizedBox(height: 8),
+      PrimaryButton(L.read(context, 'Çıkış Yap', 'Sign Out'), onTap: () => Navigator.of(c).pop(true)),
+      LinkButton(L.read(context, 'Vazgeç', 'Cancel'), onTap: () => Navigator.of(c).pop(false)),
+    ]),
+  );
+  if (!(sure ?? false) || !context.mounted) return;
+  await _behindCurtain(context, () async {
+    await s.signOut();
+    return true;
+  }, done);
+}
+
+Future<void> deleteFlow(BuildContext context) async {
+  final s = Scope.read(context), account = s.cloud.userId != null;
+  final sure = await sheet<bool>(
+    context,
+    title: account ? L.read(context, 'Hesabın silinsin mi?', 'Delete your account?') : L.read(context, 'Verilerin silinsin mi?', 'Delete your data?'),
+    child: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [
+      Text(
+          L.read(
+            context,
+            '${account ? 'Hesabın, e-posta adresin, ' : ''}tekrar geçmişin, serin, puanların, favorilerin ve fotoğrafların ${account ? 'sunucudan ve ' : ''}bu telefondan kalıcı olarak silinir. Geri alınamaz.'
+                '${s.shop.available ? '\n\nEtkin bir aboneliğin varsa onu ayrıca mağazadan iptal etmelisin.' : ''}',
+            '${account ? 'Your account, your email address, your' : 'Your'} review history, streak, points, favourites and photos are deleted ${account ? 'from the server and ' : ''}from this phone forever. This cannot be undone.'
+                '${s.shop.available ? '\n\nIf you have an active subscription, cancel it in the store as well.' : ''}',
+          ),
+          style: T.body.on(Ice.of(c).ink2)),
+      const SizedBox(height: 8),
+      PrimaryButton(L.read(context, 'Vazgeç', 'Cancel'), onTap: () => Navigator.of(c).pop(false)),
+      LinkButton(L.read(context, 'Kalıcı olarak sil', 'Delete forever'), danger: true, onTap: () => Navigator.of(c).pop(true)),
+    ]),
+  );
+  if (!(sure ?? false) || !context.mounted) return;
+  await _behindCurtain(context, s.deleteAccount, account ? L.read(context, 'Hesabın ve verilerin silindi.', 'Your account and data were deleted.') : L.read(context, 'Verilerin silindi.', 'Your data was deleted.'));
 }
 
 class AccountPage extends StatefulWidget {
@@ -134,7 +241,6 @@ class AccountPage extends StatefulWidget {
 
 class _AccountPageState extends State<AccountPage> {
   String? _nickname;
-  bool _busy = false;
 
   @override
   void initState() {
@@ -144,7 +250,7 @@ class _AccountPageState extends State<AccountPage> {
 
   Future<void> _loadName({bool roll = false}) async {
     final s = Scope.read(context);
-    if (!s.cloud.signedIn) return;
+    if (!s.cloud.signedIn || !s.cloud.hasLeague) return;
     try {
       final n = await s.cloud.nickname(roll: roll);
       if (mounted) setState(() => _nickname = n);
@@ -153,49 +259,9 @@ class _AccountPageState extends State<AccountPage> {
     }
   }
 
-  Future<void> _try(Future<void> Function() job, String done) async {
-    if (_busy) return;
-    setState(() => _busy = true);
-    var message = done;
-    try {
-      await job();
-    } on AppError catch (e) {
-      if (mounted) message = L.error(context, e);
-    }
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _nickname = null;
-    });
-    await note(context, message);
-  }
-
   Future<void> _export() async {
     final s = Scope.read(context), box = context.findRenderObject() as RenderBox?;
     await s.files.share('dil-sinavi-yedek.json', s.exportJson(), box == null ? null : box.localToGlobal(Offset.zero) & const Size(1, 1));
-  }
-
-  Future<void> _delete() async {
-    final s = Scope.read(context), account = s.cloud.userId != null;
-    final sure = await sheet<bool>(
-      context,
-      title: account ? L.read(context, 'Hesabın silinsin mi?', 'Delete your account?') : L.read(context, 'Verilerin silinsin mi?', 'Delete your data?'),
-      child: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 6, children: [
-        Text(
-            L.read(
-              context,
-              '${account ? 'Hesabın, e-posta adresin, ' : ''}tekrar geçmişin, serin, puanların, favorilerin ve fotoğrafların ${account ? 'sunucudan ve ' : ''}bu telefondan kalıcı olarak silinir. Geri alınamaz.'
-                  '${s.shop.available ? '\n\nEtkin bir aboneliğin varsa onu ayrıca mağazadan iptal etmelisin.' : ''}',
-              '${account ? 'Your account, your email address, your' : 'Your'} review history, streak, points, favourites and photos are deleted ${account ? 'from the server and ' : ''}from this phone forever. This cannot be undone.'
-                  '${s.shop.available ? '\n\nIf you have an active subscription, cancel it in the store as well.' : ''}',
-            ),
-            style: T.body.on(Ice.of(c).ink2)),
-        const SizedBox(height: 8),
-        PrimaryButton(L.read(context, 'Vazgeç', 'Cancel'), onTap: () => Navigator.of(c).pop(false)),
-        LinkButton(L.read(context, 'Kalıcı olarak sil', 'Delete forever'), danger: true, onTap: () => Navigator.of(c).pop(true)),
-      ]),
-    );
-    if ((sure ?? false) && mounted) await _try(s.deleteAccount, account ? L.read(context, 'Hesabın ve verilerin silindi.', 'Your account and data were deleted.') : L.read(context, 'Verilerin silindi.', 'Your data was deleted.'));
   }
 
   @override
@@ -205,22 +271,16 @@ class _AccountPageState extends State<AccountPage> {
       if (!c.available)
         Text(L.t(context, 'İlerlemen yalnız bu telefonda tutulur, bize gelmez. Telefon değiştirmeden önce yedeğini al, yenisinde geri yükle.', 'Your progress stays on this phone and never reaches us. Before you change phones, make a backup and restore it on the new one.'), style: T.body.on(ice.ink2))
       else if (!c.signedIn)
-        Frost(
-          padding: const EdgeInsets.all(20),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 14, children: [
-            Text('İlerlemen yalnız bu telefonda. Giriş yaparsan yedeklenir, başka cihazda kaldığın yerden sürer.', style: T.body.on(ice.ink2)),
-            PrimaryButton('Giriş Yap', onTap: () => push(context, const SignInPage())),
-          ]),
-        )
-      else
+        Text(L.t(context, 'İlerlemen yalnız bu telefonda. Giriş yaparsan yedeklenir, başka cihazda kaldığın yerden sürer.', 'Your progress is only on this phone. Sign in to back it up and go on where you left off on another device.'), style: T.body.on(ice.ink2)),
+      if (c.canSignIn) const AccountCard(),
+      if (c.signedIn)
         Frost(
           child: Column(children: [
-            ListRow(title: 'E-posta', subtitle: c.email),
-            ListRow(title: 'Ligdeki adın', subtitle: 'Rastgele üretilir. Değiştirmek için dokun.', value: _nickname ?? '…', chevron: false, onTap: () => _loadName(roll: true)),
+            if (c.hasLeague) ListRow(title: L.t(context, 'Ligdeki adın', 'Your league name'), subtitle: L.t(context, 'Rastgele üretilir. Değiştirmek için dokun.', 'Made at random. Tap to change it.'), value: _nickname ?? '…', chevron: false, onTap: () => _loadName(roll: true)),
             ListRow(
-                title: 'Yedekleme',
-                subtitle: s.syncError,
-                value: s.syncing ? 'Sürüyor' : s.syncError == null ? 'Güncel' : 'Tekrar dene',
+                title: L.t(context, 'Yedekleme', 'Backup'),
+                subtitle: s.syncError == null ? null : L.error(context, s.syncError!),
+                value: s.syncing ? L.t(context, 'Sürüyor', 'Running') : s.syncError == null ? L.t(context, 'Güncel', 'Up to date') : L.t(context, 'Tekrar dene', 'Try again'),
                 chevron: false,
                 last: true,
                 onTap: s.syncNow),
@@ -228,13 +288,13 @@ class _AccountPageState extends State<AccountPage> {
         ),
       Frost(
         child: Column(children: [
-          ListRow(leading: const IconTile(CupertinoIcons.square_arrow_up, Ice.button), title: c.available ? 'Verilerimi indir' : 'Yedek al', onTap: _export),
-          if (!c.signedIn) ListRow(leading: const IconTile(CupertinoIcons.square_arrow_down, Color(0xFF2E7D6B)), title: L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
-          if (c.signedIn) ListRow(leading: const IconTile(CupertinoIcons.arrow_right_square, Color(0xFF5B6B80)), title: 'Çıkış yap', subtitle: 'İlerlemen yedeklenir ve bu telefondan kalkar.', chevron: false, onTap: () => _try(s.signOut, 'Çıkış yapıldı.')),
-          ListRow(leading: const IconTile(CupertinoIcons.trash_fill, Ice.danger), title: c.userId != null ? L.t(context, 'Hesabımı sil', 'Delete my account') : L.t(context, 'Verilerimi sil', 'Delete my data'), last: true, onTap: _delete),
+          ListRow(leading: const IconTile(CupertinoIcons.square_arrow_up, Ice.button), title: c.available ? L.t(context, 'Verilerimi indir', 'Download my data') : L.t(context, 'Yedek al', 'Make a backup'), last: c.signedIn, onTap: _export),
+          if (!c.signedIn) ...[
+            ListRow(leading: const IconTile(CupertinoIcons.square_arrow_down, Color(0xFF2E7D6B)), title: L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
+            const DeleteRow(),
+          ],
         ]),
       ),
-      if (_busy) Text('Bekle…', textAlign: TextAlign.center, style: T.sub.on(ice.ink2)),
     ]);
   }
 }

@@ -1,14 +1,16 @@
 # Destek
 ## Bize yaz
-[yayından önce eklenecek: destek e-postası]
+destek@kutluhangil.dev
 Uygulama sürümünü ve telefon modelini yazarsan daha hızlı yardım ederiz.
-## Giriş kodu gelmiyor
-Birkaç dakika bekle ve istenmeyen klasörüne bak. Sonra Yeni kod gönder seçeneğine dokun.
-## Premium açılmıyor
-Premium sayfasındaki Satın almayı geri yükle seçeneğine dokun. Aboneliği aldığın mağaza hesabıyla giriş yaptığından emin ol.
-## Aboneliği iptal etme
-iPhone'da Ayarlar, adın, Abonelikler. Android'de Google Play, profilin, Ödemeler ve abonelikler.
+## Ses gelmiyor
+Telefonunun sessiz modunu ve ses düzeyini kontrol et. Android'de Ayarlar bölümünden Google konuşma hizmetine İngilizce (Birleşik Krallık) sesini ekle.
+## Bildirim gelmiyor
+Telefonunun ayarlarında bu uygulama için bildirimlerin açık olduğundan emin ol. Hedefini tamamladığın gün bildirim gelmez.
+## Telefon değiştirme
+Apple veya Google ile giriş yap; yeni telefonda aynı hesapla girince ilerlemen gelir. iPhone'dan Android'e geçeceksen Google ile giriş yap, Android'de Apple ile giriş yoktur. Hesap açmak istemezsen Profil, Hesap, Yedek al ile dosyanı kendine gönder ve yeni telefonda Yedekten geri yükle'ye dokun. Hatırlatmayı yeni telefonda yeniden açman gerekir.
+## Arka plan çok koyu
+Profil, Ayarlar, Arka Plan & Tema bölümünde Görünüm'ü Açık yap. Bütün çizimler kemik rengi olur.
 ## Hesabı ve verileri silme
-Uygulamada Profil, Hesap, Hesabımı sil. Sunucudaki ve telefondaki bütün kayıtların silinir. Uygulamayı kaldırdıysan destek adresine hesabının e-postasından yaz; en geç 30 gün içinde sileriz.
+Uygulamada Profil, Ayarlar, Hesabımı sil. Sunucudaki ve telefondaki bütün kayıtların silinir. Uygulamayı kaldırdıysan destek adresine hesabının e-postasından yaz; en geç 30 gün içinde sileriz.
 ## Kelimede hata var
-Kelimenin sayfasında Hata bildir seçeneğine dokun.
+Kelimeyi ve yanlışı destek adresine yaz.

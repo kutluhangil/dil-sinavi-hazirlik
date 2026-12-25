@@ -34,7 +34,6 @@ Future<void> useTheApp(WidgetTester t) async {
   Finder tab(String s) => find.byWidgetPredicate((w) => w is Tap && w.label == s);
 
   await tap(find.text('Başla'));
-  await tap(find.text('Şimdilik atla (Deneme)'));
   await tap(find.text('YDS'));
   await tap(find.text('Devam Et'));
   await tap(find.text('10'));

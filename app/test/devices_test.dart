@@ -79,13 +79,19 @@ void main() {
           await t.pump(const Duration(milliseconds: 500));
         }
 
+        // The offer to sign in comes only with a server.
+        await t.pumpWidget(App(store: Fixture().store));
+        await t.pump();
+        await tap(find.text('Başla'));
+        check('login');
+        expect(find.text('Google ile Giriş Yap'), findsOneWidget);
+        await t.pumpWidget(const SizedBox());
+
         final f = Fixture(cloud: FakeCloud(available: false));
         await t.pumpWidget(App(store: f.store));
         await t.pump();
         check('intro');
         await tap(find.text('Başla'));
-        check('login');
-        await tap(find.text('Şimdilik atla (Deneme)'));
         check('welcome');
         await tap(find.text('YDS'));
         await tap(find.text('Devam Et'));

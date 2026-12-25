@@ -44,7 +44,7 @@ void main() {
     await open(t, f);
     expect(find.text('Kelimeleri gerçekten öğren.'), findsOneWidget);
     await tap(t, find.text('Başla'));
-    await tap(t, find.text('Şimdilik atla (Deneme)'));
+    await tap(t, find.text('Şimdilik atla'));
     await tap(t, find.text('YÖKDİL Sağlık'));
     await tap(t, find.text('Devam Et'));
     await tap(t, find.text('10'));
@@ -162,7 +162,7 @@ void main() {
     await open(t, f);
     await tap(t, find.text('Profil'));
     await tap(t, find.text('Hesap'));
-    await tap(t, find.text('Giriş Yap'));
+    await tap(t, find.text('Giriş yap'));
     await tap(t, find.text('Kod Gönder'));
     expect(find.text('E-posta adresini kontrol et.'), findsOneWidget);
     await t.enterText(find.byType(EditableText), 'a@example.com');
@@ -190,7 +190,7 @@ void main() {
       expect(find.text(absent), findsNothing);
     }
     await tap(t, find.text('Verilerim'));
-    expect(find.text('Giriş Yap'), findsNothing);
+    expect(find.text('Giriş yap'), findsNothing);
     f.study(5);
     await tap(t, find.text('Verilerimi sil'));
     await tap(t, find.text('Kalıcı olarak sil'));
@@ -225,7 +225,7 @@ void main() {
     final f = Fixture();
     await open(t, f);
     await tap(t, find.text('Başla'));
-    await tap(t, find.text('Şimdilik atla (Deneme)'));
+    await tap(t, find.text('Şimdilik atla'));
     await tap(t, find.text('Devam Et'));
     await tap(t, find.text('Seviyemi ölç'));
     await t.pump(const Duration(seconds: 1));
@@ -531,40 +531,101 @@ void main() {
     expect(t.takeException(), isNull);
   });
 
-  testWidgets('login screen shows Apple+Google on iOS and only Google on Android, with skip', (t) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+  Future<void> on(TargetPlatform platform, Future<void> Function() body) async {
+    debugDefaultTargetPlatformOverride = platform;
     try {
-      final f = Fixture(cloud: FakeCloud(available: false));
-      await open(t, f);
-      await tap(t, find.text('Başla'));
-      expect(find.text('Apple ile Giriş Yap'), findsOneWidget);
-      expect(find.text('Google ile Giriş Yap'), findsOneWidget);
-      expect(find.text('Şimdilik atla (Deneme)'), findsOneWidget);
-      // Offline backend tap opens info sheet with skip CTA.
-      await tap(t, find.text('Apple ile Giriş Yap'));
-      expect(find.text('Şimdilik atla ve devam et'), findsOneWidget);
-      await tap(t, find.text('Şimdilik atla ve devam et'));
-      expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
+      await body();
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }
+  }
 
-    debugDefaultTargetPlatformOverride = TargetPlatform.android;
-    try {
-      final f = Fixture();
-      await t.pumpWidget(const SizedBox());
-      await open(t, f);
-      await tap(t, find.text('Başla'));
-      expect(find.text('Apple ile Giriş Yap'), findsNothing);
-      expect(find.text('Google ile Giriş Yap'), findsOneWidget);
-      expect(find.text('Şimdilik atla (Deneme)'), findsOneWidget);
-      await tap(t, find.text('Google ile Giriş Yap'));
-      expect(f.cloud.lastSocial, SocialProvider.google);
-      expect(f.cloud.email, 'google@example.com');
-      expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
-    } finally {
-      debugDefaultTargetPlatformOverride = null;
-    }
+  testWidgets('iPhone offers Apple and Google, and closing the sheet changes nothing', (t) => on(TargetPlatform.iOS, () async {
+        final f = Fixture();
+        await open(t, f);
+        await tap(t, find.text('Başla'));
+        expect(find.text('Google ile Giriş Yap'), findsOneWidget);
+        expect(find.text('Şimdilik atla'), findsOneWidget);
+        f.cloud.closesSheet = true;
+        await tap(t, find.text('Apple ile Giriş Yap'));
+        expect((f.cloud.signedIn, find.text('Şimdilik atla').evaluate().length), (false, 1));
+        f.cloud.closesSheet = false;
+        await tap(t, find.text('Apple ile Giriş Yap'));
+        expect(f.cloud.lastSocial, SocialProvider.apple);
+        expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
+      }));
+
+  testWidgets('Android offers Google only', (t) => on(TargetPlatform.android, () async {
+        final f = Fixture();
+        await open(t, f);
+        await tap(t, find.text('Başla'));
+        expect(find.text('Apple ile Giriş Yap'), findsNothing);
+        f.cloud.online = false;
+        await tap(t, find.text('Google ile Giriş Yap'));
+        expect(find.text('İnternete bağlanılamadı.'), findsOneWidget);
+        await tap(t, find.text('Tamam'));
+        f.cloud.online = true;
+        await tap(t, find.text('Google ile Giriş Yap'));
+        expect(f.cloud.email, 'google@example.com');
+        expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
+      }));
+
+  testWidgets('without a server nobody is asked to sign in, and a signed-in user is not asked again', (t) async {
+    await open(t, Fixture(cloud: FakeCloud(available: false)));
+    await tap(t, find.text('Başla'));
+    expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    await open(t, Fixture(cloud: FakeCloud(email: 'a@example.com')));
+    await tap(t, find.text('Başla'));
+    expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
+  });
+
+  testWidgets('settings show how you are signed in, and sign you out', (t) async {
+    final f = Fixture(cloud: FakeCloud(email: 'a@example.com')..provider = SocialProvider.apple)..store.finishOnboarding();
+    f.study(5);
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    await tap(t, find.text('Ayarlar'));
+    expect(find.text('Apple ile giriş yapıldı'), findsOneWidget);
+    expect(find.text('a@example.com'), findsOneWidget);
+    await tap(t, find.text('Çıkış yap'));
+    await tap(t, find.text('Vazgeç'));
+    expect(f.cloud.signedIn, isTrue);
+    // What is not on the server yet must not be lost.
+    f.cloud.online = false;
+    await tap(t, find.text('Çıkış yap'));
+    await tap(t, find.text('Çıkış Yap'));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.textContaining('henüz yedeklenmedi'), findsOneWidget);
+    await tap(t, find.text('Tamam'));
+    expect((f.cloud.signedIn, f.store.totalXp > 0), (true, true));
+    f.cloud.online = true;
+    await tap(t, find.text('Çıkış yap'));
+    await tap(t, find.text('Çıkış Yap'));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('Çıkış yapıldı.'), findsOneWidget);
+    await tap(t, find.text('Tamam'));
+    expect((f.cloud.signedIn, f.store.totalXp), (false, 0));
+    expect(find.text('Giriş yap'), findsOneWidget);
+  });
+
+  testWidgets('settings delete the account, unless you stop at the sheet of Apple', (t) async {
+    final f = Fixture(cloud: FakeCloud(email: 'a@example.com')..provider = SocialProvider.apple)..store.finishOnboarding();
+    f.study(5);
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    await tap(t, find.text('Ayarlar'));
+    f.cloud.closesSheet = true;
+    await tap(t, find.text('Hesabımı sil'));
+    await tap(t, find.text('Kalıcı olarak sil'));
+    await t.pump(const Duration(seconds: 1));
+    expect((f.cloud.deleted, f.store.totalXp > 0), (false, true));
+    f.cloud.closesSheet = false;
+    await tap(t, find.text('Hesabımı sil'));
+    await tap(t, find.text('Kalıcı olarak sil'));
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('Hesabın ve verilerin silindi.'), findsOneWidget);
+    expect((f.cloud.deleted, f.store.totalXp), (true, 0));
   });
 
   testWidgets('Turkish and English language switcher updates UI live', (t) async {

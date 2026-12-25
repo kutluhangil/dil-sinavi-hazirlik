@@ -53,7 +53,7 @@ final devices = store
 Future<void> loadFonts() async {
   Future<void> font(String family, String path) async =>
       (FontLoader(family)..addFont(File(path).readAsBytes().then((b) => ByteData.sublistView(b)))).load();
-  for (final family in const ['SF', 'CupertinoSystemText', 'CupertinoSystemDisplay']) {
+  for (final family in const ['SF', '.SF Pro Text', 'CupertinoSystemText', 'CupertinoSystemDisplay']) {
     await font(family, Platform.environment['SHOTS_FONT'] ?? '/System/Library/Fonts/SFNS.ttf');
   }
   final roboto = FontLoader('Roboto');
@@ -115,7 +115,7 @@ void main() {
         t.view.devicePixelRatio = ratio;
         t.view.padding = t.view.viewPadding = FakeViewPadding(left: pad.left * ratio, top: pad.top * ratio, right: pad.right * ratio, bottom: pad.bottom * ratio);
         t.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
-        final f = server ? Fixture(shop: FakeShop(available: true), cloud: FakeCloud(email: 'deneme@example.com')) : Fixture(cloud: FakeCloud(available: false));
+        final f = server ? Fixture(shop: FakeShop(available: true), cloud: FakeCloud()) : Fixture(cloud: FakeCloud(available: false));
         f.store.setGoal(30);
         f.shop.premium = server;
         await t.pumpWidget(RepaintBoundary(key: key, child: App(store: f.store, fontFamily: font, fontFallback: const ['SF'])));
@@ -126,8 +126,10 @@ void main() {
         await settle(t); // The words come to rest.
         await shot(t, '$name-00-acilis');
         await tap(t, find.text('Başla'));
-        await shot(t, '$name-00b-giris');
-        await tap(t, find.text('Şimdilik atla (Deneme)'));
+        if (server) {
+          await shot(t, '$name-00b-giris');
+          await tap(t, find.text('Google ile Giriş Yap'));
+        }
         await shot(t, '$name-01-basla');
         await tap(t, find.text('Devam Et'));
         await shot(t, '$name-02-hedef');
@@ -184,6 +186,9 @@ void main() {
         await tap(t, find.text('Vazgeç'));
         await back(t);
         if (server) {
+          await tap(t, find.text('Ayarlar'));
+          await shot(t, '$name-09b-ayarlar');
+          await back(t);
           f.shop.grant(false);
           await settle(t);
           await tap(t, find.text('Premium'));

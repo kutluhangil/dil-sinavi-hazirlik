@@ -83,19 +83,34 @@ class AppError implements Exception {
 abstract class Cloud extends ChangeNotifier {
   bool get available;
 
+  /// What can be used to sign in on this phone, in the order of the buttons.
+  List<SocialProvider> get providers;
+  bool get hasEmailCode;
+  bool get canSignIn => providers.isNotEmpty || hasEmailCode;
+
+  /// Parts that open after the accounts.
+  bool get hasLeague;
+  bool get hasAi;
+
   /// Signed in with an e-mail address, not just an anonymous purchase id.
   bool get signedIn;
   String? get userId;
   String? get email;
 
+  /// How the user signed in; null for an e-mail code.
+  SocialProvider? get provider;
+
   Future<void> sendCode(String email);
   Future<void> verify(String email, String code);
-  Future<void> signInWith(SocialProvider provider);
+  /// Shows the sheet of [provider] and waits for the session. False when the user closed the sheet.
+  Future<bool> signInWith(SocialProvider provider);
 
   /// An anonymous id, so that buying never requires an account.
   Future<String?> ensureUserId();
   Future<void> signOut();
-  Future<void> deleteAccount();
+
+  /// False when the user stopped it at the sheet of Apple; then nothing was deleted.
+  Future<bool> deleteAccount();
 
   Future<void> sync(Db db, Profile profile, {required DateTime now});
   Future<List<LeagueRow>> league();

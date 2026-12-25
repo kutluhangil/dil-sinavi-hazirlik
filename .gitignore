@@ -3,6 +3,7 @@
 .idea/
 *.iml
 node_modules/
+firestore-debug.log
 __pycache__/
 .env*
 /site/dist/
@@ -15,4 +16,6 @@ __pycache__/
 *.p12
 *.mobileprovision
 key.properties
+# Which Firebase project the store builds use.
+/app/config/release.json
 site/deploy/tunnel.env

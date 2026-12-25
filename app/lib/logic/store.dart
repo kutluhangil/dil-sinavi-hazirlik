@@ -769,8 +769,10 @@ class Store extends ChangeNotifier {
     if (!cloud.signedIn || syncing) return false;
     syncing = true;
     try {
-      await cloud.sync(db, (exam: exam, examDate: examDate, goal: goal, inLeague: inLeague && cloud.hasLeague, aiConsent: aiConsent && cloud.hasAi), now: now());
+      await cloud.sync(db, now: now());
+      _readSettings();
       _load();
+      refreshWidget();
       syncError = null;
       return true;
     } on AppError catch (e) {
@@ -782,11 +784,15 @@ class Store extends ChangeNotifier {
     }
   }
 
-  /// Progress is safe on the server before it leaves this phone.
-  Future<void> signOut() async {
+  Future<void> _syncDone() async {
     while (syncing) {
       await Future<void>.delayed(const Duration(milliseconds: 100));
     }
+  }
+
+  /// Progress is safe on the server before it leaves this phone.
+  Future<void> signOut() async {
+    await _syncDone();
     if (!await syncNow()) throw const AppError('İlerlemen henüz yedeklenmedi. İnternete bağlanıp tekrar dene.', 'Your progress is not backed up yet. Connect to the internet and try again.');
     await cloud.signOut();
     _erase();
@@ -794,14 +800,22 @@ class Store extends ChangeNotifier {
 
   /// False when the user changed their mind on the way.
   Future<bool> deleteAccount() async {
-    if (cloud.userId != null && !await cloud.deleteAccount()) return false;
+    if (cloud.userId != null) {
+      await _syncDone();
+      syncing = true; // Coming back from the sheet must not start a sync that writes the backup again.
+      try {
+        if (!await cloud.deleteAccount()) return false;
+      } finally {
+        syncing = false;
+      }
+    }
     _erase();
     return true;
   }
 
   void _erase() {
     db.eraseProgress();
-    for (final k in ['account', 'pulled_at', 'rounds', 'finished_rounds', 'name', 'bio', 'avatar', 'photo_b64', 'wallpaper_b64', 'matches_done', 'unlocked_achievements', 'later', 'perfect', 'ai_consent']) {
+    for (final k in ['account', 'rounds', 'finished_rounds', 'name', 'bio', 'avatar', 'photo_b64', 'wallpaper_b64', 'matches_done', 'unlocked_achievements', 'later', 'perfect', 'ai_consent']) {
       db.set(k, null);
     }
     _achievementQueue.clear();

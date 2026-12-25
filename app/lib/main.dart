@@ -14,7 +14,7 @@ import 'screens/onboarding.dart';
 import 'screens/shell.dart';
 import 'services/device.dart';
 import 'services/store_shop.dart';
-import 'services/supabase_cloud.dart';
+import 'services/firebase_cloud.dart';
 import 'ui/parts.dart';
 import 'ui/quality.dart';
 import 'ui/theme.dart';
@@ -22,7 +22,7 @@ import 'ui/theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  final (dir, book, cloud, shop) = await (getApplicationSupportDirectory(), WordBook.load(), SupabaseCloud.start(), StoreShop.start()).wait;
+  final (dir, book, cloud, shop) = await (getApplicationSupportDirectory(), WordBook.load(), FirebaseCloud.start(), StoreShop.start()).wait;
   final store = Store(
     db: Db.open('${dir.path}/progress.db'),
     book: book,

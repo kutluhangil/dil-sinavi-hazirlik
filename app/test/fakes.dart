@@ -157,7 +157,7 @@ class FakeCloud extends Cloud {
   }
 
   @override
-  Future<void> sync(Db db, Profile profile, {required DateTime now}) async {
+  Future<void> sync(Db db, {required DateTime now}) async {
     _check();
     syncs++;
   }

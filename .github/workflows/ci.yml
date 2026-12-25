@@ -26,6 +26,11 @@ jobs:
       - name: Database and billing rules
         working-directory: supabase/tests
         run: npm ci && npm test
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - name: Firestore rules
+        working-directory: firebase/tests
+        run: npm ci && npm test
       - name: Design source
         run: python3 design/build.py && node design/check.js
       - name: Store icon has no alpha channel

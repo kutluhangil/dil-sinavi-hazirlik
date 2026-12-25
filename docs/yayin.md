@@ -31,4 +31,4 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 | Şifreleme | Yalnız muaf kullanım (`ITSAppUsesNonExemptEncryption` false) |
 | Hedef kitle | 18+ |
 
-Uygulama paketinde Supabase ve RevenueCat kitaplıkları bulunur ama anahtarsız derlemede başlatılmaz. Mağaza formunu doldururken kitaplıkların kendi bildirimlerini de kontrol et.
+Hesaplar açılınca bu tablo değişir: [sunucu-fazi/README.md](sunucu-fazi/README.md), madde 7. Uygulama paketinde Firebase ve RevenueCat kitaplıkları bulunur ama anahtarsız derlemede başlatılmaz. Mağaza formunu doldururken kitaplıkların kendi bildirimlerini de kontrol et.

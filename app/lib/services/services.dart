@@ -65,7 +65,6 @@ abstract class Shop extends ChangeNotifier {
 
 typedef LeagueRow = ({int place, String nickname, int xp, bool isMe, int tier});
 typedef FriendRow = ({int place, String nickname, String code, int xp, bool isMe, int tier});
-typedef Profile = ({Exam exam, DateTime? examDate, int goal, bool inLeague, bool aiConsent});
 
 enum SocialProvider { apple, google }
 
@@ -80,19 +79,15 @@ class AppError implements Exception {
   String toString() => message;
 }
 
+/// Accounts and the backup of the progress. The parts below "Not open yet" have no server behind them:
+/// their screens stay hidden until an implementation says otherwise.
 abstract class Cloud extends ChangeNotifier {
   bool get available;
 
   /// What can be used to sign in on this phone, in the order of the buttons.
   List<SocialProvider> get providers;
-  bool get hasEmailCode;
   bool get canSignIn => providers.isNotEmpty || hasEmailCode;
 
-  /// Parts that open after the accounts.
-  bool get hasLeague;
-  bool get hasAi;
-
-  /// Signed in with an e-mail address, not just an anonymous purchase id.
   bool get signedIn;
   String? get userId;
   String? get email;
@@ -100,26 +95,36 @@ abstract class Cloud extends ChangeNotifier {
   /// How the user signed in; null for an e-mail code.
   SocialProvider? get provider;
 
-  Future<void> sendCode(String email);
-  Future<void> verify(String email, String code);
   /// Shows the sheet of [provider] and waits for the session. False when the user closed the sheet.
   Future<bool> signInWith(SocialProvider provider);
-
-  /// An anonymous id, so that buying never requires an account.
-  Future<String?> ensureUserId();
   Future<void> signOut();
 
-  /// False when the user stopped it at the sheet of Apple; then nothing was deleted.
+  /// Asks for a fresh confirmation first. False when the user closed that sheet; then nothing was deleted.
   Future<bool> deleteAccount();
 
-  Future<void> sync(Db db, Profile profile, {required DateTime now});
-  Future<List<LeagueRow>> league();
-  Future<String?> nickname({bool roll = false});
-  Future<String?> friendCode({bool roll = false});
-  Future<String> addFriend(String code);
-  Future<bool> removeFriend(String code);
-  Future<List<FriendRow>> friends();
-  Future<String> explainWord(int wordId);
-  Future<List<Word>> downloadDeck(String deck);
+  /// Brings the phone and the account to the same state.
+  Future<void> sync(Db db, {required DateTime now});
   Future<void> reportWord(int wordId, String reason);
+
+  // ---------- Not open yet ----------
+  static const _closed = AppError('Bu bölüm şu an kapalı.', 'This part is switched off right now.');
+
+  bool get hasEmailCode => false;
+  Future<void> sendCode(String email) async => throw _closed;
+  Future<void> verify(String email, String code) async => throw _closed;
+
+  /// An id for a purchase, so that buying never requires an account.
+  Future<String?> ensureUserId() async => userId;
+  Future<List<Word>> downloadDeck(String deck) async => throw _closed;
+
+  bool get hasAi => false;
+  Future<String> explainWord(int wordId) async => throw _closed;
+
+  bool get hasLeague => false;
+  Future<List<LeagueRow>> league() async => throw _closed;
+  Future<String?> nickname({bool roll = false}) async => throw _closed;
+  Future<String?> friendCode({bool roll = false}) async => throw _closed;
+  Future<String> addFriend(String code) async => throw _closed;
+  Future<bool> removeFriend(String code) async => throw _closed;
+  Future<List<FriendRow>> friends() async => throw _closed;
 }

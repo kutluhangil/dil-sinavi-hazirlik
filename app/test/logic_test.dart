@@ -131,7 +131,7 @@ void main() {
       expect((f.store.cards[id], f.store.totalXp, f.store.doneToday), (null, 0, 0));
       expect(f.store.undo(), false);
       f.store.review(id, known: true);
-      f.db.markSynced([f.db.lastEvent()!.id]);
+      f.db.markSynced(f.store.now());
       expect(f.store.undo(), false, reason: 'the server already has it');
     });
 

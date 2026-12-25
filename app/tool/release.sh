@@ -22,8 +22,9 @@ else
   python3 web/build.py
 fi
 
-echo "=== 3/6 Supabase security, webhook & AI tests ==="
-(cd supabase/tests && npm test)
+echo "=== 3/6 Server rules ==="
+(cd firebase/tests && npm ci && npm test)
+(cd supabase/tests && npm ci && npm test)
 
 echo "=== 4/6 Flutter analyze & test ==="
 (cd app && flutter pub get --enforce-lockfile && flutter analyze && flutter test --exclude-tags shots)

@@ -11,16 +11,16 @@ Uygulamayı ve sitesini Kutluhan Gül yayımlar. 6698 sayılı Kişisel Verileri
 Giriş yapmadığın sürece bu bilgilere erişemeyiz. Telefonunun kendi yedeklemesi açıksa Apple veya Google hesabındaki yedeğine girebilirler.
 ## Giriş yaparsan sunucuda tutulanlar
 - Apple veya Google'ın bize verdiği e-posta adresin ve hesap numaran: hesabını tanımak için. Google ayrıca adını ve profil resminin adresini iletebilir; bunları uygulamada kullanmayız. Apple'dan adını istemeyiz; Apple'da E-postamı Gizle'yi seçersen gerçek adresini görmeyiz.
-- Seçtiğin sınav, sınav tarihi, günlük hedef, tekrar geçmişin, puanların, serin ve favorilerin: yedeklemek ve başka cihazda sürdürmek için
+- Seçtiğin sınav, sınav tarihi, günlük hedef, kelimelerin tekrar durumu, günlük çalışma sayıların, puanların, başarımların, listelerin ve favorilerin: yedeklemek ve başka cihazda sürdürmek için
 - Bildirdiğin kelime hataları: düzeltmek için
 - Giriş zamanı ve IP adresi gibi oturum kayıtları: hesabını korumak için
 Adın, notun ve fotoğrafların sunucuya gitmez.
 ## Kimlere gider
-- Supabase: hesap ve ilerleme bilgilerini Almanya'daki (Frankfurt) sunucuda bizim adımıza barındırır.
+- Google Firebase: hesabı ve yedeği bizim adımıza barındırır. İlerlemen Almanya'da (Frankfurt), e-posta adresin ve oturum kayıtların ABD'de işlenir.
 - Apple veya Google: giriş yaparken kimliğini doğrular ve bu uygulamaya giriş yaptığını bilir.
 Bunların dışında kimseyle paylaşmayız. Kanun zorunlu kılarsa yalnız istenen kadarını veririz.
 ## Ne kadar saklanır
-Hesabın açık olduğu sürece. Hesabını silince sunucudaki kayıtların hemen silinir; barındırma hizmetinin yedeklerindeki kopyalar yedekleme süresi dolunca kaybolur.
+Hesabın açık olduğu sürece. Hesabını silince sunucudaki kayıtların hemen silinir; Firebase'in yedeklerindeki kopyalar da en geç 180 gün içinde kaybolur. Giriş sırasındaki IP adresi birkaç hafta tutulur.
 ## Kontrol sende
 - Çıkış yap: Profil, Ayarlar, Çıkış yap. İlerlemen önce yedeklenir, sonra telefondan kalkar.
 - Hesabını sil: Profil, Ayarlar, Hesabımı sil. Sunucudaki ve telefondaki kayıtların silinir. Apple ile giriş yaptıysan Apple'daki iznin de geri alınır.

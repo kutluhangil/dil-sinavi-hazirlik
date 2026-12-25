@@ -4,8 +4,8 @@ Sürüm 2, 23 Aralık 2026. Araştırmanın dayanakları: [docs/arastirma.md](do
 
 İçindekiler: [1 Özet](#1-özet) · [2 Kullanıcı](#2-kullanıcı) · [3 Ekranlar](#3-ekranlar) · [4 Öğrenme](#4-öğrenme-motoru) · [5 Oyunlaştırma](#5-oyunlaştırma) · [6 Tasarım](#6-tasarım-sistemi) · [7 Mimari](#7-mimari) · [8 İçerik](#8-içerik-üretimi) · [9 Performans](#9-performans) · [10 Güvenlik](#10-güvenlik) · [11 Gizlilik](#11-gizlilik-ve-kvkk) · [12 Mağaza şartları](#12-mağaza-şartları) · [13 Gelir](#13-gelir-modeli) · [14 Ölçüm](#14-ölçüm) · [15 Fazlar](#15-fazlar) · [16 Riskler](#16-riskler) · [17 Kararlar](#17-senin-vereceğin-kararlar)
 
-> **Karar, 23 Aralık 2026: Supabase şimdilik bağlanmıyor, backend sonra yapılacak.**
-> İlk sürüm bütünüyle telefonda çalışır. Hesap, yedekleme, lig ve Premium [Faz S](#faz-s-sunucu-sonraya-bırakıldı) içinde bekler; bu özellikler uygulamada görünmez, kodu ve testleri hazırdır.
+> **Karar, 25 Aralık 2026: İlk sürüm hesapla çıkar, sunucu Firebase.**
+> Apple ve Google ile giriş, yedekleme, çıkış ve hesap silme ilk sürümde. Hesap açmak isteğe bağlıdır; açmayan için uygulama bütünüyle telefonda çalışır. Lig, yapay zekâ açıklaması ve Premium [Faz S](#faz-s-sunucu) içinde bekler ve uygulamada görünmez.
 
 ## 1. Özet
 
@@ -24,7 +24,7 @@ Sürüm 2, 23 Aralık 2026. Araştırmanın dayanakları: [docs/arastirma.md](do
 | İlk içerik | YÖKDİL Sağlık | Alan bilgisi sende; dar ve derin başlamak rakipten ayırır |
 | Uygulama | Flutter, tek kod tabanı | iOS ve Android birlikte; FSRS paketi hazır |
 | Cam efekti | Yalnız gezinme ve denetimlerde gerçek cam; içerikte buzlu yüzey | Apple içerikte Liquid Glass kullanılmamasını istiyor; ayrıca kare hızını korur |
-| Sunucu | Şimdilik yok. Sonra Supabase, Frankfurt | Önce uygulama; Türkiye bölgesi yok |
+| Sunucu | Firebase: Authentication ve Firestore (Frankfurt) | Supabase'de ücretsiz yer kalmadı; ücretsiz plan kart istemez |
 | Çalışma biçimi | Önce çevrimdışı | Kart her zaman anında açılır |
 | XP | Şimdi telefonda; lig açılınca sunucu yeniden hesaplar | Lig hilesini keser |
 
@@ -175,7 +175,7 @@ Karar cihaz adına göre değil, pencere genişliğine göre verilir: 840 dp ve 
 
 ```
 Bugün:     ekranlar -> Store (tek doğruluk kaynağı) -> SQLite, yalnız telefonda
-Faz S:     Store -> Cloud arayüzü -> Supabase (Auth, Postgres + RLS)
+Faz S:     Store -> Cloud arayüzü -> Firebase (Auth, Firestore + kurallar)
            Store -> Shop arayüzü  -> RevenueCat -> webhook -> entitlements
 ```
 
@@ -199,13 +199,14 @@ app/lib/ui         tema, buz zemini, cam, ortak parçalar
 app/lib/screens    ekranlar
 app/test           mantık, ekran, tempo testleri ve ekran görüntüleri
 content/           kelime tabloları ve denetim (premium/ depoya girmez)
-supabase/          sunucu fazı: şema, webhook, testler
+firebase/          Firestore kuralları ve sınaması
+supabase/          lig, Premium ve yapay zekâ için eski tasarım (kapalı)
 web/, store/       yasal sayfalar, mağaza metinleri
 ```
 
 **Eşitleme (S):** Her kaydırma cihazda kaydedilir ve rastgele kimlikli bir olay olarak kuyruğa girer. Bağlantı gelince en çok 200'lük paketler gider. Aynı paket iki kez gitse de XP bir kez yazılır. Kart durumunda en yeni `updated_at` kazanır.
 
-**Veri modeli (S):** `supabase/migrations`
+**Veri modeli (S):** hesap yedeği `app/lib/data/cloud_copy.dart`; kapalı bölümler `supabase/migrations`
 
 | Tablo | Yazan |
 |---|---|
@@ -436,11 +437,12 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 - [x] Android yükleme anahtarı
 - [ ] iOS imza sertifikası ve mağaza kayıtları
 
-### Faz S: Sunucu (sonraya bırakıldı)
-Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md) izlenir.
+### Faz S: Sunucu
+Hesaplar ilk sürümle çıkar; adımlar [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md) içinde.
 - [x] Şema, erişim kuralları, lig, eşitleme ve abonelik webhook'u yazıldı; gömülü Postgres'te testten geçti
 - [x] Uygulama tarafı yazıldı: giriş, eşitleme, lig, Premium ekranları (anahtar verilene kadar gizli)
-- [ ] Supabase'e bağlanma kararı ve kurulum
+- [x] Hesap ve yedek Firebase'e taşındı; kurallar emülatörde sınandı
+- [ ] Firebase projesi, Google ve Apple giriş ayarları
 - [ ] İki gerçek cihazla eşitleme, Sandbox'ta satın alma, iade ve iptal denemeleri
 - [ ] KVKK aktarım dayanağı ve metinleri, mağaza veri beyanının yenilenmesi
 

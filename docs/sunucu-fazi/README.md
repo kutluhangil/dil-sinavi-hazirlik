@@ -1,24 +1,28 @@
-# Sunucu fazı
+# Hesaplar (Firebase)
 
-**Hesaplar hazırlanıyor** (25 Aralık 2026 kararı): iPhone'da Apple ve Google, Android'de Google ile giriş; Ayarlar'da çıkış ve hesap silme. Kod hazır, anahtarsız derlemede kapalı. Lig, yapay zekâ açıklaması, e-posta kodu ve Premium ayrı anahtarlarla kapalı kalır.
+**25 Aralık 2026 kararı:** Uygulama hesapla birlikte yayınlanacak; hesapsız ara sürüm çıkmayacak. Supabase'de ücretsiz yer kalmadığı için hesap ve yedek **Firebase**'de: Authentication (iPhone'da Apple ve Google, Android'de Google) ve Firestore (Frankfurt). Ücretsiz Spark planı yeter; kart gerekmez.
 
-Bu klasördeki `gizlilik.md`, `kosullar.md`, `destek.md` ve `PrivacyInfo.xcprivacy`, hesaplar açıldığı sürümde `app/assets/legal/` ve `app/ios/Runner/` içindekilerin yerine geçer. Yalnız hesapları anlatırlar; lig veya Premium açılırsa önce eklenmeleri gerekir.
+Kod hazır, anahtarsız derlemede kapalı. Bu klasördeki `gizlilik.md`, `kosullar.md`, `destek.md` ve `PrivacyInfo.xcprivacy`, hesaplar açıldığı sürümde `app/assets/legal/` ve `app/ios/Runner/` içindekilerin yerine geçer.
 
-## Hesapları açma sırası
+## Nasıl çalışır
 
-1. **Supabase projesi** (Frankfurt). Eski `dil-sinavi-hazirlik` projesi bağlı hesaplarda görünmüyor; yenisi gerekiyor.
-2. `supabase/migrations/` sırayla, sonra `supabase/seed.sql`. Security ve Performance Advisor uyarılarına bak. `SECURITY DEFINER` uyarısı `league_table`, `submit_reviews`, `my_days`, `roll_nickname`, `delete_account`, `my_friend_code`, `roll_friend_code`, `add_friend`, `remove_friend`, `friends_table`, `consume_ai_quota`, `save_word_ai_note` için bilinçlidir.
-3. **Apple:** App ID `app.dilsinavihazirlik` için Sign in with Apple açık olmalı (`Runner.entitlements` içinde; Xcode otomatik imzada kendisi açar). Supabase, Auth, Providers, Apple: Client IDs = `app.dilsinavihazirlik`. Yerel pencere kullanıldığı için Services ID ve gizli anahtar gerekmez.
-4. **Apple izninin geri alınması:** Apple Developer, Keys altında "Sign in with Apple" anahtarı oluştur. Supabase, Edge Functions, Secrets: `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_CLIENT_ID` (`app.dilsinavihazirlik`), `APPLE_PRIVATE_KEY` (.p8 dosyasının içi). Sonra `delete-account` işlevini kur. Apple, hesap silinince iznin de geri alınmasını ister.
-5. **Google:** Google Cloud, Google Auth Platform'da üç istemci: Web, iOS (`app.dilsinavihazirlik`), Android (`app.dilsinavihazirlik` ve imza SHA-1'leri: yükleme anahtarı, Play imza anahtarı, deneme anahtarı). Onay ekranını yayına al, yalnız `email` ve `profile`. Supabase, Auth, Providers, Google: Client IDs = önce Web, sonra iOS.
-6. `app/config/release.json` (hepsi herkese açık değerlerdir): `SUPABASE_URL`, `SUPABASE_KEY` (`sb_publishable_...`), `GOOGLE_WEB_CLIENT_ID`, `GOOGLE_IOS_CLIENT_ID`. iOS için Google'ın ters istemci kimliğini `Info.plist` içine `CFBundleURLTypes` olarak ekle. Derleme: `--dart-define-from-file=config/release.json`.
-7. **KVKK madde 9:** Almanya'ya aktarımın dayanağı (standart sözleşme ve Kurum bildirimi gibi) `aydinlatma.md` içine yazılmadan hesaplar yayına çıkmaz. Bu adım hukukçu ister.
-8. Yasal metinleri ve gizlilik bildirimini değiştir, `web/build.py` içindeki `PAGES` listesine `aydinlatma` ekle, siteyi yayınla, App Store gizlilik yanıtlarını güncelle: E-posta, Kullanıcı kimliği, Oyun içeriği (ilerleme); hepsi kimliğe bağlı, yalnız uygulama işlevi, izleme yok.
-9. Gerçek telefonda dene: giriş, pencereyi kapatma, çıkış, yeniden giriş, silme. Silmeden sonra iPhone'da Ayarlar, Apple Hesabı, Apple ile Giriş listesinde uygulama görünmemeli.
+- `app/lib/services/social.dart`: Apple ve Google'ın kendi giriş pencereleri. `firebase_cloud.dart`: oturum, eşitleme, silme.
+- Yedek, kullanıcı başına tek belgedir (`users/{uid}`): sıkıştırılmış metin, `app/lib/data/cloud_copy.dart`. Bir eşitleme bir okuma ve en çok bir yazmadır; ücretsiz sınır günde 50.000 okuma, 20.000 yazma.
+- Ad, not, fotoğraflar ve tek tek yanıtlar telefonda kalır.
+- Silme: yeni onay istenir, Apple izni geri alınır, belge ve hata bildirimleri silinir, sonra hesap silinir.
+- Erişim kuralları `firebase/firestore.rules`; sınama: `cd firebase/tests && npm ci && npm test` (Java 21).
 
-## Sonra açılabilecekler
+## Açma sırası
 
-- **Lig ve arkadaşlar:** `LEAGUE=true`. **Yapay zekâ açıklaması:** `AI=true`, `ai-explain` işlevi ve `AI_API_URL`, `AI_API_KEY`, `AI_MODEL` sırları.
-- **E-posta kodu:** `EMAIL_CODE=true`; e-posta şablonunda `{{ .Token }}`, kendi SMTP hizmeti, CAPTCHA ve hız sınırları.
-- **Premium:** `RC_IOS_KEY`, `RC_ANDROID_KEY`; `revenuecat-webhook` işlevi (JWT kapalı, en az 32 karakterlik `REVENUECAT_WEBHOOK_SECRET`), RevenueCat'te `premium` hakkı, anonim giriş, `content/premium/seed.sql`.
-- Yük testi: `SUPABASE_URL=... SUPABASE_KEY=... TEST_JWT=... k6 run supabase/tests/load.k6.js` (hedef p95 < 100 ms).
+1. Firebase projesi, iOS ve Android uygulaması (`app.dilsinavihazirlik`), Firestore `europe-west3`, kurallar: `firebase deploy --only firestore`.
+2. Authentication, Sign-in method: **Google** aç. İstemci kimliklerini Firebase kendisi oluşturur. Android için imza SHA-1'leri: yükleme anahtarı, deneme anahtarı, Play imza anahtarı.
+3. Authentication, Sign-in method: **Apple** aç. Services ID alanı ve "OAuth code flow" bölümü dolmalı: Services ID Apple Developer, Identifiers altında açılır; Team ID, Key ID ve .p8 içeriği Keys altında açılan "Sign in with Apple" anahtarından gelir. Bu olmadan giriş çalışır ama hesap silinince Apple izni geri alınamaz; Apple bunu ister.
+4. `app/config/release.json` (örnek: `release.example.json`). iOS için Google'ın ters istemci kimliği `Info.plist` içinde `CFBundleURLTypes` olur. Derleme: `--dart-define-from-file=config/release.json`.
+5. Google onay ekranı yayında olmalı (Audience, In production); yalnız e-posta ve profil istenir.
+6. **KVKK madde 9:** ABD ve Almanya'ya aktarımın dayanağı (standart sözleşme ve Kurum bildirimi gibi) `aydinlatma.md` içine yazılmadan hesaplar yayına çıkmaz. Bu adım hukukçu ister.
+7. Yasal metinleri ve gizlilik bildirimini değiştir, `web/build.py` içindeki `PAGES` listesine `aydinlatma` ekle, siteyi yayınla. App Store gizlilik yanıtları: E-posta, Kullanıcı kimliği, Oyun içeriği (ilerleme), Ad (yalnız Google'dan gelirse); hepsi kimliğe bağlı, yalnız uygulama işlevi, izleme yok.
+8. Gerçek telefonda dene: giriş, pencereyi kapatma, çıkış, yeniden giriş, silme. Silmeden sonra iPhone'da Ayarlar, Apple Hesabı, Apple ile Giriş listesinde uygulama görünmemeli.
+
+## Bekleyen bölümler
+
+Lig, arkadaşlar, yapay zekâ açıklaması ve Premium paket indirme eski Supabase tasarımına göre yazıldı (`supabase/`) ve uygulamada kapalı. Açılacaksa Firebase Functions (Blaze planı, kart ister) ya da başka bir sunucu gerekir.

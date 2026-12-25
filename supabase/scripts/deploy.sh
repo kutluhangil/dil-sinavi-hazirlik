@@ -18,6 +18,5 @@ supabase db push
 echo "4/4 Deploying Edge Functions..."
 supabase functions deploy revenuecat-webhook --no-verify-jwt
 supabase functions deploy ai-explain --no-verify-jwt
-supabase functions deploy delete-account --no-verify-jwt
 
 echo "Done. Next: apply supabase/seed.sql (and content/premium/seed.sql) in SQL Editor and verify Security Advisor."

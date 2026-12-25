@@ -1,9 +1,13 @@
+import 'dart:math';
+
 import 'package:flutter/widgets.dart';
 
+import '../ui/hero_button.dart';
 import '../ui/l10n.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
+import '../ui/word_pop.dart';
 import 'account.dart';
 import 'exam.dart';
 import 'intro.dart';
@@ -11,7 +15,7 @@ import 'legal.dart';
 import 'login.dart';
 import 'open.dart';
 
-/// Four steps: Sana-style animated welcome hero, social login (can be skipped), exam, then goal.
+/// Four steps: welcome with English words popping by and the laptop on its books, social login (can be skipped), exam, then goal.
 /// Whoever chose an exam before goes from the welcome, or the login, straight to Today.
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
@@ -21,6 +25,7 @@ class Onboarding extends StatefulWidget {
 
 class _OnboardingState extends State<Onboarding> {
   int _step = 0;
+  late final _words = WordPop.pick(Scope.read(context).book, Random());
 
   void _start({bool test = false}) {
     final nav = Navigator.of(context), s = Scope.read(context);
@@ -54,14 +59,11 @@ class _OnboardingState extends State<Onboarding> {
           nav: false,
           centered: true,
           left: [
-            Row(spacing: 10, children: [
-              const AppMark(34),
-              Expanded(child: Text('Hafızamda', style: T.headline.on(ice.ink2))),
-            ]),
-            h(L.t(context, 'Kelimeleri gerçekten öğren.', 'Actually learn your words.')),
+            WordPop(_words),
+            Semantics(header: true, child: Text(L.t(context, 'Kelimeleri gerçekten öğren.', 'Actually learn your words.'), style: T.title.on(ice.ink))),
             Text(
-              L.t(context, 'YDS, YÖKDİL, TOEFL ve IELTS için günde birkaç dakikalık akıllı tekrar.', 'Smart spaced repetition in minutes a day for YDS, YÖKDİL, TOEFL & IELTS.'),
-              style: T.body.on(ice.ink2),
+              L.t(context, 'YDS, YÖKDİL, TOEFL ve IELTS için günde birkaç dakika.', 'Minutes a day for YDS, YÖKDİL, TOEFL and IELTS.'),
+              style: T.sub.on(ice.ink2),
             ),
             if (isWide(context)) const IntroFeatures(),
           ],
@@ -70,7 +72,7 @@ class _OnboardingState extends State<Onboarding> {
             if (!isWide(context)) const IntroFeatures(),
           ],
           footer: Column(mainAxisSize: MainAxisSize.min, children: [
-            PrimaryButton(known ? L.t(context, 'Devam Et', 'Continue') : L.t(context, 'Başla', 'Get Started'), onTap: _afterWelcome),
+            HeroButton(known ? L.t(context, 'Devam Et', 'Continue') : L.t(context, 'Başla', 'Get Started'), onTap: _afterWelcome),
             // Later on the backup is under Profile, where its owner sees what it would replace.
             if (!known) LinkButton(L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
           ]),
@@ -83,13 +85,12 @@ class _OnboardingState extends State<Onboarding> {
           key: const ValueKey(2),
           nav: false,
           left: [
-            const Align(alignment: Alignment.centerLeft, child: AppMark(64)),
             h(L.t(context, 'Hangi sınava hazırlanıyorsun?', 'Which exam are you studying for?')),
             Text(L.t(context, 'Kelimelerini ve günlük hedefini buna göre seçeriz.', 'We tailor your word deck and daily goal to match.'), style: T.body.on(ice.ink2)),
           ],
           right: [const ExamList()],
           footer: Column(mainAxisSize: MainAxisSize.min, children: [
-            PrimaryButton(L.t(context, 'Devam Et', 'Continue'), onTap: () => setState(() => _step = 3)),
+            HeroButton(L.t(context, 'Devam Et', 'Continue'), onTap: () => setState(() => _step = 3)),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, spacing: 12, children: [
@@ -110,7 +111,7 @@ class _OnboardingState extends State<Onboarding> {
           ],
           right: [const DateRow(), const GoalPicker(), const PlanNote(), PlacementRow(onTap: () => _start(test: true))],
           footer: Column(mainAxisSize: MainAxisSize.min, children: [
-            PrimaryButton(L.t(context, 'Uygulamayı Keşfet', 'Explore App'), onTap: _start),
+            HeroButton(L.t(context, 'Uygulamayı Keşfet', 'Explore App'), onTap: _start),
             LinkButton(L.t(context, 'Geri', 'Back'), onTap: () => setState(() => _step = 2)),
           ]),
         ),
@@ -140,13 +141,6 @@ class _OnboardingState extends State<Onboarding> {
 }
 
 /// The iceberg: the word you see, and the meaning under the water.
-class AppMark extends StatelessWidget {
-  const AppMark(this.size, {super.key});
-  final double size;
-  @override
-  Widget build(BuildContext context) => ExcludeSemantics(child: CustomPaint(size: Size.square(size), painter: const AppMarkPainter()));
-}
-
 class AppMarkPainter extends CustomPainter {
   const AppMarkPainter({this.square = false, this.symbolOnly = false});
 

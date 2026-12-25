@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../data/words.dart';
 import '../ui/falling_words.dart';
+import '../ui/hero_button.dart';
 import '../ui/l10n.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
@@ -528,7 +529,7 @@ class _TagPill extends StatelessWidget {
       );
 }
 
-/// Compact Sana-style 2x2 capability grid for the welcome screen.
+/// What the app does: a strip of four on a phone, with a line of explanation each where there is room.
 class IntroFeatures extends StatelessWidget {
   const IntroFeatures({super.key});
 
@@ -553,6 +554,21 @@ class IntroFeatures extends StatelessWidget {
           ]),
         );
 
+    if (!isWide(context) && MediaQuery.textScalerOf(context).scale(10) <= 12) {
+      return Frost(
+        radius: 22,
+        padding: const EdgeInsets.fromLTRB(4, 12, 4, 11),
+        child: Row(children: [
+          for (final (icon, title, _) in items)
+            Expanded(
+              child: Column(spacing: 5, children: [
+                Icon(icon, size: 20, color: ice.tint),
+                FittedBox(fit: BoxFit.scaleDown, child: Text(title, style: T.note.bold.on(ice.ink))),
+              ]),
+            ),
+        ]),
+      );
+    }
     return Column(spacing: 10, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 10, children: [Expanded(child: cell(items[0])), Expanded(child: cell(items[1]))]),
       Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 10, children: [Expanded(child: cell(items[2])), Expanded(child: cell(items[3]))]),
@@ -568,7 +584,7 @@ class IntroPreviewPage extends StatelessWidget {
     final ice = Ice.of(context);
     return SubPage(
       title: 'Hafızamda',
-      footer: PrimaryButton(L.t(context, 'Devam Et', 'Continue'), onTap: () => Navigator.of(context).pop()),
+      footer: HeroButton(L.t(context, 'Devam Et', 'Continue'), onTap: () => Navigator.of(context).pop()),
       children: [
         Text(L.t(context, 'Akademik sınav kelimelerini günde birkaç dakikada öğren ve gerçekten bildiğini kanıtla.', 'Learn academic exam words in minutes a day, and prove you really know them.'), style: T.body.on(ice.ink2)),
         const IntroHero(bleed: 20),

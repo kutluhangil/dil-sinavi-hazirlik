@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:dilsinavihazirlik/data/words.dart';
 import 'package:dilsinavihazirlik/logic/questions.dart';
 import 'package:dilsinavihazirlik/logic/store.dart';
@@ -12,6 +14,7 @@ import 'package:dilsinavihazirlik/ui/l10n.dart';
 import 'package:dilsinavihazirlik/ui/motion.dart';
 import 'package:dilsinavihazirlik/ui/parts.dart';
 import 'package:dilsinavihazirlik/ui/theme.dart';
+import 'package:dilsinavihazirlik/ui/word_pop.dart';
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoSwitch;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
@@ -570,6 +573,29 @@ void main() {
       debugDefaultTargetPlatformOverride = null;
     }
   }
+
+  test('a hundred different words pop by, and no line is much longer than another', () {
+    final words = WordPop.pick(Fixture().store.book, Random(1));
+    expect((words.length, words.toSet().length), (WordPop.count, WordPop.count));
+    final lines = [for (var i = 0; i < words.length; i += WordPop.perLine) words[i].length + words[i + 1].length];
+    expect(lines.reduce(max) - lines.reduce(min), lessThanOrEqualTo(4));
+    expect(WordPop.pick(Fixture().store.book, Random(2)), isNot(words));
+  });
+
+  testWidgets('the words at the top go on by themselves, and stand still with less motion', (t) async {
+    Set<String> seen() => {for (final e in find.descendant(of: find.byType(WordPop), matching: find.byType(Text)).evaluate()) (e.widget as Text).data!};
+    await open(t, Fixture(), still: false);
+    final first = seen();
+    for (var i = 0; i < 60; i++) {
+      await t.pump(const Duration(milliseconds: 100));
+    }
+    expect(seen().intersection(first), isEmpty);
+    await t.pumpWidget(const SizedBox());
+    await open(t, Fixture());
+    final quiet = seen();
+    await t.pump(const Duration(seconds: 6));
+    expect(seen(), quiet);
+  });
 
   testWidgets('iPhone offers Apple and Google, and closing the sheet changes nothing', (t) => on(TargetPlatform.iOS, () async {
         final f = Fixture();

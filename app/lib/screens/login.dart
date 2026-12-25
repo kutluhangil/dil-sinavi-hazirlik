@@ -6,9 +6,9 @@ import '../services/services.dart';
 import '../ui/l10n.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
+import '../ui/word_cards.dart';
 import 'account.dart';
 import 'legal.dart';
-import 'onboarding.dart';
 import 'open.dart';
 import 'words.dart';
 
@@ -19,56 +19,49 @@ class LoginStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cloud = Scope.of(context).cloud, ice = Ice.of(context);
+    final store = Scope.of(context), cloud = store.cloud, ice = Ice.of(context), wide = isWide(context), screen = MediaQuery.sizeOf(context).height;
+    // On a low screen, or with very large letters, the buttons scroll with the page instead of filling it.
+    final low = screen < 600 || MediaQuery.textScalerOf(context).scale(10) > 15;
+    final cards = WordCards(WordCards.pick(store.book), height: wide ? 320 : (screen * .3).clamp(150, 290));
+    final ways = [
+      SocialSignIn(onDone: onContinue),
+      if (cloud.hasEmailCode) ...[
+        if (cloud.providers.isNotEmpty) const OrLine(),
+        GlassButton(
+          L.t(context, 'E-posta kodu ile devam et', 'Continue with an email code'),
+          icon: CupertinoIcons.mail_solid,
+          onTap: () async {
+            await push(context, const SignInPage());
+            if (context.mounted && cloud.signedIn) onContinue();
+          },
+        ),
+      ],
+      const LegalLinks(),
+    ];
     return Panes(
       key: const ValueKey('login'),
       nav: false,
       centered: true,
       left: [
-        const Align(alignment: Alignment.centerLeft, child: AppMark(52)),
+        if (!wide) cards,
         Semantics(header: true, child: Text(L.t(context, 'Hesabınla giriş yap', 'Sign in to your account'), style: T.large.on(ice.ink))),
         Text(
           L.t(context, 'İlerlemen yedeklenir, cihazların arasında kaldığın yerden devam edersin.', 'Your progress is backed up, and you pick up where you left off on any device.'),
           style: T.body.on(ice.ink2),
         ),
-        Frost(
-          radius: 22,
-          padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 12, children: [
-            const IconTile(CupertinoIcons.lock_shield_fill, Color(0xFF2E7D6B)),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, spacing: 2, children: [
-                Text(L.t(context, 'Gizlilik öncelikli', 'Privacy first'), style: T.sub.bold.on(ice.ink)),
-                Text(L.t(context, 'Reklam ve izleme yok. Hesabını ve tüm verilerini istediğin an silebilirsin.', 'No ads, no tracking. Delete your account and all data anytime.'), style: T.note.on(ice.ink2)),
-              ]),
-            ),
-          ]),
-        ),
+        Row(crossAxisAlignment: CrossAxisAlignment.start, spacing: 8, children: [
+          Icon(CupertinoIcons.lock_fill, size: 15, color: ice.tint),
+          Expanded(child: Text(L.t(context, 'Reklam ve izleme yok. Hesabını ve tüm verilerini istediğin an silebilirsin.', 'No ads, no tracking. Delete your account and all data anytime.'), style: T.note.on(ice.ink2))),
+        ]),
+        if (low) ...ways,
       ],
-      right: [
-        Frost(
-          radius: 28,
-          padding: const EdgeInsets.all(18),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 12, children: [
-            SocialSignIn(onDone: onContinue),
-            if (cloud.hasEmailCode) ...[
-              if (cloud.providers.isNotEmpty) const OrLine(),
-              GlassButton(
-                L.t(context, 'E-posta kodu ile devam et', 'Continue with an email code'),
-                icon: CupertinoIcons.mail_solid,
-                onTap: () async {
-                  await push(context, const SignInPage());
-                  if (context.mounted && cloud.signedIn) onContinue();
-                },
-              ),
-            ],
-          ]),
-        ),
-        const LegalLinks(),
-      ],
-      footer: Column(mainAxisSize: MainAxisSize.min, children: [
-        GlassButton(L.t(context, 'Şimdilik atla', 'Skip for now'), onTap: onContinue),
-        LinkButton(L.t(context, 'Geri', 'Back'), onTap: onBack),
+      right: [if (wide) cards],
+      footer: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, spacing: 10, children: [
+        if (!low) ...ways,
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, spacing: 12, children: [
+          LinkButton(L.t(context, 'Geri', 'Back'), alignment: Alignment.centerLeft, onTap: onBack),
+          Flexible(child: LinkButton(L.t(context, 'Şimdilik atla', 'Skip for now'), alignment: Alignment.centerRight, onTap: onContinue)),
+        ]),
       ]),
     );
   }
@@ -77,13 +70,20 @@ class LoginStep extends StatelessWidget {
 class LegalLinks extends StatelessWidget {
   const LegalLinks({super.key});
   @override
-  Widget build(BuildContext context) => Wrap(
-        alignment: WrapAlignment.center,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(L.t(context, 'Devam ederek kabul edersin: ', 'By continuing you accept: '), style: T.note.on(Ice.of(context).ink2)),
-          LinkButton(L.t(context, 'Gizlilik ve koşullar', 'Privacy & terms'), onTap: () => push(context, const LegalIndex())),
-        ],
+  Widget build(BuildContext context) => Tap(
+        onTap: () => push(context, const LegalIndex()),
+        radius: 12,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: 44),
+          alignment: Alignment.center,
+          child: Text.rich(
+            TextSpan(text: L.t(context, 'Devam ederek kabul edersin: ', 'By continuing you accept: '), children: [
+              TextSpan(text: L.t(context, 'Gizlilik ve koşullar', 'Privacy & terms'), style: T.note.bold.on(Ice.of(context).tint)),
+            ]),
+            textAlign: TextAlign.center,
+            style: T.note.on(Ice.of(context).ink2),
+          ),
+        ),
       );
 }
 

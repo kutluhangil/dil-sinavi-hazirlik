@@ -321,7 +321,7 @@ Kontrol tarihi 23 Aralık 2026. Şartlar değişir; başvurudan hemen önce yeni
 
 - [x] Geliştirici üyeliği, yıllık 99 USD ([kaynak](https://developer.apple.com/programs/whats-included/))
 - [ ] Xcode 26 veya üstü ve iOS 26 SDK; en düşük hedef iOS 13 ([kaynak](https://developer.apple.com/news/upcoming-requirements/)). Biz iPhone Duo için Xcode 27.1 kullanacağız
-- [x] Üçüncü taraf girişi yok, yalnız e-posta kodu planlı; bu yüzden Apple ile Giriş zorunluluğu (4.8) doğmaz
+- [x] Google ile giriş olduğu için iPhone'da Apple ile giriş de var, aynı boyda ve üstte (4.8)
 - [x] Hesap gerektirmeyen özellikler girişsiz çalışır (5.1.1). (S) Hesap uygulama içinden silinir
 - [ ] (S) İnceleme için demo hesabı, açık sunucu, görünür ve çalışan abonelikler (2.1)
 - [ ] Ad en çok 30 karakter; ekran görüntüleri uygulamayı kullanımda gösterir, kişiler kurgusaldır (2.3)

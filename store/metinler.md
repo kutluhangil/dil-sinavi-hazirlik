@@ -7,6 +7,9 @@
 | Kısa açıklama (Android) | YDS, YÖKDİL, TOEFL ve IELTS için akademik kelimeleri günde birkaç dakikada öğren | 80 |
 | Anahtar kelimeler (iOS) | yds,yökdil,toefl,ielts,pte,etep,ingilizce,kelime,akademik,ezber,kart,tekrar | 100 |
 | Kategori | Eğitim | |
+| Destek adresi (iOS) | https://dil-sinavi.kutluhangil.dev/destek.html | |
+| Gizlilik adresi | https://dil-sinavi.kutluhangil.dev/gizlilik.html | |
+| Telif (iOS) | 2026 Kutluhan Gül | |
 
 ## Açıklama
 
@@ -23,10 +26,15 @@ Kartı sağa kaydır: biliyorum. Sola kaydır: bilmiyorum, yarın yeniden gelsin
 • Sınav tarihine göre plan, günlük hedef, seri, seviye ve ödüller
 • Seni zorlayan kelimelerle ayrı tur
 • Yedek al, yeni telefonunda geri yükle
-• İnternetsiz çalışır, hesap istemez, veri toplamaz, reklam yok
+• İstersen Apple veya Google ile gir: ilerlemen yedeklenir, yeni telefonunda kaldığın yerden sürer
+• İnternetsiz çalışır, hesap şart değil, reklam ve izleme yok
 • Koyu görünüm, büyük yazı, ekran okuyucu ve katlanır telefon desteği
 
 Bağımsız bir uygulamadır. ÖSYM, ETS, Pearson, British Council, IDP ve Cambridge ile bağlantısı yoktur; sınav adları sahiplerine aittir.
+
+## İnceleme notu (App Review, Sign-in required kapalı)
+
+The app works fully without an account: tap "Başla", then "Şimdilik atla". Signing in with Apple or Google is optional and only backs up the learning progress. Account deletion: Profil > Ayarlar > Hesabımı sil. There are no purchases and no ads. The app is not affiliated with ÖSYM, ETS, Pearson, the British Council, IDP or Cambridge.
 
 ## Görseller
 

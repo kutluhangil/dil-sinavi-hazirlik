@@ -140,8 +140,9 @@ class _LookScope extends StatelessWidget {
   }
 }
 
+/// Every start begins on the welcome page, also for people who already use the app.
 class _HomeGate extends StatelessWidget {
   const _HomeGate();
   @override
-  Widget build(BuildContext context) => Scope.of(context).onboarded ? const Shell() : const Onboarding();
+  Widget build(BuildContext context) => Scope.of(context).entered ? const Shell() : const Onboarding();
 }

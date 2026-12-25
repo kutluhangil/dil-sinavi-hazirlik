@@ -11,7 +11,8 @@ import 'legal.dart';
 import 'login.dart';
 import 'open.dart';
 
-/// Four steps: Sana-style animated welcome hero, social login (with temporary skip), exam, then goal.
+/// Four steps: Sana-style animated welcome hero, social login (can be skipped), exam, then goal.
+/// Whoever chose an exam before goes from the welcome, or the login, straight to Today.
 class Onboarding extends StatefulWidget {
   const Onboarding({super.key});
   @override
@@ -36,9 +37,16 @@ class _OnboardingState extends State<Onboarding> {
     return cloud.canSignIn && !cloud.signedIn;
   }
 
+  void _afterWelcome() => _asksLogin ? setState(() => _step = 1) : _afterLogin();
+
+  void _afterLogin() {
+    final s = Scope.read(context);
+    s.onboarded ? s.enter() : setState(() => _step = 2);
+  }
+
   @override
   Widget build(BuildContext context) {
-    final ice = Ice.of(context);
+    final ice = Ice.of(context), known = Scope.of(context).onboarded;
     Widget h(String t) => Semantics(header: true, child: Text(t, style: T.large.on(ice.ink)));
     final page = switch (_step) {
       0 => Panes(
@@ -62,12 +70,13 @@ class _OnboardingState extends State<Onboarding> {
             if (!isWide(context)) const IntroFeatures(),
           ],
           footer: Column(mainAxisSize: MainAxisSize.min, children: [
-            PrimaryButton(L.t(context, 'Başla', 'Get Started'), onTap: () => setState(() => _step = _asksLogin ? 1 : 2)),
-            LinkButton(L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
+            PrimaryButton(known ? L.t(context, 'Devam Et', 'Continue') : L.t(context, 'Başla', 'Get Started'), onTap: _afterWelcome),
+            // Later on the backup is under Profile, where its owner sees what it would replace.
+            if (!known) LinkButton(L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
           ]),
         ),
       1 => LoginStep(
-          onContinue: () => setState(() => _step = 2),
+          onContinue: _afterLogin,
           onBack: () => setState(() => _step = 0),
         ),
       2 => Panes(

@@ -67,6 +67,37 @@ void main() {
     expect(find.text(f.store.book.words[f.store.queue().first]!.lemma), findsOneWidget);
   });
 
+  testWidgets('every start begins on the welcome page; whoever is signed in goes from there to Today', (t) async {
+    final f = Fixture(cloud: FakeCloud(email: 'a@example.com'))..store.finishOnboarding();
+    f.store = f.make(); // The app was closed and opened again.
+    await open(t, f);
+    expect(find.text('Kelimeleri gerçekten öğren.'), findsOneWidget);
+    expect(find.text('Yedekten geri yükle'), findsNothing);
+    await tap(t, find.text('Devam Et'));
+    expect((find.text('Hesabınla giriş yap').evaluate().length, find.text('Hangi sınava hazırlanıyorsun?').evaluate().length), (0, 0));
+    expect(find.text('Bugün'), findsWidgets);
+    // Coming back from the background is not a new start.
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await t.pump();
+    expect(find.text('Kelimeleri gerçekten öğren.'), findsNothing);
+  });
+
+  testWidgets('without an account the login comes after the welcome, and the exam is not asked again', (t) async {
+    for (final button in ['Şimdilik atla', 'Google ile Giriş Yap']) {
+      final f = Fixture()..store.finishOnboarding();
+      f.store = f.make();
+      await t.pumpWidget(const SizedBox());
+      await open(t, f);
+      await tap(t, find.text('Devam Et'));
+      expect(find.text('Hesabınla giriş yap'), findsOneWidget);
+      await tap(t, find.text(button));
+      expect(find.text('Hangi sınava hazırlanıyorsun?'), findsNothing);
+      expect(find.text('Bugün'), findsWidgets);
+      expect(f.cloud.signedIn, button != 'Şimdilik atla');
+    }
+  });
+
   testWidgets('swipes answer, save and go back', (t) async {
     final f = Fixture()..store.finishOnboarding();
     await open(t, f);

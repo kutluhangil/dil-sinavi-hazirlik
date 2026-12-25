@@ -15,7 +15,7 @@ Kod hazır, anahtarsız derlemede kapalı. Bu klasördeki `gizlilik.md`, `kosull
 ## Açma sırası
 
 1. [x] **Proje** `hafizamda-app` (Spark, faturalama kapalı), iOS ve Android uygulaması, Firestore `europe-west3` (silme koruması açık), erişim kuralları yayında. Kurallar değişirse: `cd firebase && npx firebase deploy --only firestore:rules --project hafizamda-app`.
-2. [x] **Google** açık; onay ekranı yayında (In production). Android imza SHA-1'leri: yükleme ve deneme anahtarı eklendi. [ ] Play imza anahtarının SHA-1'i, Play kaydı açılınca Project settings, Android uygulaması altına eklenecek; yoksa Play'den inen sürümde giriş çalışmaz.
+2. [x] **Google** açık; onay ekranı yayında (In production). Ana sayfa, gizlilik ve koşullar adresleri ile `kutluhangil.dev` alanı girildi. [ ] Hesaplı yasal metinler siteye çıkınca Google Auth Platform, Branding, "Verify branding" yapılacak; o zamana kadar Google uygulama adını onaylı göstermez. Android imza SHA-1'leri: yükleme ve deneme anahtarı eklendi. [ ] Play imza anahtarının SHA-1'i, Play kaydı açılınca Project settings, Android uygulaması altına eklenecek; yoksa Play'den inen sürümde giriş çalışmaz.
 3. [x] **Apple** açık; giriş için bu yeter. [ ] Hesap silinince Apple izninin geri alınması için Authentication, Sign-in method, Apple içinde Services ID ve "OAuth code flow" (Team ID, Key ID, .p8) dolmalı. Adımlar: [yapılacak.md](../../yapılacak.md), bölüm 6.
 4. [x] `app/config/release.json` yazıldı (git dışı, örnek: `release.example.json`; değerler Firebase, Project settings altında). Google'ın ters istemci kimliği `Info.plist` içinde. Derleme: `--dart-define-from-file=config/release.json`.
 5. Mağaza paketi mutlaka bu dosyayla derlenir; dosyasız derlemede giriş görünmez.

@@ -370,8 +370,17 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Whether the welcome page of this start is behind us. Not saved: the next start shows it again.
+  bool get entered => onboarded && _entered;
+  bool _entered = false;
+
+  void enter() {
+    _entered = true;
+    notifyListeners();
+  }
+
   void finishOnboarding({bool markTourDone = true}) {
-    onboarded = true;
+    onboarded = _entered = true;
     db.set('onboarded', '1');
     if (markTourDone) {
       tourDone = true;
@@ -841,6 +850,7 @@ class Store extends ChangeNotifier {
         days: b.days,
         lists: b.lists);
     _readSettings();
+    _entered = true;
     _last = null;
     _load();
     planReminders();

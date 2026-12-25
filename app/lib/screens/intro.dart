@@ -539,7 +539,7 @@ class IntroFeatures extends StatelessWidget {
       (CupertinoIcons.sparkles, L.t(context, 'Öğren', 'Learn'), L.t(context, 'FSRS ile kalıcı tekrar', 'Lasting recall with FSRS')),
       (CupertinoIcons.checkmark_shield_fill, L.t(context, 'Kanıtla', 'Prove'), L.t(context, 'Uyarlanabilir hızlı kontrol', 'Adaptive quick checks')),
       (CupertinoIcons.doc_text_fill, L.t(context, 'Prova', 'Practise'), L.t(context, 'Sınav tipi sorular', 'Exam-style questions')),
-      (CupertinoIcons.wifi_slash, L.t(context, 'Çevrimdışı', 'Offline'), L.t(context, 'Hesapsız ve reklamsız', 'No account, no ads')),
+      (CupertinoIcons.wifi_slash, L.t(context, 'Çevrimdışı', 'Offline'), L.t(context, 'Reklamsız, hesap şart değil', 'No ads, account optional')),
     ];
     Widget cell((IconData, String, String) item) => Frost(
           radius: 20,

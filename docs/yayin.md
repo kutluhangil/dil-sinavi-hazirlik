@@ -20,15 +20,31 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 5. Android'de kademeli (%5 → %20 → %50 → %100), iOS'ta 7 günlük aşamalı yayınla.
 6. iOS ana ekran widget'ı: `DailyWidget` hedefi ve `group.app.dilsinavihazirlik` App Group projede ayarlı; widget'ı gerçek telefonda dene.
 
-## Mağaza beyanları (sunucusuz sürüm)
+## Mağaza beyanları (hesaplı ilk sürüm)
 
 | Soru | Yanıt |
 |---|---|
-| Toplanan veri | Yok |
+| Toplanan veri | E-posta, kullanıcı kimliği, oyun içeriği (ilerleme); Google'dan gelirse ad. Hepsi kimliğe bağlı, yalnız uygulama işlevi |
 | İzleme, reklam | Yok |
-| Hesap | Yok |
+| Hesap | İsteğe bağlı; uygulama içinden silinir. Play'in istediği silme adresi: destek sayfası |
 | Uygulama içi satın alma | Yok |
 | Şifreleme | Yalnız muaf kullanım (`ITSAppUsesNonExemptEncryption` false) |
 | Hedef kitle | 18+ |
 
-Hesaplar açılınca bu tablo değişir: [sunucu-fazi/README.md](sunucu-fazi/README.md), madde 7. Uygulama paketinde Firebase ve RevenueCat kitaplıkları bulunur ama anahtarsız derlemede başlatılmaz. Mağaza formunu doldururken kitaplıkların kendi bildirimlerini de kontrol et.
+Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı hâlleriyle değişmeden paket gönderilmez: [sunucu-fazi/README.md](sunucu-fazi/README.md), madde 6 ve 7.
+
+## Yayın rehberi ve Apple giriş belgesiyle karşılaştırma (25 Aralık 2026)
+
+| Madde | Durum |
+|---|---|
+| Paket adı, sürüm ve yapı numarası, ikonlar | Hazır |
+| Android imzası ve `.aab` | Hazır |
+| İzinler | iOS'ta izin metni isteyen özellik yok; Android'de internet, bildirim ve yeniden başlatma |
+| Ekran görüntüleri | Hazır. Rehberdeki ölçüler eski; Apple artık orta boy Dynamic Island (1206 x 2622) ve iPad 13 inç istiyor |
+| Ad, açıklama, anahtar kelime, destek, gizlilik, telif, inceleme notu | Hazır: [metinler.md](../store/metinler.md) |
+| Apple ile giriş: neden gerektiği yazılı, atlanabilir, düğme sistemden, Google ile aynı boyda | Hazır |
+| Hangi hesapla girildiği görünür, çıkış ve silme var | Hazır |
+| Silmede Apple izninin geri alınması | Kod hazır, Apple anahtarı bekliyor |
+| App Store kaydı, dağıtım sertifikası, arşiv, TestFlight, App Privacy, yaş anketi, ülke ve fiyat | Yapılmadı |
+| Play kaydı, veri güvenliği, 12 kişiyle 14 gün kapalı test | Yapılmadı, iOS'tan sonra |
+| Banka hesabı, abonelik | Gerekmez; uygulama ücretsiz |

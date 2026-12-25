@@ -63,6 +63,7 @@ class Store extends ChangeNotifier {
     photoBytes = _decodeB64(s['photo_b64']);
     lang = AppLang.byCode(s['lang']);
     tourDone = s['tour_done'] == '1';
+    _bloomed = int.tryParse(s['bloomed'] ?? '');
     matchesCompleted = int.tryParse(s['matches_done'] ?? '') ?? 0;
     unlockedIds = {for (final id in jsonDecode(s['unlocked_achievements'] ?? '[]') as List) id as String};
     perfect = s['perfect'] == '1';
@@ -96,6 +97,7 @@ class Store extends ChangeNotifier {
   late Exam exam;
   DateTime? examDate;
   late int goal, rounds, finishedRounds;
+  int? _bloomed;
 
   /// Shown on the profile only; never leaves the phone except in the user's own backup.
   String? name;
@@ -431,6 +433,14 @@ class Store extends ChangeNotifier {
   /// Today's target: the chosen goal, or less when there is not that much to study.
   int get target => max(1, min(goal, doneToday + queue().length));
   bool get doneForToday => days[today]?.complete ?? false;
+
+  /// The flower on the first screen still has to celebrate today; it does so once.
+  bool get bloomDue => doneForToday && _bloomed != today;
+  void markBloomed() {
+    _bloomed = today;
+    db.set('bloomed', '$today');
+    notifyListeners();
+  }
 
   // ---------- Reviews ----------
   ({CardRow? before, EventRow event})? _last;

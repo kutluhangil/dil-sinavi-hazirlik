@@ -5,22 +5,38 @@ import '../data/words.dart';
 import '../logic/rules.dart';
 import '../logic/store.dart';
 import '../ui/l10n.dart';
+import '../ui/lotus.dart';
 import '../ui/mascot.dart';
+import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'achievements.dart';
 import 'open.dart';
 import 'stats.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  bool _confetti = false;
+
+  void _bloomed() {
+    if (!mounted) return;
+    final s = Scope.read(context)..markBloomed();
+    if (calm(context)) return;
+    buzz(s, strong: true);
+    setState(() => _confetti = true);
+  }
 
   @override
   Widget build(BuildContext context) {
     final s = Scope.of(context), ice = Ice.of(context), done = s.doneToday, target = s.target, streak = s.currentStreak, wide = isWide(context);
     final height = MediaQuery.sizeOf(context).height;
-    // Held sideways the ring gives way, so the button below it stays on the screen.
-    final ring = (height - 328).clamp(82.0, wide ? 264.0 : height < 720 ? 162.0 : 208.0);
+    // Held sideways the flower gives way, so the button below it stays on the screen.
+    final flower = wide ? (height - 344).clamp(82.0, 280.0) : (height - 440).clamp(150.0, 268.0);
     final weak = s.weak.length, left = s.daysLeft, plan = s.plan;
 
     final head = Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -41,46 +57,23 @@ class HomeScreen extends StatelessWidget {
       ),
     ]);
 
-    return Panes(
+    final page = Panes(
       left: [
         head,
         Frost(
-          radius: 22,
-          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-          child: _Week(today: s.today, progress: (d) {
-            final row = s.days[d];
-            if (row == null) return 0;
-            return row.complete ? 1 : (row.words / (d == s.today ? target : s.goal)).clamp(0, .95).toDouble();
-          }),
+          radius: 30,
+          padding: const EdgeInsets.fromLTRB(8, 14, 8, 8),
+          child: Column(children: [
+            _Week(today: s.today, progress: (d) {
+              final row = s.days[d];
+              if (row == null) return 0;
+              return row.complete ? 1 : (row.words / (d == s.today ? target : s.goal)).clamp(0, .95).toDouble();
+            }),
+            const SizedBox(height: 10),
+            LotusProgress(day: s.today, done: done, target: target, size: flower, full: s.doneForToday, celebrate: s.bloomDue, onBloom: _bloomed),
+          ]),
         ),
-        Center(
-          child: Semantics(
-            label: L.t(context, 'Bugün $target kelimeden $done tanesi tamam', '$done of $target words done today'),
-            excludeSemantics: true,
-            child: Container(
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: ice.dark ? const Color(0x990D1828) : const Color(0xC8FFFFFF),
-                border: Border.all(color: ice.edge, width: .75),
-                boxShadow: [BoxShadow(color: ice.shadow, blurRadius: 18, offset: const Offset(0, 8))],
-              ),
-              padding: const EdgeInsets.all(6),
-              child: Ring(
-                value: done / target,
-                size: ring,
-                stroke: ring * .11,
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text('$done', style: T.large.on(ice.ink).copyWith(fontSize: ring * .3, height: 1.05, letterSpacing: -ring * .012)),
-                    SizedBox(width: ring * .56, child: FittedBox(fit: BoxFit.scaleDown, child: Text(L.t(context, '$target kelimeden', 'of $target words'), style: T.sub.on(ice.ink2)))),
-                  ]),
-                ),
-              ),
-            ),
-          ),
-        ),
-        PrimaryButton(
+        WordButton(
           s.doneForToday
               ? L.t(context, 'Bir Tur Daha', 'Another Round')
               : done == 0
@@ -160,6 +153,10 @@ class HomeScreen extends StatelessWidget {
         if (wide) const StudyCard(),
       ],
     );
+    return Stack(children: [
+      Positioned.fill(child: page),
+      if (_confetti) Positioned.fill(child: Confetti(onDone: () => setState(() => _confetti = false))),
+    ]);
   }
 }
 
@@ -179,7 +176,7 @@ class _Week extends StatelessWidget {
             excludeSemantics: true,
             child: Column(spacing: 6, children: [
               Text(initials[i], textScaler: MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.4), style: T.note.bold.on(monday + i == today ? ice.tint : ice.ink2)),
-              Ring(value: progress(monday + i), size: 32, stroke: 5),
+              LotusDay(value: progress(monday + i), size: 32, ahead: monday + i > today),
             ]),
           ),
         ),

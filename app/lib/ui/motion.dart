@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/widgets.dart';
 
+import 'falling_words.dart' show BadgeColour;
 import 'parts.dart';
 import 'theme.dart';
 
@@ -170,4 +171,85 @@ class _Crystals extends CustomPainter {
 
   @override
   bool shouldRepaint(_Crystals o) => o.ice != ice;
+}
+
+/// Paper in the colours of the word badges: two shots from below the middle, then a slow fall.
+class Confetti extends StatefulWidget {
+  const Confetti({super.key, required this.onDone});
+  final VoidCallback onDone;
+  @override
+  State<Confetti> createState() => _ConfettiState();
+}
+
+class _ConfettiState extends State<Confetti> with SingleTickerProviderStateMixin {
+  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 3600));
+
+  @override
+  void initState() {
+    super.initState();
+    _c.forward().whenComplete(() {
+      if (mounted) widget.onDone();
+    });
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(child: RepaintBoundary(child: CustomPaint(size: Size.infinite, painter: _Paper(_c))));
+}
+
+class _Paper extends CustomPainter {
+  _Paper(this.time) : super(repaint: time);
+  final Animation<double> time;
+
+  static final _all = () {
+    final r = Random(21), colours = [for (final c in BadgeColour.values) c.fill, const Color(0xFFE2BC4B)];
+    return [
+      for (var i = 0; i < 120; i++)
+        (
+          left: i.isEven,
+          wait: r.nextDouble() * .22,
+          angle: .95 + r.nextDouble() * .55,
+          speed: .75 + r.nextDouble() * .75,
+          size: 5 + r.nextDouble() * 6,
+          turn: r.nextDouble() * 6,
+          spin: 3 + r.nextDouble() * 7,
+          sway: r.nextDouble() * 6,
+          round: i % 5 == 0,
+          colour: colours[i % colours.length],
+        ),
+    ];
+  }();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final now = time.value * 3.6;
+    if (now <= 0 || time.isCompleted) return;
+    final paint = Paint();
+    for (final p in _all) {
+      final t = now - p.wait;
+      if (t <= 0) continue;
+      // Air slows the shot; what is left is the fall.
+      final way = (1 - exp(-3.2 * t)) / 3.2, reach = size.height * 1.9 * p.speed;
+      final x = (p.left ? size.width * .06 : size.width * .94) + (p.left ? 1 : -1) * cos(p.angle) * reach * way * .8 + sin(t * 2.4 + p.sway) * 12 * min(1, t);
+      final y = size.height * .74 - sin(p.angle) * reach * way + 70 * t * t;
+      if (y > size.height + 20) continue;
+      paint.color = p.colour.withValues(alpha: (1 - (now - 2.7) / .9).clamp(0, 1));
+      canvas
+        ..save()
+        ..translate(x, y)
+        ..rotate(p.turn + p.spin * t * .5)
+        // A sheet of paper turning over.
+        ..scale(1, cos(p.turn + p.spin * t).abs() * .85 + .15);
+      p.round ? canvas.drawCircle(Offset.zero, p.size * .5, paint) : canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: p.size * 1.5, height: p.size), const Radius.circular(2)), paint);
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Paper o) => false;
 }

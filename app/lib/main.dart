@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations, Material, MaterialApp, MaterialType, ThemeData, ThemeMode;
@@ -33,6 +34,9 @@ Future<void> main() async {
     homeWidget: DeviceHomeWidget(),
     appIconSwitcher: DeviceAppIconSwitcher(),
   );
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const ['Instrument Serif'], await rootBundle.loadString('assets/fonts/InstrumentSerif-OFL.txt'));
+  });
   runApp(App(store: store));
   store.refreshWidget();
   SlowPhoneWatch(store).start();

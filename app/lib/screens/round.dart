@@ -186,7 +186,7 @@ class _RoundScreenState extends State<RoundScreen> {
               Expanded(child: GlassButton(L.t(context, 'Bilmiyorum', 'Don\'t Know'), icon: CupertinoIcons.xmark, iconColor: ice.no, onTap: () => _card.currentState?.throwTo(Way.unknown))),
               Expanded(child: GlassButton(L.t(context, 'Biliyorum', 'I Know'), icon: CupertinoIcons.checkmark_alt, onTap: () => _card.currentState?.throwTo(Way.know))),
             ])
-          : PrimaryButton(L.t(context, 'Anlamını Göster', 'Show Meaning'), onTap: s.flip),
+          : WordButton(L.t(context, 'Anlamını Göster', 'Show Meaning'), onTap: s.flip),
       if (undo || !_tight(context)) ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: undo
@@ -585,7 +585,7 @@ class _QuickCheckState extends State<QuickCheck> {
                       const SizedBox(height: 2),
                       Text(w.enTr, style: T.sub.on(ice.ink2)),
                       const SizedBox(height: 16),
-                      PrimaryButton(L.t(context, 'Devam Et', 'Continue'), onTap: s.closeCheck),
+                      WordButton(L.t(context, 'Devam Et', 'Continue'), onTap: s.closeCheck),
                     ],
                   ]),
                 ),

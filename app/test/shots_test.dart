@@ -65,6 +65,7 @@ Future<void> loadFonts() async {
   final home = Platform.environment['HOME'], cache = '$home/.pub-cache/hosted/pub.dev';
   final icons = Directory(cache).listSync().whereType<Directory>().firstWhere((d) => d.path.contains('cupertino_icons-'));
   await font('packages/cupertino_icons/CupertinoIcons', '${icons.path}/assets/CupertinoIcons.ttf');
+  await font('InstrumentSerif', 'assets/fonts/InstrumentSerif-Regular.ttf');
   await font('MaterialIcons', 'build/unit_test_assets/fonts/MaterialIcons-Regular.otf');
 }
 

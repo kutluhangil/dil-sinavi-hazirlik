@@ -8,6 +8,7 @@ import 'package:flutter/widgets.dart';
 
 import '../logic/store.dart';
 import 'backdrop.dart';
+import 'falling_words.dart' show BadgeColour;
 import 'motion.dart';
 import 'theme.dart';
 
@@ -255,6 +256,57 @@ class PrimaryButton extends StatelessWidget {
           child: Text(busy ? 'Bekle…' : text, textAlign: TextAlign.center, style: T.headline.on(const Color(0xFFFFFFFF))),
         ),
       );
+}
+
+/// The main step of studying, in the look of the word badges: one badge lies on two others.
+class WordButton extends StatelessWidget {
+  const WordButton(this.text, {super.key, required this.onTap, this.colour = BadgeColour.lime});
+  final String text;
+  final VoidCallback? onTap;
+  final BadgeColour colour;
+
+  static const _radius = 18.0;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Tap(
+          onTap: onTap,
+          radius: _radius,
+          child: CustomPaint(
+            painter: const _BadgesBelow([(BadgeColour.purple, -.034, Offset(-1, 1)), (BadgeColour.mint, .03, Offset(1, 2))], _radius),
+            child: Container(
+              constraints: const BoxConstraints(minHeight: 54),
+              width: double.infinity,
+              alignment: Alignment.center,
+              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+              decoration: BoxDecoration(color: colour.fill, borderRadius: BorderRadius.circular(_radius)),
+              child: Text(text, textAlign: TextAlign.center, style: T.headline.copyWith(fontSize: 18, fontWeight: FontWeight.w700).on(colour.ink)),
+            ),
+          ),
+        ),
+      );
+}
+
+class _BadgesBelow extends CustomPainter {
+  const _BadgesBelow(this.badges, this.radius);
+  final List<(BadgeColour, double, Offset)> badges;
+  final double radius;
+  @override
+  void paint(Canvas canvas, Size size) {
+    for (final (colour, angle, shift) in badges) {
+      canvas
+        ..save()
+        ..translate(size.width / 2 + shift.dx, size.height / 2 + shift.dy)
+        // The corners come out by the same amount on every width.
+        ..rotate(angle * 353 / max(size.width, 1))
+        ..drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: size.width - 6, height: size.height - 2), Radius.circular(radius)), Paint()..color = colour.fill)
+        ..restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_BadgesBelow o) => o.badges != badges;
 }
 
 class GlassButton extends StatelessWidget {

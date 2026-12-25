@@ -45,3 +45,8 @@ flutter:
     - assets/art/
     - assets/wallpapers/
     - assets/icons/
+    - assets/fonts/InstrumentSerif-OFL.txt
+  fonts:
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif-Regular.ttf

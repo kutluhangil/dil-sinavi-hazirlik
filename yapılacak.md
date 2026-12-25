@@ -57,9 +57,7 @@ Apple ve Google ile giriş kodda hazır, sunucusu bekliyor. Adımlar: [docs/sunu
 - [x] **Android imza anahtarı** oluşturuldu: `~/.android/keys/dil-sinavi-hazirlik/upload-keystore.jks`; parola `app/android/key.properties` içinde.
 - [ ] **Anahtarı yedekle:** iki dosyayı da şifre yöneticine koy. Kimseyle paylaşma, GitHub'a koyma.
 - [x] **iOS imzası:** geliştirme sertifikası ve iPhone kaydı tamam; uygulama gerçek telefonda çalışıyor.
-- [ ] **Apple ile giriş anahtarı** (hesap silinince Apple izninin geri alınması için; Apple bunu ister):
-  1. Anahtar oluşturuldu (ad `Hafizamda Sign in`). [Keys](https://developer.apple.com/account/resources/authkeys/list) sayfasında aç, Download'a bas. Dosya yalnız bir kez iner; bir kopyasını şifre yöneticine koy. İçini sohbete yazma.
-  2. İnen `AuthKey_….p8` dosyasını `server/` klasörüne taşı ve `server/deploy.sh` çalıştır. Dosya git'e girmez.
+- [x] **Apple ile giriş anahtarı** sunucuda, Apple kabul ediyor (2026-12-26). Dosya yalnız bu Mac'te `server/` klasöründe duruyor ve yeniden indirilemez; bir kopyası şifre yöneticisinde olmalı.
 - [ ] **Giriş denemesi (iPhone):** Apple ile gir, çıkış yap, yeniden gir (ilerleme gelmeli), hesabı sil. Aynısını Google ile yap.
 - [ ] **KVKK:** kayıtlar Türkiye'deki sunucuda. Hukukçuya kalan soru: bağlantının Cloudflare'den geçmesi ve Apple/Google ile giriş için hangi dayanak yazılmalı; [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md), madde 5.
 - [ ] **Google "trader" beyanı:** 1 Şubat 2027'ye kadar Play Console, Account details, About you bölümünde ver. Gelir elde ediyorsan trader sayılabilirsin; o zaman adresin ve telefonun Play'de görünür.

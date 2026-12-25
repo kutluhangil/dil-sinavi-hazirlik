@@ -442,7 +442,8 @@ Hesaplar ilk sürümle çıkar; adımlar [docs/sunucu-fazi/README.md](docs/sunuc
 - [x] Şema, erişim kuralları, lig, eşitleme ve abonelik webhook'u yazıldı; gömülü Postgres'te testten geçti
 - [x] Uygulama tarafı yazıldı: giriş, eşitleme, lig, Premium ekranları (anahtar verilene kadar gizli)
 - [x] Hesap ve yedek ev sunucusuna taşındı, yayında ve dışarıdan denendi
-- [ ] Apple anahtarı sunucuya konacak, giriş gerçek telefonda denenecek
+- [x] Apple anahtarı sunucuda (2026-12-26)
+- [ ] Giriş, çıkış ve hesap silme gerçek telefonda denenecek
 - [ ] İki gerçek cihazla eşitleme, Sandbox'ta satın alma, iade ve iptal denemeleri
 - [ ] KVKK aktarım dayanağı ve metinleri, mağaza veri beyanının yenilenmesi
 

@@ -44,7 +44,7 @@ Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı hâlleriyle değişmeden pake
 | Ad, açıklama, anahtar kelime, destek, gizlilik, telif, inceleme notu | Hazır: [metinler.md](../store/metinler.md) |
 | Apple ile giriş: neden gerektiği yazılı, atlanabilir, düğme sistemden, Google ile aynı boyda | Hazır |
 | Hangi hesapla girildiği görünür, çıkış ve silme var | Hazır |
-| Silmede Apple izninin geri alınması | Kod hazır, Apple anahtarı bekliyor |
+| Silmede Apple izninin geri alınması | Anahtar sunucuda, Apple kabul ediyor; gerçek hesapla denenecek |
 | App Store kaydı, dağıtım sertifikası, arşiv, TestFlight, App Privacy, yaş anketi, ülke ve fiyat | Yapılmadı |
 | Play kaydı, veri güvenliği, 12 kişiyle 14 gün kapalı test | Yapılmadı, iOS'tan sonra |
 | Banka hesabı, abonelik | Gerekmez; uygulama ücretsiz |

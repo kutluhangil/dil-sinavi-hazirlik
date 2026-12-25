@@ -16,7 +16,7 @@ export default function App() {
       <WalletIllustration />
       <div className="copy">
         <h1 id="wallet-heading">Kelimelerini Düzenle</h1>
-        <p>Çalışma destelerin üzerinde tam kontrol sahibi ol. Zorlandığın kelimeleri tek kaydırmayla yıldızla, kişisel listelerine ayır veya sınav öncesi hızlı tekrar desteni saniyeler içinde oluştur.</p>
+        <p>Çalışma destelerin üzerinde tam kontrol sahibi ol. Zorlandığın kelimeleri tek dokunuşla yıldızla, kişisel listelerine ayır veya sınav öncesi hızlı tekrar desteni saniyeler içinde oluştur.</p>
       </div>
     </section>
   </main>;

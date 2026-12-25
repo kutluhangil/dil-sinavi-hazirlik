@@ -37,7 +37,7 @@ export default function App() {
           <p className="eyebrow">Anlaşılır</p>
           <div className="intro">
             <h1>İlerlemeni <span>anbean takip et.</span></h1>
-            <p className="description">Son 7 günlük çalışma grafiğin, kalıcı ve pekişen kelime hazinen, yaklaşan tekrarların ve zayıf kelimelerin tek bakışta elinin altında.</p>
+            <p className="description">Sınavdaki yerin, son 7 günün, gelişim eğrin, her sınav için öğrendiğin kelimeler ve yaklaşan tekrarların tek bakışta elinin altında.</p>
           </div>
           <ul>
             {['7 Günlük Çalışma Grafiği', 'Kalıcı / Pekişiyor / Yeni Dağılımı', 'Yaklaşan Tekrar Takvimi'].map(t => (

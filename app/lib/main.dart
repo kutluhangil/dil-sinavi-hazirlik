@@ -39,9 +39,10 @@ Future<void> main() async {
 }
 
 class App extends StatefulWidget {
-  const App({super.key, required this.store, this.fontFamily});
+  const App({super.key, required this.store, this.fontFamily, this.fontFallback});
   final Store store;
   final String? fontFamily;
+  final List<String>? fontFallback;
 
   @override
   State<App> createState() => _AppState();
@@ -86,8 +87,8 @@ class _AppState extends State<App> {
           locale: Locale(_lang),
           supportedLocales: const [Locale('tr'), Locale('en')],
           localizationsDelegates: const [GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
-          theme: ThemeData(brightness: Brightness.light, fontFamily: widget.fontFamily, colorSchemeSeed: Ice.button),
-          darkTheme: ThemeData(brightness: Brightness.dark, fontFamily: widget.fontFamily, colorSchemeSeed: Ice.button),
+          theme: ThemeData(brightness: Brightness.light, fontFamily: widget.fontFamily, fontFamilyFallback: widget.fontFallback, colorSchemeSeed: Ice.button),
+          darkTheme: ThemeData(brightness: Brightness.dark, fontFamily: widget.fontFamily, fontFamilyFallback: widget.fontFallback, colorSchemeSeed: Ice.button),
           builder: (context, child) => AnnotatedRegion(
             value: SystemUiOverlayStyle(
               statusBarBrightness: Ice.of(context).dark ? Brightness.dark : Brightness.light,

@@ -30,5 +30,15 @@ Bağımsız bir uygulamadır. ÖSYM, ETS, Pearson, British Council, IDP ve Cambr
 
 ## Görseller
 
-`cd app && SHOTS_DIR=<klasör> tool/test.sh test/shots_test.dart` bütün ekranları çizer (`SHOTS_SERVER=1` lig, hesap ve Premium ekranlarını ekler). Bunlar taslaktır; mağazaya yüklenecekleri gerçek cihazdan veya simülatörden, PLAN.md bölüm 12'deki ölçülerde al.
+Mağaza ekran görüntüleri `store/ekranlar/` klasöründe, dosya adındaki sırayla yüklenir. Uygulamanın kendi ekranlarından çizilir; ekran değişince `store/ekran-al.sh` hepsini yeniler. Başlıklar `app/test/store_frame.dart` içinde.
+
+| Klasör | Nereye | Ölçü |
+|---|---|---|
+| `appstore-iphone` | App Store, iPhone Dynamic Island (orta) | 1206 x 2622 |
+| `appstore-ipad` | App Store, iPad 13 inç | 2752 x 2064 |
+| `appstore-duo-dis`, `appstore-duo-ic` | App Store, iPhone Duo dış ve iç ekran | 1398 x 2034, 2007 x 2853 |
+| `play-telefon` | Google Play, telefon | 1080 x 1920 |
+| `play-katlanir-*` | Google Play, katlanır (toplam 8) | kare, 4:3 ve dış ekran |
+
+`cd app && SHOTS_DIR=<var olan klasör> flutter test test/shots_test.dart` bütün ekranları çizer (`SHOTS_SERVER=1` lig, hesap ve Premium ekranlarını ekler).
 Android ikonu: `play-icon-512.png`. Öne çıkan görsel: `play-feature-1024x500.png`. İkisini de `ICONS=1 tool/test.sh test/icons_test.dart` üretir.

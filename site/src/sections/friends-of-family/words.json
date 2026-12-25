@@ -1,0 +1,114 @@
+[
+  [
+    {
+      "width": 430,
+      "word": "lead",
+      "label": "Çıkmış soru · YDS 2021/2",
+      "initials": "L",
+      "color": "#0d9488",
+      "meaning": "yol açmak, önderlik etmek",
+      "text": "Poor hygiene can lead to serious infections."
+    },
+    {
+      "width": 390,
+      "word": "instantaneous",
+      "label": "Çıkmış soru · YDS 2021/1",
+      "initials": "I",
+      "color": "#2563eb",
+      "meaning": "anlık, ani",
+      "text": "The effect of the poison is almost instantaneous."
+    },
+    {
+      "width": 460,
+      "word": "inseparable",
+      "label": "Çıkmış soru · YDS 2019/2",
+      "initials": "I",
+      "color": "#b45309",
+      "meaning": "ayrılmaz",
+      "text": "Language and culture are inseparable."
+    },
+    {
+      "width": 410,
+      "word": "threat",
+      "label": "Çıkmış soru · YDS 2019/1",
+      "initials": "T",
+      "color": "#0284c7",
+      "meaning": "tehdit",
+      "text": "Plastic poses a serious threat to sea turtles."
+    },
+    {
+      "width": 440,
+      "word": "implication",
+      "label": "Çıkmış soru · YDS 2018/1",
+      "initials": "I",
+      "color": "#7c3aed",
+      "meaning": "olası sonuç, çıkarım, ima",
+      "text": "The ruling has serious implications for small companies."
+    },
+    {
+      "width": 400,
+      "word": "stem from",
+      "label": "Çıkmış soru · YDS 2019/2",
+      "initials": "S",
+      "color": "#be123c",
+      "meaning": "kaynaklanmak",
+      "text": "Many of these problems stem from poor planning."
+    }
+  ],
+  [
+    {
+      "width": 430,
+      "word": "identify",
+      "label": "Çıkmış soru · YDS 2019/2",
+      "initials": "I",
+      "color": "#b45309",
+      "meaning": "belirlemek, saptamak, tanımlamak",
+      "text": "Engineers quickly identified the cause of the power failure."
+    },
+    {
+      "width": 390,
+      "word": "efficacy",
+      "label": "Çıkmış soru · YDS 2019/2",
+      "initials": "E",
+      "color": "#0284c7",
+      "meaning": "etkililik, etkinlik",
+      "text": "The trial compared the efficacy of the vaccine with that of a placebo."
+    },
+    {
+      "width": 460,
+      "word": "boost",
+      "label": "Çıkmış soru · YDS 2019/1",
+      "initials": "B",
+      "color": "#7c3aed",
+      "meaning": "artırmak, desteklemek",
+      "text": "Regular exercise can boost your energy levels."
+    },
+    {
+      "width": 410,
+      "word": "excuse",
+      "label": "Çıkmış soru · YDS 2018/2",
+      "initials": "E",
+      "color": "#be123c",
+      "meaning": "bahane, mazeret",
+      "text": "Lack of time is a common excuse for not exercising."
+    },
+    {
+      "width": 440,
+      "word": "firmly",
+      "label": "Çıkmış soru · YDS 2019/1",
+      "initials": "F",
+      "color": "#0d9488",
+      "meaning": "sıkıca, kesin biçimde",
+      "text": "The roots hold the soil firmly in place."
+    },
+    {
+      "width": 400,
+      "word": "objective",
+      "label": "Çıkmış soru · YDS 2018/2",
+      "initials": "O",
+      "color": "#2563eb",
+      "meaning": "amaç, hedef",
+      "text": "Our main objective today is to agree on a budget."
+    }
+  ]
+]

@@ -30,10 +30,10 @@ export default function App() {
           </div>
           <div style={{display:'flex',flexWrap:'wrap',gap:'24px',alignItems:'center'}}>
             <a className="download" href="https://github.com/kutluhangil/dil-sinavi-hazirlik" target="_blank" rel="noopener noreferrer">
-              <span>iOS için İndir <svg width="18" height="15" viewBox="0 0 18 15" fill="none"><path fillRule="evenodd" clipRule="evenodd" d="M9.94417 0.373474L17.2534 7.49997L9.94417 14.6265L8.7225 13.3735L13.8492 8.37497H0L0 6.62497L13.8492 6.62497L8.7225 1.62647L9.94417 0.373474Z" fill="currentColor"/></svg></span>
+              <span>iOS · Yakında <svg width="18" height="15" viewBox="0 0 18 15" fill="none"><path fillRule="evenodd" clipRule="evenodd" d="M9.94417 0.373474L17.2534 7.49997L9.94417 14.6265L8.7225 13.3735L13.8492 8.37497H0L0 6.62497L13.8492 6.62497L8.7225 1.62647L9.94417 0.373474Z" fill="currentColor"/></svg></span>
             </a>
             <a className="download" href="https://github.com/kutluhangil/dil-sinavi-hazirlik" target="_blank" rel="noopener noreferrer">
-              <span style={{color:'#15803d'}}>Android için İndir <svg width="18" height="15" viewBox="0 0 18 15" fill="none"><path fillRule="evenodd" clipRule="evenodd" d="M9.94417 0.373474L17.2534 7.49997L9.94417 14.6265L8.7225 13.3735L13.8492 8.37497H0L0 6.62497L13.8492 6.62497L8.7225 1.62647L9.94417 0.373474Z" fill="currentColor"/></svg></span>
+              <span style={{color:'#15803d'}}>Android · Yakında <svg width="18" height="15" viewBox="0 0 18 15" fill="none"><path fillRule="evenodd" clipRule="evenodd" d="M9.94417 0.373474L17.2534 7.49997L9.94417 14.6265L8.7225 13.3735L13.8492 8.37497H0L0 6.62497L13.8492 6.62497L8.7225 1.62647L9.94417 0.373474Z" fill="currentColor"/></svg></span>
             </a>
           </div>
         </div>

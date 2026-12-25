@@ -227,7 +227,7 @@ class _WallpaperPageState extends State<WallpaperPage> {
           child: Column(children: [
             SwitchRow(
               title: L.t(context, '3D Uzamsal Hareket', '3D Spatial Depth'),
-              subtitle: L.t(context, 'Telefonu elinde eğdikçe arka plan Apple Spatial gibi derinlikle hareket eder.', 'Background shifts in 3D perspective as you tilt your phone.'),
+              subtitle: L.t(context, 'Telefonu elinde eğdikçe arka plan derinlikle hareket eder.', 'Background shifts in 3D perspective as you tilt your phone.'),
               value: s.spatialMotion,
               onChanged: s.setSpatialMotion,
             ),

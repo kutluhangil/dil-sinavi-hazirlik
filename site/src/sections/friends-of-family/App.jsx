@@ -1,4 +1,4 @@
-import rows from './testimonials.json';
+import rows from './words.json';
 
 const REPO = 'https://github.com/kutluhangil/dil-sinavi-hazirlik';
 
@@ -34,13 +34,13 @@ function Card({card}) {
               {card.initials}
             </span>
             <div>
-              <span className="name" style={{display:'block'}}>{card.name}</span>
-              <div className="handle">{card.handle}</div>
+              <span className="name" style={{display:'block'}}>{card.word}</span>
+              <div className="handle">{card.label}</div>
             </div>
           </div>
           <span className="social" style={{color: card.color}}><BadgeIcon /></span>
         </header>
-        <p className="quote">{card.text}</p>
+        <p className="quote"><strong>{card.meaning}</strong><br />{card.text}</p>
       </div>
     </article>
   );
@@ -53,8 +53,8 @@ export default function App() {
         <div className="inner">
           <header className="section-header">
             <div className="intro">
-              <h1 id="friends-title">Adaylar ne diyor?</h1>
-              <p>YDS, YÖKDİL, TOEFL ve IELTS yolculuğundan gerçek yorumlar.</p>
+              <h1 id="friends-title">Bunlar gerçekten çıktı.</h1>
+              <p>Geçmiş YDS’lerde bir kelime sorusunun doğru cevabı olan kelimelerden bazıları. Örnek cümleler bize ait.</p>
             </div>
             <div className="follow-wrap">
               <a className="follow-link" href={REPO} target="_blank" rel="noopener noreferrer">
@@ -68,7 +68,7 @@ export default function App() {
             </div>
           </header>
         </div>
-        <div className="testimonials">
+        <div className="word-cards">
           {rows.map((cards, i) => (
             <div className={`row row-${i}`} key={i}>
               {[...cards, ...cards].map((card, j) => <Card key={j} card={card} />)}

@@ -337,7 +337,7 @@ class _SpatialWallpaperState extends State<SpatialWallpaper> {
               child: Transform.scale(scale: 1.14, child: blurred),
             ),
           ),
-          // Depth Layer 2: Moving Apple Spatial specular light sheen + dreamy bokeh orbs
+          // Depth Layer 2: Moving specular light sheen + dreamy bokeh orbs
           if (!isCalm && (widget.blur > 0.12 || activeTilt != Offset.zero))
             IgnorePointer(
               child: CustomPaint(

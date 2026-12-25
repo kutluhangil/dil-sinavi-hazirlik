@@ -44,18 +44,18 @@ function Onboarding({active, elapsed}) {
       </div>
       <div className="sheet">
         <h3>Saniyeler İçinde Başla</h3>
-        <p>{step2 ? 'Apple veya Google hesabınla eşitle, ya da hesap açmadan hemen çalışmaya başla.' : 'Sınavını, günlük kelime hedefini ve çalışma temponu seç.'}</p>
+        <p>{step2 ? 'Hesap açmana gerek yok. Yedeğin varsa geri yükle, yoksa hemen başla.' : 'Sınavını, günlük kelime hedefini ve çalışma temponu seç.'}</p>
         <div className="import-option">
-          <b>{step2 ? '' : '🎯'}</b>
+          <b>{step2 ? '📁' : '🎯'}</b>
           <div>
-            {step2 ? 'Apple ile Giriş' : 'Sınav & Hedef Seç'}
-            <small>{step2 ? 'iOS cihazlarında tek dokunuşla güvenli oturum.' : 'YDS, YÖKDİL, TOEFL, PTE veya IELTS hedefini belirle.'}</small>
+            {step2 ? 'Yedekten Geri Yükle' : 'Sınav & Hedef Seç'}
+            <small>{step2 ? 'Eski telefonundaki ilerlemen dosyadan gelir.' : 'YDS, YÖKDİL, TOEFL, PTE veya IELTS hedefini belirle.'}</small>
           </div>
           <span>⋮</span>
         </div>
         <div className="import-option">
-          <b>G</b>
-          <div>{step2 ? 'Google ile Giriş' : 'İnteraktif Tanıtım Turu'}</div>
+          <b>{step2 ? '✓' : '▶'}</b>
+          <div>{step2 ? 'Seviye Testi' : 'İnteraktif Tanıtım Turu'}</div>
         </div>
       </div>
       {active && <div className="touch onboarding-touch" />}

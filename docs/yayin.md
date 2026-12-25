@@ -9,7 +9,7 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 3. **Web:** `python3 web/build.py --release && site/deploy/deploy-server.sh`. Adres: https://dil-sinavi.kutluhangil.dev
 4. **GitHub:** `main` için dal koruması, secret scanning, push protection ve private vulnerability reporting aç.
 5. **Android imzası:** `keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload`. Dosyayı depo dışında sakla ve yedekle. `app/android/key.properties.example` dosyasını `key.properties` olarak kopyalayıp doldur.
-6. **iOS imzası:** `app/ios/Runner.xcworkspace` dosyasını Xcode'da aç, Signing & Capabilities altında takımını seç.
+6. **iOS imzası:** `app/ios/Runner.xcworkspace` dosyasını Xcode'da aç. Takım (`524A9HK5YP`) projede ayarlı; Xcode, Settings, Accounts altında Apple hesabınla giriş yapman yeter.
 
 ## Her sürüm
 
@@ -18,7 +18,7 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 3. Gerçek cihazda dene: bir tur, uçak modu, bildirim, ses, koyu görünüm, en büyük yazı, VoiceOver veya TalkBack, katlama ve açma, ana ekran widget'ı.
 4. `flutter run --profile` ile kare sürelerini PLAN.md bölüm 9 hedefleriyle karşılaştır.
 5. Android'de kademeli (%5 → %20 → %50 → %100), iOS'ta 7 günlük aşamalı yayınla.
-6. iOS ana ekran widget'ı: Xcode'da imzalama takımı seçilince Runner ve yeni Widget Extension hedefine `group.app.dilsinavihazirlik` App Group ekle, `app/ios/DailyWidget/DailyWidget.swift` dosyasını bağla.
+6. iOS ana ekran widget'ı: `DailyWidget` hedefi ve `group.app.dilsinavihazirlik` App Group projede ayarlı; widget'ı gerçek telefonda dene.
 
 ## Mağaza beyanları (sunucusuz sürüm)
 

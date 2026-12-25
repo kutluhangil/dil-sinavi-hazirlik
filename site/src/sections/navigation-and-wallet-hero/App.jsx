@@ -166,7 +166,7 @@ export default function App(){
 
           <div className="nav-actions">
             <a className="small light" href="#canli-tur" onClick={e=>{e.preventDefault();scrollToId('canli-tur');}}>Canlı Dene</a>
-            <button type="button" className="small dark" onClick={()=>{setMenu(null);setModal('platform');}}>İndir</button>
+            <button type="button" className="small dark" onClick={()=>{setMenu(null);setModal('platform');}}>Yakında</button>
           </div>
         </nav>
       </header>
@@ -177,8 +177,8 @@ export default function App(){
           <h1><span>En</span> <span>sevdiğin</span><br/><span>kelime</span> <span>uygulaması.</span></h1>
           <p>YDS, YÖKDİL, TOEFL ve IELTS için 3.900 kelime.<br/>3.000’den fazlası sınavlarda gerçekten çıktı.</p>
           <div className="hero-actions" style={{flexWrap:'wrap',justifyContent:'center',height:'auto',gap:'10px'}}>
-            <button type="button" className="pill dark" onClick={()=>setModal('platform')} dangerouslySetInnerHTML={{__html: APPLE_ICON + ' iOS İndir'}}/>
-            <button type="button" className="pill dark" style={{background:'#1b7a43'}} onClick={()=>setModal('platform')} dangerouslySetInnerHTML={{__html: ANDROID_ICON + ' Android İndir'}}/>
+            <button type="button" className="pill dark" onClick={()=>setModal('platform')} dangerouslySetInnerHTML={{__html: APPLE_ICON + ' iOS · Yakında'}}/>
+            <button type="button" className="pill dark" style={{background:'#1b7a43'}} onClick={()=>setModal('platform')} dangerouslySetInnerHTML={{__html: ANDROID_ICON + ' Android · Yakında'}}/>
             <button type="button" className="pill light" onClick={()=>scrollToId('canli-tur')} dangerouslySetInnerHTML={{__html: PLAY_ICON + ' Canlı Dene'}}/>
           </div>
         </div>
@@ -198,7 +198,7 @@ export default function App(){
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Platform Seç"
+          aria-label="Yakında mağazalarda"
           onClick={e=>e.stopPropagation()}
           style={{
             width:'min(720px, 100%)',background:'#fff',borderRadius:'24px',
@@ -206,7 +206,7 @@ export default function App(){
           }}
         >
           <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'22px'}}>
-            <strong style={{fontFamily:"'Outfit', Inter, sans-serif",fontSize:'19px',fontWeight:700,color:'#171717'}}>Platform Seç</strong>
+            <strong style={{fontFamily:"'Outfit', Inter, sans-serif",fontSize:'19px',fontWeight:700,color:'#171717'}}>Yakında App Store ve Google Play’de</strong>
             <button
               type="button"
               aria-label="Kapat"
@@ -223,17 +223,17 @@ export default function App(){
                 <strong style={{fontSize:'17px'}}>iPhone &amp; iPad</strong>
                 <span style={{background:'#0086fc',color:'#fff',fontSize:'12px',fontWeight:600,padding:'2px 9px',borderRadius:'999px'}}>iOS</span>
               </div>
-              <p style={{margin:0,fontSize:'14px',color:'#6b6967',lineHeight:1.45}}>Apple ile giriş, 3D uzamsal çizim duvar kâğıtları, ana ekran widget’ı ve çevrimdışı FSRS.</p>
+              <p style={{margin:0,fontSize:'14px',color:'#6b6967',lineHeight:1.45}}>Yayına hazırlanıyor. Çizim arka planlar, ana ekran widget’ı ve çevrimdışı tekrar. Kaynak kodu GitHub’da.</p>
             </a>
             <a href={REPO} target="_blank" rel="noopener noreferrer" style={{display:'flex',flexDirection:'column',gap:'14px',padding:'20px',borderRadius:'18px',background:'#f8f7f5',border:'1px solid #efeeeb',textDecoration:'none',color:'#171717'}}>
               <div style={{height:'190px',borderRadius:'14px',overflow:'hidden',background:'#eef6f1',display:'flex',justifyContent:'center',paddingTop:'12px'}}>
                 <img src="/app-screens/kart-arka.png" alt="Android uygulaması" style={{height:'230px',borderRadius:'16px',boxShadow:'0 12px 28px rgba(0,0,0,0.14)'}}/>
               </div>
               <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
-                <strong style={{fontSize:'17px'}}>Android</strong>
-                <span style={{background:'#16a34a',color:'#fff',fontSize:'12px',fontWeight:600,padding:'2px 9px',borderRadius:'999px'}}>Google Play</span>
+                <strong style={{fontSize:'17px'}}>Telefon &amp; katlanır</strong>
+                <span style={{background:'#16a34a',color:'#fff',fontSize:'12px',fontWeight:600,padding:'2px 9px',borderRadius:'999px'}}>Android</span>
               </div>
-              <p style={{margin:0,fontSize:'14px',color:'#6b6967',lineHeight:1.45}}>Google ile giriş, jiroskop paralaks derinlik, eşleştirme oyunu ve tam çevrimdışı destek.</p>
+              <p style={{margin:0,fontSize:'14px',color:'#6b6967',lineHeight:1.45}}>Yayına hazırlanıyor. Eşleştirme oyunu, sınav provası ve tam çevrimdışı çalışma. Kaynak kodu GitHub’da.</p>
             </a>
           </div>
         </div>

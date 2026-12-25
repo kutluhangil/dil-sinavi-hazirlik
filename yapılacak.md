@@ -66,13 +66,13 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 - [x] [Apple Developer Program](https://developer.apple.com/programs/) (hesap mevcut)
 - [x] [Google Play Console](https://play.google.com/console/signup) (hesap mevcut)
 - [ ] **Android imza anahtarını** oluştur ve yedekle; komut [docs/yayin.md](docs/yayin.md) içinde. Anahtarı ve parolasını kimseyle paylaşma, GitHub'a koyma.
-- [ ] **iOS imzası:** `app/ios/Runner.xcworkspace` dosyasını Xcode'da aç, Signing & Capabilities altında **Runner** ve **DailyWidgetExtension** hedeflerinin ikisinde de takımını seç. App Group (`group.app.dilsinavihazirlik`) kendiliğinden kaydolur.
+- [ ] **iOS imzası:** Xcode, Settings, Accounts altında Apple hesabınla giriş yap, sonra `app/ios/Runner.xcworkspace` dosyasını aç. Takım projede ayarlı; App Group (`group.app.dilsinavihazirlik`) kendiliğinden kaydolur.
 
 ## 7. Mağaza sayfaları
 
 - [ ] Ad, açıklama, anahtar kelimeler: [store/metinler.md](store/metinler.md) dosyasından kopyala, bir kez oku.
 - [ ] İkon ve öne çıkan görsel hazır: `store/` klasörü.
-- [ ] Ekran görüntülerini gerçek cihazdan veya simülatörden al. Ölçüler: [PLAN.md, bölüm 12](PLAN.md#12-mağaza-şartları).
+- [ ] Ekran görüntüleri hazır: `store/ekranlar/`. Bir kez bak, dosya sırasıyla yükle.
 - [ ] Veri beyanı, yaş anketi, içerik derecelendirmesi: yanıtlar [docs/yayin.md](docs/yayin.md) içinde.
 
 ## 8. Test ve yayın

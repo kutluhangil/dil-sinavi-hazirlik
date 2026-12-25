@@ -35,7 +35,7 @@ function SecurityIllustration() {
   return <div ref={ref} className="illustration" aria-hidden="true" dangerouslySetInnerHTML={{__html: illustration}} />;
 }
 
-const benefits = ['%100 Çevrimdışı Çalışma', 'Reklam & İzleyici Yok', 'JSON Yedekleme & Aktarım', 'KVKK Uyumlu Altyapı', 'Tek Dokunuşla Hesap Silme'];
+const benefits = ['%100 Çevrimdışı Çalışma', 'Reklam & İzleyici Yok', 'JSON Yedekleme & Aktarım', 'Hesap Açmadan Kullanım', 'Verilerini Tek Yerden Silme'];
 
 export default function App() {
   return <main><section className="security-section" id="gizlilik" aria-labelledby="security-title">

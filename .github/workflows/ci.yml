@@ -26,11 +26,8 @@ jobs:
       - name: Database and billing rules
         working-directory: supabase/tests
         run: npm ci && npm test
-      - uses: actions/setup-java@v6
-        with: { distribution: temurin, java-version: 21 }
-      - name: Firestore rules
-        working-directory: firebase/tests
-        run: npm ci && npm test
+      - name: Account server
+        run: node --test server/server.test.mjs
       - name: Design source
         run: python3 design/build.py && node design/check.js
       - name: Store icon has no alpha channel
@@ -45,6 +42,8 @@ jobs:
     defaults: { run: { working-directory: app } }
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7 # The account tests talk to the real server code.
+        with: { node-version: 24 }
       - uses: subosito/flutter-action@v2
         with: { flutter-version: "${{ env.FLUTTER }}", cache: true }
       - run: flutter pub get --enforce-lockfile

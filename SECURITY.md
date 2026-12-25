@@ -5,4 +5,4 @@ Açık bulduysan herkese açık konu (issue) açma. GitHub'da **Security > Repor
 - 3 iş günü içinde yanıt veririz.
 - Başkasının verisine erişme, hizmeti yavaşlatma. Kendi test hesabını kullan.
 
-Hesap açılırsa ilerleme Firebase'de saklanır. Erişim kuralları `firebase/firestore.rules`, sınaması `firebase/tests` içindedir.
+Hesap açılırsa ilerleme kendi sunucumuzda saklanır. Kodu ve sınaması `server/` içindedir.

@@ -4,7 +4,7 @@ Sürüm 2, 23 Aralık 2026. Araştırmanın dayanakları: [docs/arastirma.md](do
 
 İçindekiler: [1 Özet](#1-özet) · [2 Kullanıcı](#2-kullanıcı) · [3 Ekranlar](#3-ekranlar) · [4 Öğrenme](#4-öğrenme-motoru) · [5 Oyunlaştırma](#5-oyunlaştırma) · [6 Tasarım](#6-tasarım-sistemi) · [7 Mimari](#7-mimari) · [8 İçerik](#8-içerik-üretimi) · [9 Performans](#9-performans) · [10 Güvenlik](#10-güvenlik) · [11 Gizlilik](#11-gizlilik-ve-kvkk) · [12 Mağaza şartları](#12-mağaza-şartları) · [13 Gelir](#13-gelir-modeli) · [14 Ölçüm](#14-ölçüm) · [15 Fazlar](#15-fazlar) · [16 Riskler](#16-riskler) · [17 Kararlar](#17-senin-vereceğin-kararlar)
 
-> **Karar, 25 Aralık 2026: İlk sürüm hesapla çıkar, sunucu Firebase.**
+> **Karar, 25 Aralık 2026: İlk sürüm hesapla çıkar, sunucu evdeki kendi sunucumuz.**
 > Apple ve Google ile giriş, yedekleme, çıkış ve hesap silme ilk sürümde. Hesap açmak isteğe bağlıdır; açmayan için uygulama bütünüyle telefonda çalışır. Lig, yapay zekâ açıklaması ve Premium [Faz S](#faz-s-sunucu) içinde bekler ve uygulamada görünmez.
 
 ## 1. Özet
@@ -24,7 +24,7 @@ Sürüm 2, 23 Aralık 2026. Araştırmanın dayanakları: [docs/arastirma.md](do
 | İlk içerik | YÖKDİL Sağlık | Alan bilgisi sende; dar ve derin başlamak rakipten ayırır |
 | Uygulama | Flutter, tek kod tabanı | iOS ve Android birlikte; FSRS paketi hazır |
 | Cam efekti | Yalnız gezinme ve denetimlerde gerçek cam; içerikte buzlu yüzey | Apple içerikte Liquid Glass kullanılmamasını istiyor; ayrıca kare hızını korur |
-| Sunucu | Firebase: Authentication ve Firestore (Frankfurt) | Supabase'de ücretsiz yer kalmadı; ücretsiz plan kart istemez |
+| Sunucu | Kendi servisimiz (`server/`: Node, SQLite) ev sunucusunda, Cloudflare Tunnel ile | Veri Türkiye'de kalır; ücretsiz |
 | Çalışma biçimi | Önce çevrimdışı | Kart her zaman anında açılır |
 | XP | Şimdi telefonda; lig açılınca sunucu yeniden hesaplar | Lig hilesini keser |
 
@@ -175,7 +175,7 @@ Karar cihaz adına göre değil, pencere genişliğine göre verilir: 840 dp ve 
 
 ```
 Bugün:     ekranlar -> Store (tek doğruluk kaynağı) -> SQLite, yalnız telefonda
-Faz S:     Store -> Cloud arayüzü -> Firebase (Auth, Firestore + kurallar)
+Faz S:     Store -> Cloud arayüzü -> kendi sunucumuz (`server/`)
            Store -> Shop arayüzü  -> RevenueCat -> webhook -> entitlements
 ```
 
@@ -199,7 +199,7 @@ app/lib/ui         tema, buz zemini, cam, ortak parçalar
 app/lib/screens    ekranlar
 app/test           mantık, ekran, tempo testleri ve ekran görüntüleri
 content/           kelime tabloları ve denetim (premium/ depoya girmez)
-firebase/          Firestore kuralları ve sınaması
+server/            Hesap sunucusu ve sınaması
 supabase/          lig, Premium ve yapay zekâ için eski tasarım (kapalı)
 web/, store/       yasal sayfalar, mağaza metinleri
 ```
@@ -306,7 +306,7 @@ Hedefler yayın engelidir; yayın derlemesinde ve gerçek cihazda ölçülür.
 Toplanmaz: konum, rehber, reklam kimliği, gerçek ad, sağlık verisi. YÖKDİL Sağlık seçimi yalnızca sınav alanıdır.
 
 - Aydınlatma metni hesap açmadan önce gösterilir; açık rıza metninden ayrıdır.
-- Sunucu yurt dışında olduğu için KVKK aktarım kuralları geçerlidir. Kaynaklar, standart sözleşmenin imzadan sonra 5 iş günü içinde Kurum'a bildirildiğini yazıyor ([KVKK](https://www.kvkk.gov.tr/Icerik/7929/Standart-Sozlesmeler)). **Hangi yolun uygun olduğunu bir KVKK hukukçusu belirlemeli.**
+- Kayıtlar Türkiye'de durur. Bağlantı Cloudflare'den geçtiği ve girişi Apple/Google doğruladığı için aktarım kuralları yine sorulmalı. Kaynaklar, standart sözleşmenin imzadan sonra 5 iş günü içinde Kurum'a bildirildiğini yazıyor ([KVKK](https://www.kvkk.gov.tr/Icerik/7929/Standart-Sozlesmeler)). **Hangi yolun uygun olduğunu bir KVKK hukukçusu belirlemeli.**
 - VERBİS kaydı gerekip gerekmediği hukukçuya sorulacak.
 - Analitik kapatılabilir. Reklam ve takip olmadığı için iOS izleme izni istenmez.
 - Hedef yaş 18+. 13 yaş altı hedeflenmez.
@@ -441,8 +441,8 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 Hesaplar ilk sürümle çıkar; adımlar [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md) içinde.
 - [x] Şema, erişim kuralları, lig, eşitleme ve abonelik webhook'u yazıldı; gömülü Postgres'te testten geçti
 - [x] Uygulama tarafı yazıldı: giriş, eşitleme, lig, Premium ekranları (anahtar verilene kadar gizli)
-- [x] Hesap ve yedek Firebase'e taşındı; kurallar emülatörde sınandı
-- [ ] Firebase projesi, Google ve Apple giriş ayarları
+- [x] Hesap ve yedek ev sunucusuna taşındı, yayında ve dışarıdan denendi
+- [ ] Apple anahtarı sunucuya konacak, giriş gerçek telefonda denenecek
 - [ ] İki gerçek cihazla eşitleme, Sandbox'ta satın alma, iade ve iptal denemeleri
 - [ ] KVKK aktarım dayanağı ve metinleri, mağaza veri beyanının yenilenmesi
 

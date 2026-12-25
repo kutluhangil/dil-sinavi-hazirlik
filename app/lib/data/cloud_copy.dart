@@ -7,6 +7,9 @@ import 'db.dart';
 
 typedef CloudList = ({String name, DateTime createdAt, List<int> words});
 
+/// The copy was written by a later version of the app than this one.
+class NewerCopy implements Exception {}
+
 /// The progress as the account keeps it: one compressed text for each user, so a sync costs one read and at most one write.
 /// Name, note, photos and the answers themselves stay on the phone.
 class CloudCopy {
@@ -113,6 +116,7 @@ class CloudCopy {
   static const version = 1;
 
   Uint8List write() => Uint8List.fromList(gzip.encode(utf8.encode(jsonEncode({
+        'v': version,
         'cards': [
           for (final id in cards.keys.toList()..sort())
             if (cards[id] case final c?) [id, _ms(c.due), c.stability, c.difficulty, c.state, c.reps, c.lapses, _ms(c.lastReview), _ms(c.updatedAt)]
@@ -130,6 +134,7 @@ class CloudCopy {
   /// Throws when [bytes] is not what [write] made, so a damaged copy never replaces good progress.
   factory CloudCopy.read(Uint8List bytes) {
     final m = jsonDecode(utf8.decode(gzip.decode(bytes))) as Map<String, dynamic>;
+    if ((m['v'] as int) > version) throw NewerCopy();
     return CloudCopy(
       cards: {
         for (final c in (m['cards'] as List).cast<List<dynamic>>())

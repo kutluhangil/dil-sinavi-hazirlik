@@ -60,7 +60,7 @@ Layout splits by window width (`>= 840 dp`) and live display hinge bounds (`Medi
 | **Encrypted-free local backup** | Exports/imports full JSON backups (`Backup.read` validates every field before touching SQLite) and provides one-tap local data deletion. |
 | **Home screen widgets** | Native Android `DailyWidgetProvider` (`AppWidgetProvider`) and iOS `DailyWidget.swift` (`WidgetKit`) wired via `app.dilsinavihazirlik/widget` `MethodChannel`. |
 | **Accessibility & performance** | 200% text scaling, custom VoiceOver/TalkBack actions, keyboard shortcuts, Reduce Motion, High Contrast, and automatic `SlowPhoneWatch` blur/motion fallback. |
-| **Optional account** | Native Sign in with Apple (iOS) and Google (iOS, Android), one compressed Firestore backup per user, sign-out and in-app account deletion with Apple token revocation. Hidden when build keys are omitted. |
+| **Optional account** | Native Sign in with Apple (iOS) and Google (iOS, Android), one compressed backup per user on our own server, sign-out and in-app account deletion with Apple token revocation. Hidden when build keys are omitted. |
 | **Parked server design** | Supabase schema for leagues, invite-code friends, RevenueCat webhook and opt-in AI explanations; tested, but not connected to the app. |
 
 <img src="docs/media/divider.svg" width="100%" alt="">
@@ -81,9 +81,9 @@ flowchart LR
   UI[Flutter UI<br/>Phone · Foldable · Tablet] --> ST[Store · ChangeNotifier<br/>FSRS · Rules · QuestionMaker]
   ST --> DB[(SQLite v2<br/>cards · events · days · favs · lists)]
   ST --> WG[HomeWidget Channel<br/>Android AppWidget · iOS WidgetKit]
-  ST -. optional build keys .-> CL[FirebaseCloud<br/>Apple · Google · Sync · Delete]
-  CL --> AU[Firebase Authentication]
-  CL --> FS[(Firestore, Frankfurt<br/>one compressed copy per user)]
+  ST -. optional build keys .-> CL[ServerCloud<br/>Apple · Google · Sync · Delete]
+  CL -- Cloudflare Tunnel --> AP[Account server · Node 24<br/>verifies Apple and Google tokens]
+  AP --> FS[(SQLite, own server in Türkiye<br/>one compressed copy per user)]
   ST -. optional build keys .-> RC[RevenueCat SDK]
 ```
 
@@ -111,7 +111,7 @@ flowchart LR
 |---|---|---|
 | **Flutter unit, widget & layout** | `cd app && flutter test --exclude-tags shots` | **144 tests**: FSRS, XP/combo/streak/pace simulations, 2-year SQLite speed, backups, custom lists, matching game, friends, AI consent, 29 device/notch/foldable shapes, 200% text, contrast, semantics. |
 | **On-device integration** | `cd app && flutter test integration_test -d <DEVICE>` | Real SQLite + full onboarding → 10-card round → all tabs → 10-question practice run on iPhone 18 Pro simulator and Android 7/15 CI emulators. |
-| **Account rules** | `cd firebase/tests && npm test` | Firestore rules attacked in the emulator: other users, no session, oversized or malformed copies. |
+| **Account server** | `node --test server/server.test.mjs` | Forged, expired and foreign tokens, other users, no session, two phones writing at once, oversized copies, deletion with Apple revocation, daily backups. |
 | **Database, billing & AI security** | `cd supabase/tests && npm test` | PGlite RLS attack suite across `0001`–`0003` migrations (XP anti-cheat, cohort promotion, friends isolation, cascade delete), RevenueCat webhook HMAC/replay tests, and `ai-explain` sanitizer/quota tests. |
 | **Content & legal gates** | `python3 content/build.py` · `python3 web/build.py` | Validates all 4,205 word rows (IPA, lengths, sentence stems, duplicates), generates `words.json` + `seed.sql`, and builds static legal HTML pages (`--release` blocks unreviewed drafts). |
 | **Design & release gate** | `python3 design/build.py && node design/check.js` · `./app/tool/release.sh` | Verifies 38 design artboards, Store icon non-alpha PNG, secret scan, Android `.aab` (16 KB ELF alignment), and iOS release build. |
@@ -120,7 +120,7 @@ flowchart LR
 
 ## Türkçe özet
 
-**Hafızamda**, YDS, YÖKDİL (Sağlık/Fen/Sosyal), e-TEP, TOEFL iBT, PTE Academic ve IELTS adayları için geliştirilmiş, çevrimdışı çalışan bir Flutter (iOS, Android ve katlanır telefon) kelime öğrenme uygulamasıdır. 3.900 kelimeyi (3.000'den fazlası 2018–2026 YDS ve YDT sınavlarında geçti; kartta etiketi yazar) FSRS aralıklı tekrar motoruyla planlar; "biliyorum" kaydırmalarını uyarlanabilir hızlı kontrolle sınar ve boşluk doldurma/yakın anlam provası, 20 soruluk seviye testi, eşleştirme oyunu, kişisel listeler ve ana ekran widget desteği sunar. Varsayılan derlemede hesap, reklam veya izleme olmadan tamamen cihazda çalışır; istenirse Apple veya Google ile giriş yapılıp ilerleme Firebase'e yedeklenir.
+**Hafızamda**, YDS, YÖKDİL (Sağlık/Fen/Sosyal), e-TEP, TOEFL iBT, PTE Academic ve IELTS adayları için geliştirilmiş, çevrimdışı çalışan bir Flutter (iOS, Android ve katlanır telefon) kelime öğrenme uygulamasıdır. 3.900 kelimeyi (3.000'den fazlası 2018–2026 YDS ve YDT sınavlarında geçti; kartta etiketi yazar) FSRS aralıklı tekrar motoruyla planlar; "biliyorum" kaydırmalarını uyarlanabilir hızlı kontrolle sınar ve boşluk doldurma/yakın anlam provası, 20 soruluk seviye testi, eşleştirme oyunu, kişisel listeler ve ana ekran widget desteği sunar. Varsayılan derlemede hesap, reklam veya izleme olmadan tamamen cihazda çalışır; istenirse Apple veya Google ile giriş yapılıp ilerleme kendi sunucumuza yedeklenir.
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
@@ -144,7 +144,7 @@ cd supabase/tests && npm ci && npm test
 ./app/tool/release.sh --draft
 ```
 
-Optional build-time `--dart-define` keys (empty by default; all cloud/store UI stays hidden when unset): the Firebase and Google values in `app/config/release.example.json`, `RC_IOS_KEY`, `RC_ANDROID_KEY`.
+Optional build-time `--dart-define` keys (empty by default; all cloud/store UI stays hidden when unset): the server address and Google client IDs in `app/config/release.example.json`, `RC_IOS_KEY`, `RC_ANDROID_KEY`.
 
 ```text
 dil-sinavi-hazirlik/
@@ -155,7 +155,7 @@ dil-sinavi-hazirlik/
 ├── content/             TSV word decks (free/ in git, premium/ gitignored) & build.py
 ├── design/              38 approved light/dark/foldable design artboards & checker
 ├── docs/                Research, release checklist, server phase guide, screenshots & media SVGs
-├── firebase/            Firestore rules & emulator tests
+├── server/              Account server (Node, SQLite, Docker) & tests
 ├── store/               App Store & Google Play copy drafts, icon & feature graphic
 ├── supabase/            Postgres migrations (0001–0003), Edge Functions, PGlite security & k6 load tests
 └── web/                 Static legal & support page generator (into site/public)

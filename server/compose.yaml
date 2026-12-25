@@ -1,0 +1,46 @@
+# Accounts of Hafızamda: https://hafizamda-api.kutluhangil.dev (Cloudflare Tunnel). Opens no port.
+name: hafizamda-api
+services:
+  api:
+    build: .
+    image: hafizamda-api
+    restart: unless-stopped
+    environment:
+      GOOGLE_CLIENT_IDS: 271924672353-6e27akri3d3d25gngp98st8b5lj1pe30.apps.googleusercontent.com,271924672353-q0q3q7pkam6lr7q1ka5ggcsm1atrpqtn.apps.googleusercontent.com
+      APPLE_TEAM_ID: 524A9HK5YP
+      # deploy.sh fills these from the key file; without them only taking back Apple's permission is missing.
+      APPLE_KEY_ID: ${APPLE_KEY_ID:-}
+      APPLE_KEY: ${APPLE_KEY:-}
+      BACKUP_DIR: /backup
+    volumes:
+      - data:/data
+      - /srv/data/backups/hafizamda:/backup
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 192m
+    networks: [web]
+
+  cloudflared:
+    image: cloudflare/cloudflared:2026.11.2
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --url http://api:8080
+    env_file: tunnel.env
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 128m
+    networks: [web]
+
+volumes:
+  data:
+
+networks:
+  web:
+    ipam:
+      config:
+        - subnet: 10.200.15.0/28

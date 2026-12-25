@@ -10,17 +10,19 @@ Uygulamayı ve sitesini Kutluhan Gül yayımlar. 6698 sayılı Kişisel Verileri
 - Hangi kelimeyi bildiğin, tekrar zamanları, puanların, serin ve favorilerin
 Giriş yapmadığın sürece bu bilgilere erişemeyiz. Telefonunun kendi yedeklemesi açıksa Apple veya Google hesabındaki yedeğine girebilirler.
 ## Giriş yaparsan sunucuda tutulanlar
-- Apple veya Google'ın bize verdiği e-posta adresin ve hesap numaran: hesabını tanımak için. Google ayrıca adını ve profil resminin adresini iletebilir; bunları uygulamada kullanmayız. Apple'dan adını istemeyiz; Apple'da E-postamı Gizle'yi seçersen gerçek adresini görmeyiz.
+- Apple veya Google'ın bize verdiği hesap numaran: hesabını tanımak için
+- E-posta adresinin, geri çevrilemeyen bir özeti: bize e-postayla silme isteği yazarsan hesabını bulmak için. Adresin kendisi giriş sırasında sunucudan geçer ama orada saklanmaz; yalnız telefonunda durur. Apple'da E-postamı Gizle'yi seçersen gerçek adresin bize hiç gelmez.
 - Seçtiğin sınav, sınav tarihi, günlük hedef, kelimelerin tekrar durumu, günlük çalışma sayıların, puanların, başarımların, listelerin ve favorilerin: yedeklemek ve başka cihazda sürdürmek için
 - Bildirdiğin kelime hataları: düzeltmek için
-- Giriş zamanı ve IP adresi gibi oturum kayıtları: hesabını korumak için
-Adın, notun ve fotoğrafların sunucuya gitmez.
+- Açık oturumların ve en son hangi gün kullanıldıkları: seni oturumda tutmak ve unutulmuş oturumları kapatmak için
+Adın, notun ve fotoğrafların sunucuya gitmez. Google giriş sırasında adını ve profil resminin adresini de iletebilir; bunları kullanmayız ve saklamayız. IP adresini kaydetmeyiz; art arda deneme yapanları durdurmak için en çok 10 dakika bellekte tutarız.
 ## Kimlere gider
-- Google Firebase: hesabı ve yedeği bizim adımıza barındırır. İlerlemen Almanya'da (Frankfurt), e-posta adresin ve oturum kayıtların ABD'de işlenir.
+Kayıtların Türkiye'deki kendi sunucumuzda durur.
+- Cloudflare: telefonunla sunucumuz arasındaki bağlantıyı taşır ve saldırılardan korur. Bunun için IP adresini ve geçen veriyi işler; sunucuları yurt dışında da olabilir.
 - Apple veya Google: giriş yaparken kimliğini doğrular ve bu uygulamaya giriş yaptığını bilir.
 Bunların dışında kimseyle paylaşmayız. Kanun zorunlu kılarsa yalnız istenen kadarını veririz.
 ## Ne kadar saklanır
-Hesabın açık olduğu sürece. Hesabını silince sunucudaki kayıtların hemen silinir; Firebase'in yedeklerindeki kopyalar da en geç 180 gün içinde kaybolur. Giriş sırasındaki IP adresi birkaç hafta tutulur.
+Hesabın açık olduğu sürece. Hesabını silince sunucudaki kayıtların hemen silinir; günlük yedeklerdeki kopyalar da en geç 14 gün içinde kaybolur. 400 gün kullanılmayan oturum kapanır.
 ## Kontrol sende
 - Çıkış yap: Profil, Ayarlar, Çıkış yap. İlerlemen önce yedeklenir, sonra telefondan kalkar.
 - Hesabını sil: Profil, Ayarlar, Hesabımı sil. Sunucudaki ve telefondaki kayıtların silinir. Apple ile giriş yaptıysan Apple'daki iznin de geri alınır.

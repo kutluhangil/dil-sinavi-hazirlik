@@ -8,7 +8,7 @@ final _t0 = DateTime.utc(2026, 12, 1);
 CardRow _card(int id, {int hour = 0, int reps = 1}) => CardRow(
     wordId: id, due: _t0.add(const Duration(days: 3)), stability: 2.5, difficulty: 5.1, state: 2, reps: reps, lapses: 0, lastReview: _t0, updatedAt: _t0.add(Duration(hours: hour)));
 
-/// A phone and what `FirebaseCloud.sync` does with it, with [server] in place of Firestore.
+/// A phone and what `ServerCloud.sync` does with it, with [server] in place of the real one.
 class _Phone {
   final db = Db.memory();
   static Uint8List? server;

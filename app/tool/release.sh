@@ -22,8 +22,8 @@ else
   python3 web/build.py
 fi
 
-echo "=== 3/6 Server rules ==="
-(cd firebase/tests && npm ci && npm test)
+echo "=== 3/6 Server ==="
+node --test server/server.test.mjs
 (cd supabase/tests && npm ci && npm test)
 
 echo "=== 4/6 Flutter analyze & test ==="

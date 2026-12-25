@@ -178,7 +178,7 @@ class _WidgetStudioPageState extends State<WidgetStudioPage> {
               ),
               _StepLine(
                 num: '2',
-                text: L.t(context, 'Listeden “Dil Sınavı” uygulamasını bul (Küçük 2×2, Orta 4×2 veya Kilit Ekranı).', 'Find “Dil Sınavı” in the list (Small 2×2, Medium 4×2, or Lock Screen).'),
+                text: L.t(context, 'Listeden “Hafızamda” uygulamasını bul (Küçük 2×2, Orta 4×2 veya Kilit Ekranı).', 'Find “Hafızamda” in the list (Small 2×2, Medium 4×2, or Lock Screen).'),
               ),
               _StepLine(
                 num: '3',

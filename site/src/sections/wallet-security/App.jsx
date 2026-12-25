@@ -43,7 +43,7 @@ export default function App() {
       <p className="eyebrow">Gizlilik</p>
       <div className="description">
         <h1 id="security-title">Kesintisiz odak. <span>Tam gizlilik.</span></h1>
-        <p>Dil Sınavı Hazırlık çevrimdışı öncelikli çalışır: ilerlemen cihazında güvenle saklanır. Reklam yok, üçüncü parti izleme yok; verilerini dilediğin an dışa aktarabilir veya silebilirsin.</p>
+        <p>Hafızamda çevrimdışı öncelikli çalışır: ilerlemen cihazında güvenle saklanır. Reklam yok, üçüncü parti izleme yok; verilerini dilediğin an dışa aktarabilir veya silebilirsin.</p>
       </div>
       <ul>{benefits.map(benefit => <li key={benefit}><svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true"><path d="M1 6.76191L6.33333 12L17 1" stroke="currentColor" strokeWidth="2.25"/></svg><span>{benefit}</span></li>)}</ul>
     </div>

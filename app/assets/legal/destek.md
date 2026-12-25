@@ -1,6 +1,6 @@
 # Destek
 ## Bize yaz
-kutluhangul@windowslive.com
+destek@kutluhangil.dev
 Uygulama sürümünü ve telefon modelini yazarsan daha hızlı yardım ederiz.
 ## Ses gelmiyor
 Telefonunun sessiz modunu ve ses düzeyini kontrol et. Android'de Ayarlar bölümünden Google konuşma hizmetine İngilizce (Birleşik Krallık) sesini ekle.

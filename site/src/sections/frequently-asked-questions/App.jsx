@@ -1,7 +1,7 @@
 import {useState} from 'react';
 
 const questions = [
-  'Dil Sınavı Hazırlık ücretsiz mi?',
+  'Hafızamda ücretsiz mi?',
   'İnternet olmadan çevrimdışı çalışabilir miyim?',
   'Hangi sınav setleri ve kaç kelime bulunuyor?',
   'Kelimeler gerçekten sınavlarda çıkmış mı?',

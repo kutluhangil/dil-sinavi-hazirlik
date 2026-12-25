@@ -2,7 +2,7 @@
 Taslak. Yayından önce bir hukukçu incelemeli.
 Son güncelleme: 25 Aralık 2026
 ## Uygulama ne sunar
-Dil Sınavı Hazırlık, akademik İngilizce kelimeleri kartlar ve aralıklı tekrarla çalışmanı sağlar. Sınav sonucu garantisi vermez.
+Hafızamda, akademik İngilizce kelimeleri kartlar ve aralıklı tekrarla çalışmanı sağlar. Sınav sonucu garantisi vermez.
 ## Bağımsızlık
 Uygulama ÖSYM, ETS, Pearson, British Council, IDP, Cambridge ve üniversitelerle bağlantılı değildir; onlar tarafından onaylanmamıştır. Sınav adları yalnız hangi sınava hazırlandığını belirtmek için kullanılır ve sahiplerine aittir. İçerikte çıkmış sınav sorusu yoktur.
 ## Ücret
@@ -15,4 +15,4 @@ Kelime anlamları ve örnek cümleler çalışma içindir. Hata görürsen deste
 Koşullar değişirse uygulamada duyururuz. Önemli değişiklikler duyurudan sonra yürürlüğe girer.
 ## İletişim
 Kutluhan Gül
-kutluhangul@windowslive.com
+destek@kutluhangil.dev

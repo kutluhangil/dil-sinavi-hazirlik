@@ -1,4 +1,4 @@
--- Dil Sınavı Hazırlık: core schema. Rule: clients read what RLS allows and never write XP, leagues or entitlements.
+-- Hafızamda: core schema. Rule: clients read what RLS allows and never write XP, leagues or entitlements.
 create schema if not exists private;
 revoke all on schema private from public;
 

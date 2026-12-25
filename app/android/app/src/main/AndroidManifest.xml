@@ -2,7 +2,7 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
-        android:label="Dil Sınavı"
+        android:label="Hafızamda"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="false"
@@ -37,7 +37,7 @@
             android:enabled="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -49,7 +49,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v2"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -61,7 +61,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v3"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -73,7 +73,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v4"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -85,7 +85,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v5"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -97,7 +97,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v6"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -109,7 +109,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v7"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -121,7 +121,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v8"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -133,7 +133,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v9"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -145,7 +145,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_v10"
-            android:label="Dil Sınavı"
+            android:label="Hafızamda"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -162,7 +162,7 @@
         <receiver
             android:name=".DailyWidgetProvider"
             android:exported="true"
-            android:label="Dil Sınavı Bugün">
+            android:label="Hafızamda Bugün">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

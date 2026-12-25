@@ -25,7 +25,7 @@ export default function App() {
         <Garden />
         <div className="content">
           <div className="copy">
-            <h1 id="explore-title">Dil Sınavı Hazırlık’ı keşfet</h1>
+            <h1 id="explore-title">Hafızamda’yı keşfet</h1>
             <p>YDS, YÖKDİL, TOEFL, PTE ve IELTS için bilimsel tekrar, canlı tasarım ve tam gizlilikle hazırlanmış en sade kelime uygulaması.</p>
           </div>
           <div style={{display:'flex',flexWrap:'wrap',gap:'24px',alignItems:'center'}}>

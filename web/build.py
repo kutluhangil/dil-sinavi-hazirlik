@@ -7,7 +7,7 @@ import html, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site/public"
-APP = "Dil Sınavı Hazırlık"
+APP = "Hafızamda"
 # aydinlatma.md joins when accounts open (PLAN.md, server phase).
 PAGES = {"gizlilik": "gizlilik", "kosullar": "kosullar", "kaynaklar": "kaynaklar", "destek": "destek"}
 CSS = """:root{color-scheme:light dark;--bg:#e9f0f7;--card:#ffffffb3;--ink:#0b1524;--soft:#4e5c6c;--tint:#1a62dc;--line:#324b6e38}

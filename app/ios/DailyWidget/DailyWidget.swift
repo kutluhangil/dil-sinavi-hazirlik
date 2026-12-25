@@ -307,7 +307,7 @@ struct DailyWidget: Widget {
     StaticConfiguration(kind: kind, provider: DailyProvider()) { entry in
       DailyWidgetView(entry: entry)
     }
-    .configurationDisplayName("Dil Sınavı Bugün")
+    .configurationDisplayName("Hafızamda Bugün")
     .description("Günlük ilerleme halkan, çalışma serin, kalıcı kelime sayın ve günün kelimesi.")
     .supportedFamilies(families)
   }

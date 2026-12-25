@@ -2,7 +2,7 @@
 Taslak. Yayından önce bir hukukçu incelemeli.
 Son güncelleme: [yayından önce eklenecek: tarih]
 ## Uygulama ne sunar
-Dil Sınavı Hazırlık, akademik İngilizce kelimeleri kartlar ve aralıklı tekrarla çalışmanı sağlar. Sınav sonucu garantisi vermez.
+Hafızamda, akademik İngilizce kelimeleri kartlar ve aralıklı tekrarla çalışmanı sağlar. Sınav sonucu garantisi vermez.
 ## Bağımsızlık
 Uygulama ÖSYM, ETS, Pearson, British Council, IDP, Cambridge ve üniversitelerle bağlantılı değildir; onlar tarafından onaylanmamıştır. Sınav adları yalnız hangi sınava hazırlandığını belirtmek için kullanılır ve sahiplerine aittir. İçerikte çıkmış sınav sorusu yoktur.
 ## Hesap

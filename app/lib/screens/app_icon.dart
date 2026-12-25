@@ -226,7 +226,7 @@ class _AppIconPageState extends State<AppIconPage> {
                       spacing: 4,
                       children: [
                         _SquircleIcon(asset: active.asset, size: 52, radius: 13, shadowColor: active.accent, lightShadow: true),
-                        Text(L.t(context, 'Dil Sınavı', 'Exam Vocab'), style: T.note.copyWith(fontSize: 11, fontWeight: FontWeight.w600).on(ice.ink2)),
+                        Text('Hafızamda', style: T.note.copyWith(fontSize: 11, fontWeight: FontWeight.w600).on(ice.ink2)),
                       ],
                     ),
                     Expanded(

@@ -14,11 +14,12 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 ## 2. Karar ver
 
-- [ ] **İsim:** [TÜRKPATENT](https://www.turkpatent.gov.tr) marka araştırmasında "Dil Sınavı Hazırlık" ara. Ad tanımlayıcı olduğu için koruması zayıf olabilir; şüphede marka vekiline sor.
+- [x] **İsim:** Hafızamda: YDS YÖKDİL Kelime.
+- [ ] **Marka:** [TÜRKPATENT](https://www.turkpatent.gov.tr) marka araştırmasında "Hafızamda" ara; benzeri çıkarsa mağazaya yüklemeden önce marka vekiline sor.
 - [ ] **Uygulama kimliği:** `app.dilsinavihazirlik`. İlk mağaza yüklemesinden sonra **değiştirilemez**. Değişecekse şimdi söyle.
 - [ ] **Hesap türü:** bireysel mi, şirket mi? Bireysel Google Play hesabında en az 12 kişiyle kesintisiz 14 gün kapalı test şartı var.
 - [ ] **Fen ve sosyal setleri** (300 satır): ücretsiz eklensin mi, Premium'u mu beklesin? Şu an uygulamada yok.
-- [x] **Destek e-postası:** iki mağazada kullanılan adres.
+- [x] **Destek e-postası:** destek@kutluhangil.dev (Cloudflare Email Routing kendi kutuna iletir).
 
 ## 3. Kelimeleri onaylat
 

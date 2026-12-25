@@ -30,7 +30,7 @@ function BrandLogo() {
         <circle cx="88.3" cy="56.4" r="2" fill="#FFFFFF"/>
         <path d="M71 71 Q78 79 85 71" stroke="#1D1916" strokeWidth="4" strokeLinecap="round" fill="none"/>
       </svg>
-      <strong style={{fontFamily:"'Outfit', 'Inter', sans-serif",fontSize:'17px',fontWeight:700,letterSpacing:'-0.03em'}}>Dil Sınavı</strong>
+      <strong style={{fontFamily:"'Outfit', 'Inter', sans-serif",fontSize:'17px',fontWeight:700,letterSpacing:'-0.03em'}}>Hafızamda</strong>
     </span>
   );
 }
@@ -102,7 +102,7 @@ export default function App(){
   return <>
     <div id="section-root">
       <header ref={navRef}>
-        <a className="logo" href="#top" aria-label="Dil Sınavı Hazırlık" style={{width:'auto'}}>
+        <a className="logo" href="#top" aria-label="Hafızamda" style={{width:'auto'}}>
           <BrandLogo/>
         </a>
         <nav>

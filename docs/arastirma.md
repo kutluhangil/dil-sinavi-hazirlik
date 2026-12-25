@@ -1,4 +1,4 @@
-# Dil Sınavı Hazırlık: araştırma
+# Hafızamda: araştırma
 
 Tarih: 23 Aralık 2026
 
@@ -59,7 +59,7 @@ App Store (TR, ABD), Google Play araması ve .com/.app kayıtları 23 Aralık 20
 
 | İsim | Mağazalar | .com / .app |
 |---|---|---|
-| **Dil Sınavı Hazırlık** (seçildi) | Aynı adlı uygulama çıkmadı | Boş / boş |
+| Dil Sınavı Hazırlık (ilk ad; 25 Aralık 2026'da Hafızamda oldu) | Aynı adlı uygulama çıkmadı | Boş / boş |
 | Buzul (elendi) | Aynı adlı uygulama çıkmadı | Dolu / boş |
 | Kelix (elendi, beğenilmedi) | Çıkmadı | Dolu / dolu |
 | Ezbera | Çıkmadı | Dolu / boş |

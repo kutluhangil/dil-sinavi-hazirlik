@@ -89,7 +89,7 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) => Scope(
         store: widget.store,
         child: MaterialApp(
-          title: _lang == 'en' ? 'Exam Vocab Prep' : 'Dil Sınavı Hazırlık',
+          title: 'Hafızamda',
           debugShowCheckedModeBanner: false,
           locale: Locale(_lang),
           supportedLocales: const [Locale('tr'), Locale('en')],

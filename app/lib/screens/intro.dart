@@ -308,7 +308,7 @@ class _SanaWordPopCanvas extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                         decoration: BoxDecoration(color: const Color(0x14000000), borderRadius: BorderRadius.circular(4)),
                         child: Text(
-                          'dil-sinavi.app',
+                          'Hafızamda',
                           textScaler: TextScaler.noScaling,
                           style: TextStyle(fontSize: compact ? 6.5 : 7.5, fontWeight: FontWeight.w600, color: const Color(0xFF475569)),
                         ),
@@ -567,7 +567,7 @@ class IntroPreviewPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final ice = Ice.of(context);
     return SubPage(
-      title: L.t(context, 'Dil Sınavı Hazırlık', 'Exam Vocab Prep'),
+      title: 'Hafızamda',
       footer: PrimaryButton(L.t(context, 'Devam Et', 'Continue'), onTap: () => Navigator.of(context).pop()),
       children: [
         Text(L.t(context, 'Akademik sınav kelimelerini günde birkaç dakikada öğren ve gerçekten bildiğini kanıtla.', 'Learn academic exam words in minutes a day, and prove you really know them.'), style: T.body.on(ice.ink2)),

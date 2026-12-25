@@ -251,7 +251,7 @@ Future<void> restoreBackup(BuildContext context) async {
     if (context.mounted) await note(context, L.error(context, e));
     return;
   } on FormatException {
-    if (context.mounted) await note(context, L.read(context, 'Bu dosya geçerli bir Dil Sınavı Hazırlık yedeği değil. Telefonundaki ilerleme değişmedi.', 'This file is not a valid Exam Vocab Prep backup. The progress on your phone did not change.'));
+    if (context.mounted) await note(context, L.read(context, 'Bu dosya geçerli bir Hafızamda yedeği değil. Telefonundaki ilerleme değişmedi.', 'This file is not a valid Hafızamda backup. The progress on your phone did not change.'));
     return;
   }
   if (!context.mounted) return;

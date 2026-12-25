@@ -272,7 +272,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
     await open(t, b);
     await tap(t, find.text('Yedekten geri yükle'));
-    expect(find.textContaining('geçerli bir Dil Sınavı Hazırlık yedeği değil'), findsOneWidget);
+    expect(find.textContaining('geçerli bir Hafızamda yedeği değil'), findsOneWidget);
     await tap(t, find.text('Tamam'));
     b.files.chosen = a.files.shared;
     await tap(t, find.text('Yedekten geri yükle'));

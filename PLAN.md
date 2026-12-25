@@ -1,4 +1,4 @@
-# Dil Sınavı Hazırlık: uçtan uca ürün planı
+# Hafızamda: uçtan uca ürün planı
 
 Sürüm 2, 23 Aralık 2026. Araştırmanın dayanakları: [docs/arastirma.md](docs/arastirma.md).
 
@@ -393,7 +393,7 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 ### Faz 0: Temel
 - [x] Rakip, sınav, veri lisansı ve mağaza araştırması
 - [x] Tasarım: iOS, Android, iPhone Duo, Galaxy Z Fold; onaylandı
-- [x] İsim: Dil Sınavı Hazırlık (telefonda "Dil Sınavı")
+- [x] İsim: Hafızamda: YDS YÖKDİL Kelime (telefonda "Hafızamda"; ilk ad "Dil Sınavı Hazırlık" idi)
 - [x] Flutter projesi, CI dosyaları, Dependabot, güvenlik bildirimi
 - [x] GitHub'da Android ve iOS derlemesi (imzasız; yerelde Xcode ve Android SDK yok)
 - [x] Geliştirici hesapları (Apple ve Google)
@@ -487,7 +487,7 @@ Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs
 
 ## 17. Senin vereceğin kararlar
 
-1. **Marka:** "Dil Sınavı Hazırlık" iki mağazada aynen çıkmadı; .com ve .app boş. Ad tanımlayıcı olduğu için marka koruması zayıf olabilir. TÜRKPATENT kontrolü yapılmadı.
+1. **Marka:** "Hafızamda" adlı uygulama iki mağazada çıkmadı; `hafizamda.com` başkasında kayıtlı. TÜRKPATENT kontrolü yapılmadı.
 2. **Uygulama kimliği:** `app.dilsinavihazirlik`. İlk mağaza yüklemesinden sonra değişmez.
 3. **İçerik denetimi:** 4.205 kelimeyi kim onaylayacak?
 4. **Hesap türü:** Şirket mi, bireysel mi? Bireysel Play hesabı 12 kişilik teste tabidir.

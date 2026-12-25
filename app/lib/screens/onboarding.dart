@@ -46,7 +46,7 @@ class _OnboardingState extends State<Onboarding> {
           left: [
             Row(spacing: 10, children: [
               const AppMark(34),
-              Expanded(child: Text(L.t(context, 'Dil Sınavı Hazırlık', 'Exam Vocab Prep'), style: T.headline.on(ice.ink2))),
+              Expanded(child: Text('Hafızamda', style: T.headline.on(ice.ink2))),
             ]),
             h(L.t(context, 'Kelimeleri gerçekten öğren.', 'Actually learn your words.')),
             Text(

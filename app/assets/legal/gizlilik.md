@@ -20,4 +20,4 @@ Telefonu eğdiğinde veya salladığında arka plan ve kelimeler hareket eder. B
 ## Değişiklikler
 İleride hesap ve yedekleme eklenirse bu metin değişir ve özellik açılmadan önce uygulamada gösterilir.
 ## İletişim
-kutluhangul@windowslive.com
+destek@kutluhangil.dev

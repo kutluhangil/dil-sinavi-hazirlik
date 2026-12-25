@@ -2,7 +2,7 @@
 
 | Alan | Metin | Sınır |
 |---|---|---|
-| Ad | Dil Sınavı Hazırlık | 30 |
+| Ad | Hafızamda: YDS YÖKDİL Kelime | 30 |
 | Alt başlık (iOS) | Akademik İngilizce kelimeler | 30 |
 | Kısa açıklama (Android) | YDS, YÖKDİL, TOEFL ve IELTS için akademik kelimeleri günde birkaç dakikada öğren | 80 |
 | Anahtar kelimeler (iOS) | yds,yökdil,toefl,ielts,pte,etep,ingilizce,kelime,akademik,ezber,kart,tekrar | 100 |

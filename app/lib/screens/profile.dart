@@ -694,7 +694,7 @@ class SettingsPage extends StatelessWidget {
           ),
           ListRow(title: L.t(context, 'Açılış tanıtımını gör', 'View welcome hero'), onTap: () => push(context, const IntroPreviewPage())),
           ListRow(title: L.t(context, 'Gizlilik ve yasal bilgiler', 'Privacy & legal'), onTap: () => push(context, const LegalIndex())),
-          ListRow(title: L.t(context, 'Açık kaynak lisansları', 'Open-source licenses'), last: true, onTap: () => showLicensePage(context: context, applicationName: 'Dil Sınavı Hazırlık')),
+          ListRow(title: L.t(context, 'Açık kaynak lisansları', 'Open-source licenses'), last: true, onTap: () => showLicensePage(context: context, applicationName: 'Hafızamda')),
         ]),
       ),
     ]);

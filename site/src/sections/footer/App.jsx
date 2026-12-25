@@ -19,7 +19,7 @@ function BrandMark() {
     className="family-mark"
     onMouseEnter={() => setHover(true)}
     onMouseLeave={() => setHover(false)}
-    aria-label="Dil Sınavı Hazırlık"
+    aria-label="Hafızamda"
     style={{width: '44px', height: '44px', cursor: 'pointer'}}
   >
     <svg
@@ -68,6 +68,6 @@ function SocialIcon({kind}) {
 export default function App() {
   return <main className="demo-root"><div className="section-container"><footer>
     <div className="footer-inner"><BrandMark /><nav aria-label="Alt menü"><ul>{groups.map(([title, links]) => <li key={title}><h5>{title}</h5><ul>{links.map(([label, href]) => <li key={label}><Link href={href}><span>{label}</span></Link></li>)}</ul></li>)}</ul></nav></div>
-    <div className="footer-info"><p>© 2026 Dil Sınavı Hazırlık</p><ul className="socials">{[['github', REPO, 'GitHub'], ['mail', '/destek.html', 'Destek']].map(([kind, href, label]) => <li key={kind}><Link href={href} aria-label={label}><SocialIcon kind={kind} /></Link></li>)}</ul></div>
+    <div className="footer-info"><p>© 2026 Hafızamda</p><ul className="socials">{[['github', REPO, 'GitHub'], ['mail', '/destek.html', 'Destek']].map(([kind, href, label]) => <li key={kind}><Link href={href} aria-label={label}><SocialIcon kind={kind} /></Link></li>)}</ul></div>
   </footer></div></main>;
 }

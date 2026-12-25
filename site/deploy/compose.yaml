@@ -1,4 +1,4 @@
-# Dil Sınavı Hazırlık tanıtım sitesi: https://dil-sinavi.kutluhangil.dev (Cloudflare Tunnel). Port açmaz.
+# Hafızamda tanıtım sitesi: https://dil-sinavi.kutluhangil.dev (Cloudflare Tunnel). Port açmaz.
 name: dil-sinavi
 services:
   site:

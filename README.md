@@ -1,11 +1,11 @@
 <div align="center">
 
-<img src="docs/media/hero.svg" alt="Dil Sınavı Hazırlık — offline-first Flutter academic English vocabulary trainer for YDS, YÖKDİL, e-TEP, TOEFL, PTE and IELTS with FSRS spaced repetition, adaptive quick checks, matching game and foldable two-pane layout" width="100%">
+<img src="docs/media/hero.svg" alt="Hafızamda — offline-first Flutter academic English vocabulary trainer for YDS, YÖKDİL, e-TEP, TOEFL, PTE and IELTS with FSRS spaced repetition, adaptive quick checks, matching game and foldable two-pane layout" width="100%">
 
 <p>
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.4%20%2B%20Dart%203.14-1e6ef4?style=for-the-badge&labelColor=0a111c">
   <img alt="Words" src="https://img.shields.io/badge/words-3%2C900%20%C2%B7%203%2C000%2B%20from%20real%20exams-5cb8ff?style=for-the-badge&labelColor=0a111c">
-  <img alt="Tests" src="https://img.shields.io/badge/tests-143%20Flutter%20%2B%20RLS-94c0f5?style=for-the-badge&labelColor=0a111c">
+  <img alt="Tests" src="https://img.shields.io/badge/tests-144%20Flutter%20%2B%20RLS-94c0f5?style=for-the-badge&labelColor=0a111c">
   <img alt="Privacy" src="https://img.shields.io/badge/mode-offline%20first-1e6ef4?style=for-the-badge&labelColor=0a111c">
 </p>
 
@@ -22,7 +22,7 @@ An offline-first academic English trainer for YDS, YÖKDİL, e-TEP, TOEFL iBT, P
 
 ## What it is
 
-Most flashcard apps trust every "I know this" tap without checking, and lock review queues behind accounts or ads. **Dil Sınavı Hazırlık** is a single-codebase Flutter app for iOS, Android, and foldables built around short daily rounds that start on the first tap — with no sign-in required, no ads, and no tracking.
+Most flashcard apps trust every "I know this" tap without checking, and lock review queues behind accounts or ads. **Hafızamda** is a single-codebase Flutter app for iOS, Android, and foldables built around short daily rounds that start on the first tap — with no sign-in required, no ads, and no tracking.
 
 Every card carries its Turkish meaning, part of speech, British IPA, spoken pronunciation, an original example sentence with Turkish translation, and synonyms/antonyms. Cards are scheduled locally on device with the [FSRS](https://github.com/open-spaced-repetition) algorithm targeting 90% recall, while an adaptive quick check periodically verifies "I know" swipes and sends missed words back into tomorrow's queue.
 
@@ -109,7 +109,7 @@ flowchart LR
 
 | Suite | Command | What it verifies |
 |---|---|---|
-| **Flutter unit, widget & layout** | `cd app && flutter test --exclude-tags shots` | **143 tests**: FSRS, XP/combo/streak/pace simulations, 2-year SQLite speed, backups, custom lists, matching game, friends, AI consent, 29 device/notch/foldable shapes, 200% text, contrast, semantics. |
+| **Flutter unit, widget & layout** | `cd app && flutter test --exclude-tags shots` | **144 tests**: FSRS, XP/combo/streak/pace simulations, 2-year SQLite speed, backups, custom lists, matching game, friends, AI consent, 29 device/notch/foldable shapes, 200% text, contrast, semantics. |
 | **On-device integration** | `cd app && flutter test integration_test -d <DEVICE>` | Real SQLite + full onboarding → 10-card round → all tabs → 10-question practice run on iPhone 18 Pro simulator and Android 7/15 CI emulators. |
 | **Database, billing & AI security** | `cd supabase/tests && npm test` | PGlite RLS attack suite across `0001`–`0003` migrations (XP anti-cheat, cohort promotion, friends isolation, cascade delete), RevenueCat webhook HMAC/replay tests, and `ai-explain` sanitizer/quota tests. |
 | **Content & legal gates** | `python3 content/build.py` · `python3 web/build.py` | Validates all 4,205 word rows (IPA, lengths, sentence stems, duplicates), generates `words.json` + `seed.sql`, and builds static legal HTML pages (`--release` blocks unreviewed drafts). |
@@ -119,7 +119,7 @@ flowchart LR
 
 ## Türkçe özet
 
-**Dil Sınavı Hazırlık**, YDS, YÖKDİL (Sağlık/Fen/Sosyal), e-TEP, TOEFL iBT, PTE Academic ve IELTS adayları için geliştirilmiş, çevrimdışı çalışan bir Flutter (iOS, Android ve katlanır telefon) kelime öğrenme uygulamasıdır. 3.900 kelimeyi (3.000'den fazlası 2018–2026 YDS ve YDT sınavlarında geçti; kartta etiketi yazar) FSRS aralıklı tekrar motoruyla planlar; "biliyorum" kaydırmalarını uyarlanabilir hızlı kontrolle sınar ve boşluk doldurma/yakın anlam provası, 20 soruluk seviye testi, eşleştirme oyunu, kişisel listeler ve ana ekran widget desteği sunar. Varsayılan derlemede hesap, reklam veya izleme olmadan tamamen cihazda çalışır; istenirse Supabase + RevenueCat anahtarlarıyla lig, davet kodlu arkadaşlar, yedek eşitleme ve açık onaylı yapay zekâ ipuçları açılabilir.
+**Hafızamda**, YDS, YÖKDİL (Sağlık/Fen/Sosyal), e-TEP, TOEFL iBT, PTE Academic ve IELTS adayları için geliştirilmiş, çevrimdışı çalışan bir Flutter (iOS, Android ve katlanır telefon) kelime öğrenme uygulamasıdır. 3.900 kelimeyi (3.000'den fazlası 2018–2026 YDS ve YDT sınavlarında geçti; kartta etiketi yazar) FSRS aralıklı tekrar motoruyla planlar; "biliyorum" kaydırmalarını uyarlanabilir hızlı kontrolle sınar ve boşluk doldurma/yakın anlam provası, 20 soruluk seviye testi, eşleştirme oyunu, kişisel listeler ve ana ekran widget desteği sunar. Varsayılan derlemede hesap, reklam veya izleme olmadan tamamen cihazda çalışır; istenirse Supabase + RevenueCat anahtarlarıyla lig, davet kodlu arkadaşlar, yedek eşitleme ve açık onaylı yapay zekâ ipuçları açılabilir.
 
 <img src="docs/media/divider.svg" width="100%" alt="">
 
@@ -131,7 +131,7 @@ Requires Flutter `3.50.4` (Dart `3.14`), Python 3, and Node 24.
 # Run the app locally (offline mode — no server keys required)
 cd app && flutter pub get && flutter run
 
-# Run all 143 unit, widget and 29-device layout tests
+# Run all 144 unit, widget and 29-device layout tests
 cd app && flutter analyze && flutter test --exclude-tags shots
 
 # Rebuild word bundle & seeds, legal web pages, and run Postgres RLS + webhook + AI tests

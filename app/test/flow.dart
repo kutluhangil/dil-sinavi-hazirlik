@@ -40,6 +40,7 @@ Future<void> useTheApp(WidgetTester t) async {
   await tap(find.text('Uygulamayı Keşfet'));
   await tap(find.text('Atla'));
   await tap(find.text('Başla'));
+  await tap(find.text('Anladım'));
   // The whole goal of the day: exam questions open after ten words.
   for (var i = 0; i < 10; i++) {
     await tap(find.text('Anlamını Göster'));

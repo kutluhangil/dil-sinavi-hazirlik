@@ -98,7 +98,7 @@ flowchart LR
 | **Kartlar** | `app/lib/screens/round.dart` | Swipeable 3D-flip flashcards, undo, combo badge, adaptive quick check sheet, round summary with crystal celebration. |
 | **Prova & Seviye** | `app/lib/screens/quiz.dart` | 10-question exam-style practice (gap-fill & synonym) and 20-question placement test. |
 | **Eşleştirme** | `app/lib/screens/match.dart` | 6-pair matching game with mistake count, timer, and card-review jump for missed words. |
-| **Özet** | `app/lib/screens/stats.dart` | 7-day bar chart against daily goal, lasting/growing/new word bar, upcoming review counts, weak words. |
+| **Özet** | `app/lib/screens/stats.dart` | Where you stand in your exam, 7-day bars, recall rate, growth curve (7/30/90 days), route to the exam date, words learned per exam, study calendar, lasting/growing/new words, upcoming reviews, weak words. |
 | **Kelimeler & Listeler** | `app/lib/screens/words.dart`, `lists.dart` | Searchable word index with filters, word detail page (audio, lists, opt-in AI tip, error report), custom lists CRUD. |
 | **Lig & Arkadaşlar** | `app/lib/screens/league.dart` | 30-person weekly tier leagues and 8-char invite-code friend leaderboard (shown when cloud keys are set). |
 | **Profil, Veri & Yasal** | `app/lib/screens/profile.dart`, `account.dart`, `legal.dart` | Avatar/name, 12-week heatmap, 12 badges, reminders, simple mode, JSON backup/restore, delete data, legal docs. |

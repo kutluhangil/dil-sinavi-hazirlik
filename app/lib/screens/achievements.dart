@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import '../logic/achievements.dart';
 import '../ui/l10n.dart';
 import '../ui/mascot.dart';
+import '../ui/medal.dart';
 import '../ui/motion.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
@@ -113,20 +114,7 @@ class _AchievementUnlockOverlayState extends State<AchievementUnlockOverlay> wit
                         child: Row(spacing: 12, children: [
                           // Glowing medal + mini trophy mascot
                           Stack(clipBehavior: Clip.none, alignment: Alignment.center, children: [
-                            Container(
-                              width: 58,
-                              height: 58,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                gradient: LinearGradient(
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                  colors: [active.accentSoft, active.accent],
-                                ),
-                                boxShadow: [BoxShadow(color: active.accent.withValues(alpha: 0.35), blurRadius: 16, offset: const Offset(0, 6))],
-                              ),
-                              child: Icon(active.icon, size: 28, color: const Color(0xFFFFFFFF)),
-                            ),
+                            Medal(active, size: 72),
                             Positioned(
                               right: -10,
                               bottom: -8,
@@ -385,18 +373,7 @@ class _AchievementCard extends StatelessWidget {
         radius: 24,
         padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.center, spacing: 8, children: [
-          Container(
-            width: 60,
-            height: 60,
-            decoration: earned
-                ? BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [d.accentSoft, d.accent]),
-                    boxShadow: [BoxShadow(color: d.accent.withValues(alpha: 0.3), blurRadius: 12, offset: const Offset(0, 5))],
-                  )
-                : BoxDecoration(shape: BoxShape.circle, color: ice.fill),
-            child: Icon(d.icon, size: 26, color: earned ? const Color(0xFFFFFFFF) : ice.ink3),
-          ),
+          Medal(d, size: 92, earned: earned),
           Text(d.title(en), textAlign: TextAlign.center, style: T.headline.on(earned ? ice.ink : ice.ink2)),
           Text(d.desc(en), textAlign: TextAlign.center, style: T.note.on(ice.ink2), maxLines: 2, overflow: TextOverflow.ellipsis),
           const SizedBox(height: 2),

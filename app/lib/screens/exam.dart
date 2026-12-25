@@ -45,7 +45,7 @@ class DateRow extends StatelessWidget {
     return Frost(
       child: Column(children: [
         ListRow(
-          leading: const IconTile(CupertinoIcons.calendar, Color(0xFFE5484D)),
+          leading: const ArtIcon('sinavim'),
           title: L.t(context, 'Sınav tarihi', 'Exam date'),
           value: s.examDate == null ? L.t(context, 'Henüz belli değil', 'Not set yet') : L.longDate(context, s.examDate!),
           last: s.examDate == null,

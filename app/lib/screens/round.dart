@@ -17,8 +17,15 @@ import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'open.dart';
 import 'question.dart';
+import 'swipe_guide.dart';
 
-enum Way { know, unknown, favourite }
+/// Only a swipe to the left means "I don't know"; right, up and down all mean "I know".
+enum Way {
+  know,
+  unknown;
+
+  static Way of(double x, double y) => x < 0 && -x >= y.abs() * .8 ? unknown : know;
+}
 
 /// A round of cards, from the first swipe to the summary.
 class RoundScreen extends StatefulWidget {
@@ -61,21 +68,20 @@ class _RoundScreenState extends State<RoundScreen> {
   }
 
   void _act(Way way) {
-    switch (way) {
-      case Way.favourite:
-        buzz(s.store);
-        s.favourite();
-        _say('Favorilere eklendi');
-      case Way.know || Way.unknown:
-        final before = s.combo, checking = s.answer(way == Way.know);
-        if (checking) return;
-        buzz(s.store, strong: const {3, 5, 10}.contains(s.combo) && s.combo > before);
-        _undoTimer?.cancel();
-        _undoVisible = s.canUndo;
-        _undoTimer = Timer(const Duration(seconds: 5), () {
-          if (mounted) setState(() => _undoVisible = false);
-        });
-    }
+    final before = s.combo, checking = s.answer(way == Way.know);
+    if (checking) return;
+    buzz(s.store, strong: const {3, 5, 10}.contains(s.combo) && s.combo > before);
+    _undoTimer?.cancel();
+    _undoVisible = s.canUndo;
+    _undoTimer = Timer(const Duration(seconds: 5), () {
+      if (mounted) setState(() => _undoVisible = false);
+    });
+  }
+
+  void _favourite() {
+    buzz(s.store);
+    s.toggleFavourite();
+    _say(s.isFavourite ? L.read(context, 'Favorilere eklendi', 'Added to favourites') : L.read(context, 'Favorilerden çıkarıldı', 'Removed from favourites'));
   }
 
   void _say(String text) => SemanticsService.sendAnnouncement(View.of(context), text, TextDirection.ltr);
@@ -95,6 +101,7 @@ class _RoundScreenState extends State<RoundScreen> {
           ),
         ),
         if (s.checking) Positioned.fill(child: QuickCheck(session: s)),
+        if (!Scope.of(context).swipeGuideDone && !s.finished) Positioned.fill(child: SwipeGuide(onDone: s.store.finishSwipeGuide)),
       ]),
     );
   }
@@ -140,6 +147,14 @@ class _RoundScreenState extends State<RoundScreen> {
       ),
       const SizedBox(width: 14),
       Flexible(child: ExcludeSemantics(child: FittedBox(fit: BoxFit.scaleDown, child: Text('${s.done} / ${s.target}', style: T.sub.bold.on(ice.ink2))))),
+      if (!s.finished) ...[
+        const SizedBox(width: 10),
+        RoundGlass(
+          icon: s.isFavourite ? CupertinoIcons.star_fill : CupertinoIcons.star,
+          label: s.isFavourite ? L.t(context, 'Favorilerden çıkar', 'Remove from favourites') : L.t(context, 'Favorilere ekle', 'Add to favourites'),
+          onTap: _favourite,
+        ),
+      ],
     ]);
   }
 
@@ -171,7 +186,7 @@ class _RoundScreenState extends State<RoundScreen> {
     return Stack(clipBehavior: Clip.none, children: [
         // Already see-through instead of wrapped in Opacity, which would need an extra layer in every frame of a drag.
         Positioned(left: 22, right: 22, top: 14, bottom: -12, child: ExcludeSemantics(child: Frost(radius: 38, color: ice.mat.withValues(alpha: ice.mat.a * .6), child: const SizedBox.expand()))),
-        Positioned.fill(child: SwipeCard(key: _card, session: s, onAct: _act)),
+        Positioned.fill(child: SwipeCard(key: _card, session: s, onAct: _act, onFavourite: _favourite)),
     ]);
   }
 
@@ -203,7 +218,7 @@ class _RoundScreenState extends State<RoundScreen> {
                 child: Frost(
                   radius: 16,
                   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                  child: Text(L.t(context, 'Sağa: biliyorum. Sola: bilmiyorum. Yukarı: favori.', 'Right: know. Left: don\'t know. Up: favourite.'), textAlign: TextAlign.center, style: T.note.on(ice.ink2)),
+                  child: Text(L.t(context, 'Yalnız sola: bilmiyorum. Diğer yönler: biliyorum.', 'Only left: don\'t know. Any other way: know.'), textAlign: TextAlign.center, style: T.note.on(ice.ink2)),
                 ),
               ),
       ),
@@ -215,9 +230,10 @@ class _RoundScreenState extends State<RoundScreen> {
 
 /// Follows the finger. While dragging only one transform changes; the card itself is not rebuilt.
 class SwipeCard extends StatefulWidget {
-  const SwipeCard({super.key, required this.session, required this.onAct});
+  const SwipeCard({super.key, required this.session, required this.onAct, required this.onFavourite});
   final Session session;
   final void Function(Way) onAct;
+  final VoidCallback onFavourite;
   @override
   State<SwipeCard> createState() => SwipeCardState();
 }
@@ -254,12 +270,29 @@ class SwipeCardState extends State<SwipeCard> with TickerProviderStateMixin {
 
   Future<void> _end(DragEndDetails d) async {
     if (_flying || s.checking) return;
-    final v = d.velocity.pixelsPerSecond, w = _size.width, x = _x.value, y = _y.value;
-    final sideways = x.abs() > w * .24 || (v.dx.abs() > 900 && v.dx * x > 0 && x.abs() > 24);
-    final up = -y > _size.height * .22 || (v.dy < -1100 && y < -30);
-    if (sideways && x.abs() >= y.abs() * .8) return _fly(x > 0 ? Way.know : Way.unknown, v);
-    if (up) return _fly(Way.favourite, v);
-    _return(v);
+    final v = d.velocity.pixelsPerSecond, x = _x.value, y = _y.value, sideways = x.abs() >= y.abs() * .8;
+    final far = sideways
+        ? x.abs() > _size.width * .24 || (v.dx.abs() > 900 && v.dx * x > 0 && x.abs() > 24)
+        : y.abs() > _size.height * .2 || (v.dy.abs() > 1000 && v.dy * y > 0 && y.abs() > 30);
+    if (!far) return _return(v);
+    return _fly(Way.of(x, y), sideways ? Offset(x.sign, 0) : Offset(0, y.sign), v);
+  }
+
+  bool _fromTop = false, _fromBottom = false;
+
+  /// A long meaning scrolls inside the card. A drag that starts at its end and goes on moves the card itself.
+  bool _scrolled(ScrollNotification n) {
+    switch (n) {
+      case ScrollStartNotification():
+        _fromTop = n.metrics.extentBefore <= 0;
+        _fromBottom = n.metrics.extentAfter <= 0;
+      case OverscrollNotification(:final dragDetails?):
+        if (n.overscroll < 0 ? _fromTop : _fromBottom) _update(dragDetails);
+      case ScrollEndNotification(:final dragDetails?):
+        if (_y.value != 0) _end(dragDetails);
+      default:
+    }
+    return true;
   }
 
   void _return([Offset v = Offset.zero]) {
@@ -273,18 +306,18 @@ class SwipeCardState extends State<SwipeCard> with TickerProviderStateMixin {
   }
 
   /// Used by the buttons and by screen readers.
-  void throwTo(Way way) {
-    if (!_flying && !s.checking) _fly(way, Offset.zero);
+  void throwTo(Way way, [Offset? to]) {
+    if (!_flying && !s.checking) _fly(way, to ?? Offset(way == Way.know ? 1 : -1, 0), Offset.zero);
   }
 
-  Future<void> _fly(Way way, Offset v) async {
+  /// [to] is the side the card leaves by, one unit long.
+  Future<void> _fly(Way way, Offset to, Offset v) async {
     _flying = true;
     final size = _size;
     if (!still(context)) {
       const time = Duration(milliseconds: 260), curve = Curves.easeOutCubic;
-      final target = switch (way) { Way.know => size.width * 1.4, Way.unknown => -size.width * 1.4, Way.favourite => _x.value };
-      final a = _x.animateTo(target, duration: time, curve: curve);
-      final b = _y.animateTo(way == Way.favourite ? -size.height * 1.3 : _y.value + v.dy.clamp(-600, 600) * .15, duration: time, curve: curve);
+      final a = _x.animateTo(to.dx != 0 ? to.dx * size.width * 1.4 : _x.value + v.dx.clamp(-600, 600) * .15, duration: time, curve: curve);
+      final b = _y.animateTo(to.dy != 0 ? to.dy * size.height * 1.4 : _y.value + v.dy.clamp(-600, 600) * .15, duration: time, curve: curve);
       await Future.wait([a.orCancel, b.orCancel]).catchError((Object _) => const <void>[]);
       if (!mounted) return;
     }
@@ -303,19 +336,24 @@ class SwipeCardState extends State<SwipeCard> with TickerProviderStateMixin {
       container: true,
       customSemanticsActions: {
         CustomSemanticsAction(label: L.t(context, 'Biliyorum', 'I know it')): () => throwTo(Way.know),
-        const CustomSemanticsAction(label: 'Bilmiyorum'): () => throwTo(Way.unknown),
-        const CustomSemanticsAction(label: 'Favoriye ekle'): () => throwTo(Way.favourite),
+        CustomSemanticsAction(label: L.t(context, 'Bilmiyorum', 'I don\'t know it')): () => throwTo(Way.unknown),
+        CustomSemanticsAction(label: s.isFavourite ? L.t(context, 'Favorilerden çıkar', 'Remove from favourites') : L.t(context, 'Favorilere ekle', 'Add to favourites')): widget.onFavourite,
         CustomSemanticsAction(label: L.t(context, 'Çevir', 'Flip')): s.flip,
-        const CustomSemanticsAction(label: 'Dinle'): () => s.store.speech.say(w.lemma),
+        CustomSemanticsAction(label: L.t(context, 'Dinle', 'Listen')): () => s.store.speech.say(w.lemma),
       },
       child: Focus(
         autofocus: true,
         onKeyEvent: (_, e) {
           if (e is! KeyDownEvent) return KeyEventResult.ignored;
-          final way = {LogicalKeyboardKey.arrowRight: Way.know, LogicalKeyboardKey.arrowLeft: Way.unknown, LogicalKeyboardKey.arrowUp: Way.favourite}[e.logicalKey];
-          if (way != null) throwTo(way);
+          final to = {
+            LogicalKeyboardKey.arrowRight: const Offset(1, 0),
+            LogicalKeyboardKey.arrowLeft: const Offset(-1, 0),
+            LogicalKeyboardKey.arrowUp: const Offset(0, -1),
+            LogicalKeyboardKey.arrowDown: const Offset(0, 1),
+          }[e.logicalKey];
+          if (to != null) throwTo(Way.of(to.dx, to.dy), to);
           if (e.logicalKey == LogicalKeyboardKey.space) s.flip();
-          return way != null || e.logicalKey == LogicalKeyboardKey.space ? KeyEventResult.handled : KeyEventResult.ignored;
+          return to != null || e.logicalKey == LogicalKeyboardKey.space ? KeyEventResult.handled : KeyEventResult.ignored;
         },
         child: GestureDetector(
           excludeFromSemantics: true,
@@ -331,8 +369,11 @@ class SwipeCardState extends State<SwipeCard> with TickerProviderStateMixin {
             ),
             child: RepaintBoundary(
               child: Stack(fit: StackFit.expand, children: [
-                FlipCard(key: ValueKey(w.id), word: w, past: s.store.book.pastUse(w), flipped: s.flipped, onSay: () => s.store.speech.say(w.lemma)),
-                IgnorePointer(child: AnimatedBuilder(animation: _move, builder: (context, _) => _Marks(_x.value, _y.value))),
+                NotificationListener<ScrollNotification>(
+                  onNotification: _scrolled,
+                  child: FlipCard(key: ValueKey(w.id), word: w, past: s.store.book.pastUse(w), flipped: s.flipped, onSay: () => s.store.speech.say(w.lemma)),
+                ),
+                IgnorePointer(child: AnimatedBuilder(animation: _move, builder: (context, _) => SwipeMark(_x.value, _y.value))),
               ]),
             ),
           ),
@@ -342,32 +383,25 @@ class SwipeCardState extends State<SwipeCard> with TickerProviderStateMixin {
   }
 }
 
-/// Tick, cross or star that fades in while dragging.
-class _Marks extends StatelessWidget {
-  const _Marks(this.x, this.y);
-  final double x, y;
+/// Tick or cross that fades in while dragging, on the edge that leaves the screen last.
+class SwipeMark extends StatelessWidget {
+  const SwipeMark(this.x, this.y, {super.key, this.size = 76});
+  final double x, y, size;
   @override
   Widget build(BuildContext context) {
-    Widget mark(Alignment at, double o, Color c, IconData i) => Align(
-          alignment: at,
-          child: o <= 0
-              ? null
-              : Padding(
-                  padding: const EdgeInsets.all(30),
-                  child: Container(
-                    width: 76,
-                    height: 76,
-                    decoration: BoxDecoration(color: c.withValues(alpha: min(1, o)), shape: BoxShape.circle),
-                    child: Icon(i, size: 38, color: Color.fromRGBO(255, 255, 255, min(1, o))),
-                  ),
-                ),
-        );
-    final up = y < 0 && y.abs() > x.abs();
-    return Stack(children: [
-      mark(Alignment.topLeft, up ? 0 : x / 90, Ice.button, CupertinoIcons.checkmark_alt),
-      mark(Alignment.topRight, up ? 0 : -x / 90, Ice.danger, CupertinoIcons.xmark),
-      mark(Alignment.bottomCenter, up ? -y / 120 : 0, const Color(0xFF9A6412), CupertinoIcons.star_fill),
-    ]);
+    final far = min(1.0, max(x.abs() / 90, y.abs() / 110)), know = Way.of(x, y) == Way.know;
+    if (far <= .02) return const SizedBox();
+    final at = x.abs() >= y.abs() * .8 ? Alignment(-x.sign, -1) : Alignment(0, -y.sign);
+    return Align(
+      alignment: at,
+      child: Container(
+        width: size,
+        height: size,
+        margin: EdgeInsets.all(size * .4),
+        decoration: BoxDecoration(color: (know ? Ice.button : Ice.danger).withValues(alpha: far), shape: BoxShape.circle),
+        child: Icon(know ? CupertinoIcons.checkmark_alt : CupertinoIcons.xmark, size: size / 2, color: Color.fromRGBO(255, 255, 255, far)),
+      ),
+    );
   }
 }
 

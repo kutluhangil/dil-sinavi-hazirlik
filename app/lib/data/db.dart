@@ -124,6 +124,11 @@ class Db {
         for (final r in _db.select('select word_id, rating, max(at) from events group by word_id')) r['word_id'] as int: (r['rating'] as int) >= 3
       };
 
+  /// Every answer in the order it was given.
+  List<({int word, int day, bool right})> answers() => [
+        for (final r in _db.select('select word_id, day, rating from events order by at, id')) (word: r['word_id'] as int, day: r['day'] as int, right: (r['rating'] as int) >= 3)
+      ];
+
   int bestCombo() => _db.select('select coalesce(max(combo), 0) c from events').first['c'] as int;
 
   /// Everything answered up to [until] is part of a backup now.

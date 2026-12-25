@@ -8,6 +8,7 @@ import 'package:dilsinavihazirlik/screens/open.dart';
 import 'package:dilsinavihazirlik/screens/profile.dart' show SwitchRow;
 import 'package:dilsinavihazirlik/screens/question.dart';
 import 'package:dilsinavihazirlik/screens/round.dart';
+import 'package:dilsinavihazirlik/screens/swipe_guide.dart';
 import 'package:dilsinavihazirlik/services/services.dart';
 import 'package:dilsinavihazirlik/ui/backdrop.dart';
 import 'package:dilsinavihazirlik/ui/l10n.dart';
@@ -68,6 +69,43 @@ void main() {
     await t.pump(const Duration(seconds: 1));
     expect(find.text('0 / 10'), findsOneWidget);
     expect(find.text(f.store.book.words[f.store.queue().first]!.lemma), findsOneWidget);
+    // The first card comes with a guide that shows which way means what; it takes the swipes until it is closed.
+    expect(find.text('Kartları kaydır'), findsOneWidget);
+    await t.dragFrom(const Offset(195, 600), const Offset(-200, 0));
+    await t.pump();
+    expect(f.store.cards, isEmpty);
+    await tap(t, find.text('Anladım'));
+    expect((f.store.swipeGuideDone, find.text('Kartları kaydır').evaluate().length), (true, 0));
+    f.store = f.make();
+    expect(f.store.swipeGuideDone, true);
+    f.store.resetTour();
+    expect((f.store.swipeGuideDone, f.store.tourDone), (false, false));
+  });
+
+  testWidgets('the swipe guide moves, and rests when less motion is asked for', (t) async {
+    for (final still in [false, true]) {
+      final f = Fixture()..store.finishOnboarding(markGuideDone: false);
+      await t.pumpWidget(const SizedBox());
+      await open(t, f, still: still);
+      await t.pump(const Duration(seconds: 1));
+      await tap(t, find.text('Başla'));
+      await t.pump(const Duration(seconds: 1));
+      final card = find.text('achieve'), seen = <Offset>{};
+      for (var i = 0; i < 40; i++) {
+        await t.pump(const Duration(milliseconds: 190));
+        seen.add(t.getCenter(card));
+      }
+      final home = t.getCenter(find.byType(SwipeGuide));
+      if (still) {
+        expect(seen.length, 1);
+      } else {
+        expect(seen.map((o) => o.dx).reduce(max) - home.dx, greaterThan(30));
+        expect(home.dx - seen.map((o) => o.dx).reduce(min), greaterThan(30));
+        expect(seen.map((o) => o.dy).reduce(max) - seen.map((o) => o.dy).reduce(min), greaterThan(50));
+      }
+      await tap(t, find.text('Anladım'));
+      expect(find.byType(SwipeGuide), findsNothing);
+    }
   });
 
   testWidgets('every start begins on the welcome page; whoever is signed in goes from there to Today', (t) async {
@@ -113,19 +151,29 @@ void main() {
     await t.drag(card(1), const Offset(-200, 0));
     await t.pump();
     expect(f.store.cards[ids[1]]!.lapses, 1);
+    // Up and down mean the same as right. Every fourth known word opens a quick check, so not all four here.
     await t.drag(card(2), const Offset(0, -300));
     await t.pump();
-    expect(f.store.favourites, {ids[2]});
-    expect(f.store.cards.length, 2);
-    await t.drag(card(3), const Offset(40, 0));
+    expect((f.store.cards.length, f.store.cards[ids[2]]!.lapses), (3, 0));
+    await t.drag(card(3), const Offset(0, 300));
     await t.pump();
-    expect(f.store.cards.length, 2, reason: 'a small drag is not an answer');
+    expect((f.store.cards.length, f.store.cards[ids[3]]!.lapses), (4, 0));
+    await t.drag(card(4), const Offset(40, 0));
+    await t.pump();
+    await t.drag(card(4), const Offset(-20, 60));
+    await t.pump();
+    expect(f.store.cards.length, 4, reason: 'a small drag is not an answer');
+    // The star keeps the word and leaves the card where it is.
+    await tap(t, find.bySemanticsLabel('Favorilere ekle'));
+    expect(f.store.favourites, {ids[4]});
+    expect(f.store.cards.length, 4);
+    expect(find.bySemanticsLabel('Favorilerden çıkar'), findsOneWidget);
     await tap(t, find.text('Anlamını Göster'));
-    expect(find.text(f.store.book.words[ids[3]]!.en), findsOneWidget);
+    expect(find.text(f.store.book.words[ids[4]]!.en), findsOneWidget);
     await tap(t, find.text('Bilmiyorum'));
-    expect(f.store.cards.length, 3);
+    expect(f.store.cards.length, 5);
     await tap(t, find.text('Son kartı geri al'));
-    expect(f.store.cards.length, 2);
+    expect(f.store.cards.length, 4);
     await tap(t, find.bySemanticsLabel('Turu kapat'));
     expect(find.text('Bugün'), findsWidgets);
     expect(f.store.rounds, 1);
@@ -445,7 +493,7 @@ void main() {
     final handle = t.ensureSemantics(), f = Fixture()..store.finishOnboarding();
     await open(t, f);
     await tap(t, find.text('Başla'));
-    expect(find.byType(RoundGlass), findsOneWidget);
+    expect(find.byType(RoundGlass), findsNWidgets(2), reason: 'close and favourite');
     await tap(t, find.text('Anlamını Göster'));
     await tap(t, find.bySemanticsLabel(RegExp('^Biliyorum')));
     expect(f.store.cards, hasLength(1));
@@ -635,6 +683,20 @@ void main() {
     await open(t, Fixture(cloud: FakeCloud(email: 'a@example.com')));
     await tap(t, find.text('Başla'));
     expect(find.text('Hangi sınava hazırlanıyorsun?'), findsOneWidget);
+  });
+
+  testWidgets('the profile has sign-out and account deletion right under the settings row', (t) async {
+    final f = Fixture(cloud: FakeCloud(email: 'a@example.com')..provider = SocialProvider.apple)..store.finishOnboarding();
+    f.study(5);
+    await open(t, f);
+    await tap(t, find.text('Profil'));
+    final settings = t.getTopLeft(find.text('Ayarlar')).dy, out = t.getTopLeft(find.text('Çıkış yap')).dy;
+    expect(out, inExclusiveRange(settings, t.getTopLeft(find.text('Hesabımı sil')).dy));
+    await tap(t, find.text('Çıkış yap'));
+    await tap(t, find.text('Çıkış Yap'));
+    await t.pump(const Duration(seconds: 1));
+    await tap(t, find.text('Tamam'));
+    expect((f.cloud.signedIn, f.store.totalXp), (false, 0));
   });
 
   testWidgets('settings show how you are signed in, and sign you out', (t) async {

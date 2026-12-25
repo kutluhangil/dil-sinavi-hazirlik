@@ -144,7 +144,7 @@ class _WordsPageState extends State<WordsPage> {
       ? L.t(context, 'Sonuç yok. Yazımı veya filtreyi değiştir.', 'No results. Change the spelling or the filter.')
       : switch (_filter) {
           WordFilter.weak => L.t(context, 'Şu an seni zorlayan kelime yok. Bir kelimeyi üç kez bilemezsen buraya gelir.', 'No word is hard for you right now. A word you miss three times comes here.'),
-          WordFilter.favourites => L.t(context, 'Favorin yok. Kartı yukarı kaydırarak ekleyebilirsin.', 'No favourites. Swipe a card up to add one.'),
+          WordFilter.favourites => L.t(context, 'Favorin yok. Kartların üstündeki yıldıza dokunarak ekleyebilirsin.', 'No favourites. Tap the star above a card to add one.'),
           WordFilter.lasting => L.t(context, 'Henüz kalıcı kelime yok. Üç haftadan uzun hatırladığın kelimeler buraya gelir.', 'No mastered words yet. Words you remember for over three weeks come here.'),
           WordFilter.growing => L.t(context, 'Pekişen kelime yok. Bir tur çalışınca burası dolar.', 'No words in progress. Study one round to fill this list.'),
           _ => L.t(context, 'Burada kelime yok.', 'No words here.'),
@@ -235,7 +235,7 @@ class _WordPageState extends State<WordPage> {
           ListRow(title: L.t(context, 'Örneği dinle', 'Hear the example'), leading: const IconTile(CupertinoIcons.speaker_2_fill, Ice.button), chevron: false, onTap: () => s.speech.say(w.en)),
           ListRow(
             title: L.t(context, 'Listeye ekle', 'Add to a list'),
-            leading: const IconTile(CupertinoIcons.folder_fill, Color(0xFF2E7D6B)),
+            leading: const ArtIcon('listelerim'),
             value: listCount == 0 ? null : L.t(context, '$listCount liste', '$listCount lists'),
             onTap: () => pickListsSheet(context, id),
           ),

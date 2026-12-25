@@ -11,6 +11,7 @@ import '../ui/backdrop.dart';
 import '../ui/falling_words.dart';
 import '../ui/l10n.dart';
 import '../ui/mascot.dart';
+import '../ui/medal.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'account.dart';
@@ -91,13 +92,13 @@ class ProfileScreen extends StatelessWidget {
       // Menu rows
       Frost(
         child: Column(children: [
-          ListRow(leading: const IconTile(CupertinoIcons.calendar, Color(0xFFE5484D)), title: L.t(context, 'Sınavım', 'My Exam'), value: s.exam.title, onTap: () => openExam(context)),
-          ListRow(leading: const IconTile(CupertinoIcons.book_fill, Color(0xFF2E7D6B)), title: L.t(context, 'Kelimelerim', 'My Words'), onTap: () => openWords(context, WordFilter.all)),
-          ListRow(leading: const IconTile(CupertinoIcons.folder_fill, Color(0xFF2E7D6B)), title: L.t(context, 'Listelerim', 'My Lists'), value: s.customLists.isEmpty ? null : '${s.customLists.length}', onTap: () => openLists(context)),
-          ListRow(leading: const IconTile(CupertinoIcons.bell_fill, Ice.danger), title: L.t(context, 'Hatırlatma', 'Reminder'), value: s.reminder == null ? L.t(context, 'Kapalı', 'Off') : clock(s.reminder!), onTap: () => _reminder(context, s)),
-          if (s.shop.available) ListRow(leading: const IconTile(CupertinoIcons.star_fill, Ice.button), title: 'Premium', value: s.shop.premium ? L.t(context, 'Açık', 'Active') : null, onTap: () => openPaywall(context)),
+          ListRow(leading: const ArtIcon('sinavim'), title: L.t(context, 'Sınavım', 'My Exam'), value: s.exam.title, onTap: () => openExam(context)),
+          ListRow(leading: const ArtIcon('kelimelerim'), title: L.t(context, 'Kelimelerim', 'My Words'), onTap: () => openWords(context, WordFilter.all)),
+          ListRow(leading: const ArtIcon('listelerim'), title: L.t(context, 'Listelerim', 'My Lists'), value: s.customLists.isEmpty ? null : '${s.customLists.length}', onTap: () => openLists(context)),
+          ListRow(leading: const ArtIcon('hatirlatma'), title: L.t(context, 'Hatırlatma', 'Reminder'), value: s.reminder == null ? L.t(context, 'Kapalı', 'Off') : clock(s.reminder!), onTap: () => _reminder(context, s)),
+          if (s.shop.available) ListRow(leading: const ArtIcon('premium'), title: 'Premium', value: s.shop.premium ? L.t(context, 'Açık', 'Active') : null, onTap: () => openPaywall(context)),
           ListRow(
-            leading: const IconTile(CupertinoIcons.person_crop_circle_fill, Color(0xFF4A5BC0)),
+            leading: const ArtIcon('hesap'),
             title: s.cloud.available ? L.t(context, 'Hesap', 'Account') : L.t(context, 'Verilerim', 'My Data'),
             value: !s.cloud.available
                 ? null
@@ -106,9 +107,10 @@ class ProfileScreen extends StatelessWidget {
                     : L.t(context, 'Giriş yapılmadı', 'Not signed in'),
             onTap: () => push(context, const AccountPage()),
           ),
-          ListRow(leading: const IconTile(CupertinoIcons.gear_solid, Color(0xFF5B6B80)), title: L.t(context, 'Ayarlar', 'Settings'), value: s.lang.label, last: true, onTap: () => push(context, const SettingsPage())),
+          ListRow(leading: const ArtIcon('ayarlar'), title: L.t(context, 'Ayarlar', 'Settings'), value: s.lang.label, last: true, onTap: () => push(context, const SettingsPage())),
         ]),
       ),
+      if (s.cloud.canSignIn) const AccountCard(),
     ]);
   }
 
@@ -286,19 +288,11 @@ class _MiniAchievementPill extends StatelessWidget {
   Widget build(BuildContext context) {
     final ice = Ice.of(context), d = a.def;
     return Column(spacing: 6, children: [
-      Container(
-        width: 52,
-        height: 52,
-        decoration: a.earned
-            ? BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [d.accentSoft, d.accent]),
-                boxShadow: [BoxShadow(color: d.accent.withValues(alpha: 0.28), blurRadius: 10, offset: const Offset(0, 4))],
-              )
-            : BoxDecoration(shape: BoxShape.circle, color: ice.fill),
-        child: Icon(d.icon, size: 22, color: a.earned ? const Color(0xFFFFFFFF) : ice.ink3),
+      Medal(d, size: 62, earned: a.earned),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 3),
+        child: Text(d.title(en), textAlign: TextAlign.center, maxLines: 2, style: T.note.on(a.earned ? ice.ink : ice.ink2)),
       ),
-      Text(d.title(en), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: T.note.on(a.earned ? ice.ink : ice.ink2)),
     ]);
   }
 }

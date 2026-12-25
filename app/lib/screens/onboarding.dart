@@ -30,7 +30,7 @@ class _OnboardingState extends State<Onboarding> {
   void _start({bool test = false}) {
     final nav = Navigator.of(context), s = Scope.read(context);
     // Land on Home with the interactive pop-up tutorial instead of jumping straight into cards.
-    s.finishOnboarding(markTourDone: test);
+    s.finishOnboarding(markTourDone: test, markGuideDone: false);
     if (test) {
       WidgetsBinding.instance.addPostFrameCallback((_) => openPlacement(nav.context));
     }

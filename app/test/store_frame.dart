@@ -9,7 +9,7 @@ const storeCaptions = {
   '03-bugun': ('Günde birkaç dakika', 'Hedefin, serin ve sınav tarihin bir arada'),
   '19-bosluk': ('Sınav tarzı sorular', 'Öğrendiğin kelimelerle prova yap'),
   '06-profil': ('Kelimelerin birikiyor', 'Öğrendikçe dökülür, sallayınca oynar'),
-  '04-ozet': ('İlerlemeni gör', 'Son 7 gün ve yaklaşan tekrarlar'),
+  '04-ozet': ('İlerlemeni gör', 'Sınavdaki yerin ve haftalık gelişimin'),
 };
 
 /// Which screens each store set gets. Google Play takes at most eight pictures of foldables in all.

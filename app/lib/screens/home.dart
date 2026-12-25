@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Frost(
           child: Column(children: [
             ListRow(
-              leading: const IconTile(CupertinoIcons.calendar, Color(0xFFE5484D)),
+              leading: const ArtIcon('sinavim'),
               title: s.exam.title,
               subtitle: s.examDate == null ? L.t(context, 'Sınav tarihini ekle', 'Add exam date') : L.longDate(context, s.examDate!),
               value: left == null ? null : left > 0 ? L.t(context, '$left gün', '$left d') : left == 0 ? L.t(context, 'Bugün', 'Today') : L.t(context, 'Geçti', 'Past'),
@@ -114,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             if (s.missingDeck case final deck?)
               ListRow(
-                leading: const IconTile(CupertinoIcons.star_fill, Ice.button),
+                leading: const ArtIcon('premium'),
                 title: '${premiumDecks[deck]} seti',
                 subtitle: L.t(context, 'Şimdilik ortak akademik kelimelerle çalışıyorsun.', 'Studying shared academic vocabulary for now.'),
                 onTap: s.shop.available ? () => openPaywall(context) : null,

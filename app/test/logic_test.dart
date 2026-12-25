@@ -339,18 +339,14 @@ void main() {
       expect((s.history.last.known, s.combo, s.canUndo, f.store.cards[w.id]!.lapses), (false, 0, false, 1));
     });
 
-    test('swiping up saves the word and shows it once more at the end', () {
+    test('the star saves the word and takes it out again; the card stays', () {
       final f = Fixture(), s = Session(f.store, f.store.queue().take(3).toList()), w = s.word!;
-      s.favourite();
-      expect((s.word == w, f.store.favourites.contains(w.id), s.history.length), (false, true, 0));
-      s
-        ..answer(false)
-        ..answer(false);
-      expect(s.word, w);
-      s
-        ..favourite()
-        ..answer(false);
-      expect(s.finished, true);
+      s.toggleFavourite();
+      expect((s.word == w, s.isFavourite, s.history.length), (true, true, 0));
+      expect(f.store.favourites, {w.id});
+      s.toggleFavourite();
+      expect(s.isFavourite, false);
+      expect(f.store.favourites, isEmpty);
     });
 
     test('undo puts the card back on top', () {

@@ -102,6 +102,8 @@ void main() {
         check('home');
         await tap(find.text('Başla'));
         await t.pump(const Duration(seconds: 1));
+        check('guide');
+        await tap(find.text('Anladım'));
         check('card');
         // The buttons that every round needs are inside the screen without scrolling.
         expect(t.getRect(find.text('Anlamını Göster')).bottom, lessThanOrEqualTo(h - edge.bottom));

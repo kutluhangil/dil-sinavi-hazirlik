@@ -23,7 +23,6 @@ class Session extends ChangeNotifier {
   bool flipped = false;
   int xp = 0, combo = 0, best = 0, _sinceCheck = 0;
   final List<Answer> history = [];
-  final Set<int> _postponed = {};
   Question? question;
   int? picked;
 
@@ -84,14 +83,13 @@ class Session extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Favourite and see it again at the end of the round (once).
-  void favourite() {
+  bool get isFavourite => store.favourites.contains(word?.id);
+
+  /// Saves the word on top as a favourite, or takes it out again. The card stays.
+  void toggleFavourite() {
     final w = word;
     if (w == null || checking) return;
-    store.toggleFavourite(w.id, on: true);
-    if (_postponed.add(w.id) && _queue.length > 1) _queue.add(_queue.removeAt(0));
-    flipped = false;
-    canUndo = false;
+    store.toggleFavourite(w.id);
     notifyListeners();
   }
 

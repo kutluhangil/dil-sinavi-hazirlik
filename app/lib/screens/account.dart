@@ -121,7 +121,7 @@ class AccountCard extends StatelessWidget {
     if (!c.signedIn) {
       return Frost(
         child: ListRow(
-          leading: const IconTile(CupertinoIcons.person_crop_circle_fill, Color(0xFF4A5BC0)),
+          leading: const ArtIcon('hesap'),
           title: L.t(context, 'Giriş yap', 'Sign in'),
           subtitle: L.t(context, 'İlerlemen yedeklenir, başka cihazda sürer.', 'Backs up your progress and carries it to other devices.'),
           last: true,
@@ -132,7 +132,7 @@ class AccountCard extends StatelessWidget {
     return Frost(
       child: Column(children: [
         ListRow(
-          leading: const IconTile(CupertinoIcons.person_crop_circle_fill, Color(0xFF4A5BC0)),
+          leading: const ArtIcon('hesap'),
           title: switch (c.provider) {
             SocialProvider.apple => L.t(context, 'Apple ile giriş yapıldı', 'Using Sign in with Apple'),
             SocialProvider.google => L.t(context, 'Google ile giriş yapıldı', 'Signed in with Google'),

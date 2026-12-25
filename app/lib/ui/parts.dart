@@ -391,6 +391,22 @@ class IconTile extends StatelessWidget {
       );
 }
 
+/// One of the drawn menu icons in assets/menu, as wide as an [IconTile].
+class ArtIcon extends StatelessWidget {
+  const ArtIcon(this.name, {super.key});
+  final String name;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: 32,
+        height: 38,
+        child: OverflowBox(
+          maxWidth: 38,
+          maxHeight: 38,
+          child: ExcludeSemantics(child: Image.asset('assets/menu/$name.webp', width: 38, height: 38, filterQuality: FilterQuality.medium)),
+        ),
+      );
+}
+
 class ListRow extends StatelessWidget {
   const ListRow({super.key, required this.title, this.subtitle, this.leading, this.value, this.trailing, this.onTap, this.last = false, this.chevron = true, this.titleBold = false, this.minHeight = 60, this.english = false, this.color, this.selected});
   final String title;

@@ -52,7 +52,7 @@ Alt menü: Bugün, Kartlar, Özet, Profil. Lig, sunucu fazında eklenir. Aşağ�
 | Kart | Kaydırma, çevirme, ses, kombo, ilerleme | Tekrar bitti: "Bugünlük tamam", istersen yeni kelime |
 | Hızlı kontrol | Üç seçenek, anında geri bildirim | Yanlışta doğru yanıt ve örnek cümle |
 | Tur sonu | XP, bilinen, en iyi kombo, seri | Çevrimdışı: "XP bağlanınca eklenecek" |
-| Özet | Haftalık çalışma, kelime hazinesi, yaklaşan tekrarlar | 3 günden az veri: örnek grafik yerine açıklama |
+| Özet | Sınavdaki yerin, son 7 gün, hatırlama, gelişim eğrisi, sınava yolculuk, sınavlara göre öğrenilen kelime, çalışma takvimi, kelime hazinesi, yaklaşan tekrarlar | 3 günden az veri: örnek grafik yerine açıklama |
 | Lig (S) | Sıralama, yükselme çizgisi, kalan gün | Hesapsız: lig için giriş gerekir |
 | Profil | Ad, simge, seviye, çalışma takvimi, ödüller, ayarlar. (S) Premium | |
 | Kelime ayrıntısı | Anlam, telaffuz, örnek, eş ve zıt anlam, "Hata bildir" | |
@@ -72,11 +72,12 @@ Alt menü: Bugün, Kartlar, Özet, Profil. Lig, sunucu fazında eklenir. Aşağ�
 
 | Hareket | Anlam | FSRS puanı |
 |---|---|---|
-| Sağa | Biliyorum | Good |
+| Sağa, yukarı, aşağı | Biliyorum | Good |
 | Sola | Bilmiyorum | Again |
-| Yukarı | Favoriye ekle, kart destenin sonuna gider | Puan yok |
+| Yıldız düğmesi | Favoriye ekle ya da çıkar, kart yerinde kalır | Puan yok |
 | Dokun | Kartı çevir | Yok |
 
+- İlk kart açılınca hareketli bir anlatım yönleri gösterir; "Anladım" ile kapanır.
 - Eşik: genişliğin %24'ü veya yeterli fırlatma hızı. Altında kart yaylanarak döner.
 - Son kaydırma 5 saniye geri alınabilir.
 - Her hareketin düğme karşılığı var.

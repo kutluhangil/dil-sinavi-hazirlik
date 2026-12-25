@@ -11,6 +11,7 @@ import '../data/words.dart';
 import '../services/services.dart';
 import '../ui/l10n.dart';
 import 'achievements.dart';
+import 'progress.dart';
 import 'questions.dart';
 import 'rules.dart';
 
@@ -63,6 +64,7 @@ class Store extends ChangeNotifier {
     photoBytes = _decodeB64(s['photo_b64']);
     lang = AppLang.byCode(s['lang']);
     tourDone = s['tour_done'] == '1';
+    swipeGuideDone = s['swipe_guide'] == '1';
     _bloomed = int.tryParse(s['bloomed'] ?? '');
     matchesCompleted = int.tryParse(s['matches_done'] ?? '') ?? 0;
     unlockedIds = {for (final id in jsonDecode(s['unlocked_achievements'] ?? '[]') as List) id as String};
@@ -112,6 +114,9 @@ class Store extends ChangeNotifier {
   Uint8List? photoBytes;
   late AppLang lang;
   late bool tourDone;
+
+  /// Whether the card screen has shown which way to swipe.
+  late bool swipeGuideDone;
   late int matchesCompleted;
   late Set<String> unlockedIds;
   final List<AchievementDef> _achievementQueue = [];
@@ -214,7 +219,13 @@ class Store extends ChangeNotifier {
     return switched;
   }
   void finishTour() => _save(() => tourDone = true, 'tour_done', '1');
-  void resetTour() => _save(() => tourDone = false, 'tour_done', '0');
+  void resetTour() {
+    db.set('swipe_guide', null);
+    swipeGuideDone = false;
+    _save(() => tourDone = false, 'tour_done', '0');
+  }
+
+  void finishSwipeGuide() => _save(() => swipeGuideDone = true, 'swipe_guide', '1');
   void setHaptics(bool on) => _save(() => haptics = on, 'haptics', on ? '1' : '0');
   void setSimple(bool on) => _save(() {
         simple = on;
@@ -379,12 +390,16 @@ class Store extends ChangeNotifier {
     notifyListeners();
   }
 
-  void finishOnboarding({bool markTourDone = true}) {
+  void finishOnboarding({bool markTourDone = true, bool markGuideDone = true}) {
     onboarded = _entered = true;
     db.set('onboarded', '1');
     if (markTourDone) {
       tourDone = true;
       db.set('tour_done', '1');
+    }
+    if (markGuideDone) {
+      swipeGuideDone = true;
+      db.set('swipe_guide', '1');
     }
     notifyListeners();
   }
@@ -610,6 +625,22 @@ class Store extends ChangeNotifier {
         final known = [for (final c in cards.values) if (book.words.containsKey(c.wordId) && (right[c.wordId] ?? c.stability >= 2)) c]
           ..sort((a, b) => b.lastReview.compareTo(a.lastReview));
         return List.unmodifiable([for (final c in known) book.words[c.wordId]!]);
+      });
+
+  /// How the number of known words grew, day by day. It ends at the length of [knownWords].
+  Progress get progress => _keep('progress', () {
+        final known = {for (final w in knownWords) w.id};
+        return Progress(
+          [for (final a in db.answers()) if (book.words.containsKey(a.word)) a],
+          known: {for (final id in known) id: dayOf(cards[id]!.lastReview)},
+          today: today,
+        );
+      });
+
+  /// How far the user is in the words of [e]. Words that exams share count for each of them.
+  ({int known, int lasting, int total}) examProgress(Exam e) => _keep('exam_${e.id}', () {
+        final ids = book.orderFor(e), known = {for (final w in knownWords) w.id};
+        return (known: ids.where(known.contains).length, lasting: ids.where((id) => cards[id]?.lasting ?? false).length, total: ids.length);
       });
 
   ({int lasting, int growing, int fresh}) get treasury => _keep('treasury', _treasury);

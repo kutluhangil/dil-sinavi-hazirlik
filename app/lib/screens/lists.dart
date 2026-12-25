@@ -30,7 +30,7 @@ class ListsPage extends StatelessWidget {
             child: Column(children: [
               for (final l in lists)
                 ListRow(
-                  leading: const IconTile(CupertinoIcons.folder_fill, Ice.button),
+                  leading: const ArtIcon('listelerim'),
                   title: l.name,
                   subtitle: l.wordIds.isEmpty ? L.t(context, 'Boş liste', 'Empty list') : L.t(context, '${thousands(l.wordIds.length)} kelime', '${thousands(l.wordIds.length)} words'),
                   last: l == lists.last,

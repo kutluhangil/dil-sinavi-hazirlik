@@ -20,6 +20,9 @@ Kod hazır, anahtarsız derlemede kapalı. Bu klasördeki `gizlilik.md`, `kosull
 4. [x] `app/config/release.json` yazıldı (git dışı, örnek: `release.example.json`; değerler Firebase, Project settings altında). Google'ın ters istemci kimliği `Info.plist` içinde. Derleme: `--dart-define-from-file=config/release.json`.
 5. Mağaza paketi mutlaka bu dosyayla derlenir; dosyasız derlemede giriş görünmez.
 6. **KVKK madde 9:** ABD ve Almanya'ya aktarımın dayanağı (standart sözleşme ve Kurum bildirimi gibi) `aydinlatma.md` içine yazılmadan hesaplar yayına çıkmaz. Bu adım hukukçu ister.
+   - Standart sözleşme metni değiştirilemez, iki tarafın da imzası gerekir ve son imzadan sonra 5 iş günü içinde Kurum'a bildirilir ([Kurum duyurusu](https://www.kvkk.gov.tr/Icerik/8170/Yurt-Disina-Kisisel-Veri-Aktariminda-Kullanilacak-Standart-Sozlesmelerde-Dikkat-Edilmesi-Gereken-Hususlara-Iliskin-Kamuoyu-Duyurusu)). Google'ın yayımladığı Firebase sözleşmeleri AB ve Birleşik Krallık içindir; Türkiye için hazır bir metin bulunamadı (25 Aralık 2026).
+   - Hukukçuya sorulacak: Google bu sözleşmeyi bireysel geliştiriciyle imzalıyor mu, imzalamıyorsa hangi dayanak kullanılabilir?
+   - Yol çıkmazsa seçenek: hesap ve yedeği Türkiye'deki ev sunucusuna taşımak. Uygulamada yalnız `firebase_cloud.dart` ve `config.dart` değişir; Cloudflare, Apple ve Google adımları yine sorulmalı.
 7. Yasal metinleri ve gizlilik bildirimini değiştir, `web/build.py` içindeki `PAGES` listesine `aydinlatma` ekle, siteyi yayınla. App Store gizlilik yanıtları: E-posta, Kullanıcı kimliği, Oyun içeriği (ilerleme), Ad (yalnız Google'dan gelirse); hepsi kimliğe bağlı, yalnız uygulama işlevi, izleme yok.
 8. Gerçek telefonda dene: giriş, pencereyi kapatma, çıkış, yeniden giriş, silme. Silmeden sonra iPhone'da Ayarlar, Apple Hesabı, Apple ile Giriş listesinde uygulama görünmemeli.
 

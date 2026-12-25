@@ -90,8 +90,9 @@ def seed(path, decks, words, reviewed, beta):
 
 
 beta, release = "--beta" in sys.argv, "--release" in sys.argv
-reviewed_file = ROOT / "reviewed.txt"
-reviewed = {x.strip() for x in reviewed_file.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")} if reviewed_file.exists() else set()
+# Paid words are approved in their own file, so their list stays out of the public repository.
+reviewed = {x.strip() for f in ("reviewed.txt", "premium/reviewed.txt") if (ROOT / f).exists()
+            for x in (ROOT / f).read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")}
 
 errors, words, members, by_lemma = [], {}, {d: [] for d in DECKS}, {}
 for deck, (_, premium, files) in DECKS.items():

@@ -24,5 +24,5 @@ Her set bir TSV dosyasıdır. İlk satır başlıktır, sütunlar sekmeyle ayrı
 
 - ÖSYM, ETS, IELTS, Pearson soruları ve ticari sözlük metinleri kopyalanmaz.
 - `free/` uygulamayla gelir. `premium/` yalnız sunucudan iner ve depoya eklenmez.
-- `reviewed.txt`: alan uzmanının onayladığı kelimeler. Onaysız kelimeyle mağaza sürümü derlenmez.
+- `reviewed.txt`: alan uzmanının onayladığı kelimeler; Premium kelimelerinki `premium/reviewed.txt` içinde, depoya girmez. Onaysız kelimeyle mağaza sürümü derlenmez.
 - Üret ve denetle: `python3 content/build.py`. Yayın kapısı: `python3 content/build.py --release`.

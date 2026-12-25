@@ -10,7 +10,7 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 - [ ] **GitHub hesabında iki adımlı doğrulamayı aç.**
 - [ ] **Depo ayarları** (github.com, depo, Settings):
   - Branches: `main` için koruma kuralı; `checks`, `app`, `android`, `ios` işleri zorunlu
-  - Advanced Security: Secret scanning, Push protection, Private vulnerability reporting
+  - Advanced Security: Private vulnerability reporting (Secret scanning ve Push protection açık)
 
 ## 2. Karar ver
 
@@ -22,13 +22,7 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 ## 3. Kelimeleri onaylat
 
-4.205 kelimenin hiçbiri henüz onaylı değil. Yanlış anlam, uygulamanın en büyük riski.
-
-- [ ] Denetçi bul: akademik İngilizce için bir dil uzmanı, sağlık seti için ayrıca sağlık alanından biri.
-- [ ] Dosyaları ver: `content/free/*.tsv` ve `content/premium/*.tsv`. Excel, Numbers veya Google E-Tablolar ile açılır.
-- [ ] Her satırda bakılacaklar: Türkçe anlam, tür, okunuş, örnek cümle, çeviri, eş ve zıt anlam. Prova soruları örnek cümle ve eş anlamlılardan üretilir; buradaki hata soruya da geçer.
-- [ ] Onaylanan kelimeleri `content/reviewed.txt` dosyasına yaz.
-- [ ] Kontrol: `python3 content/build.py --release` hata vermemeli.
+- [x] 4.205 kelimenin tamamı uzman onayından geçti (25 Aralık 2026). Liste: `content/reviewed.txt` ve `content/premium/reviewed.txt`. Sonradan eklenen her yeni kelime ayrıca onay ister; kapı: `python3 content/build.py --release`.
 
 ## 4. Yasal metinler
 
@@ -46,7 +40,7 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 ## 5. Gerçek telefonda dene
 
-- [ ] Mac'e Xcode (App Store) ve [Android Studio](https://developer.android.com/studio) kur.
+- [x] Mac'te Xcode ve Android Studio kurulu.
 - [ ] Telefonu bağla: `cd /Volumes/ProjectClaude/dil-sinavi-hazirlik/app && flutter run --release`
 - [ ] Şunları dene:
   - Bir tur bitir; uygulamayı kapatıp aç, ilerleme duruyor mu
@@ -65,7 +59,8 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 - [x] [Apple Developer Program](https://developer.apple.com/programs/) (hesap mevcut)
 - [x] [Google Play Console](https://play.google.com/console/signup) (hesap mevcut)
-- [ ] **Android imza anahtarını** oluştur ve yedekle; komut [docs/yayin.md](docs/yayin.md) içinde. Anahtarı ve parolasını kimseyle paylaşma, GitHub'a koyma.
+- [x] **Android imza anahtarı** oluşturuldu: `~/.android/keys/dil-sinavi-hazirlik/upload-keystore.jks`; parola `app/android/key.properties` içinde.
+- [ ] **Anahtarı yedekle:** iki dosyayı da şifre yöneticine koy. Kimseyle paylaşma, GitHub'a koyma.
 - [ ] **iOS imzası:** Xcode, Settings, Accounts altında Apple hesabınla giriş yap, sonra `app/ios/Runner.xcworkspace` dosyasını aç. Takım projede ayarlı; App Group (`group.app.dilsinavihazirlik`) kendiliğinden kaydolur.
 
 ## 7. Mağaza sayfaları

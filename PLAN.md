@@ -216,11 +216,11 @@ web/, store/       yasal sayfalar, mağaza metinleri
 
 ## 8. İçerik üretimi
 
-**Bugün: 4.205 kelime taslağı** (3.920 uygulamada, 285 yalnız premium; tekrarlar bir kez sayıldı). 3.096 ücretsiz kelime 2018-2026 YDS ve YDT sınavlarında geçti. Hiçbiri henüz uzman onayından geçmedi; `python3 content/build.py --release` onaysız kelimeyle yayını durdurur. İlk hedef olan 1.500 aşıldı.
+**Bugün: 4.205 kelime** (3.920 uygulamada, 285 yalnız premium; tekrarlar bir kez sayıldı). 3.096 ücretsiz kelime 2018-2026 YDS ve YDT sınavlarında geçti. Hepsi uzman onayından geçti (25 Aralık 2026); `python3 content/build.py --release` onaysız kelimeyle yayını durdurur. İlk hedef olan 1.500 aşıldı.
 
 1. Kelime seçimi ve taslak: anlam, tür, telaffuz, özgün örnek cümle, eş ve zıt anlam. Çıkmış kelimelerin seçimi ve sayısı CC BY-SA lisanslı bir listeden gelir (`content/README.md`).
 2. Otomatik denetim: boş alan, yinelenen kelime, cümlede kelime geçiyor mu, uzunluk. **Yapıldı.**
-3. Alan uzmanı denetimi: anlam doğru mu, cümle doğal mı, tıbben doğru mu. **Bekliyor.** Onaylanan kelime `content/reviewed.txt` dosyasına yazılır.
+3. Alan uzmanı denetimi: anlam doğru mu, cümle doğal mı, tıbben doğru mu. **Tamam.** Onaylanan kelime `content/reviewed.txt`, Premium ise `content/premium/reviewed.txt` dosyasına yazılır.
 4. İkinci göz: İngilizce ve Türkçe dil denetimi, telaffuz yazımı.
 
 **Ses:** Önce cihazın sesi. İlk 500 kelime için sonradan insan kaydı.
@@ -318,7 +318,7 @@ Kontrol tarihi 23 Aralık 2026. Şartlar değişir; başvurudan hemen önce yeni
 
 ### Apple App Store
 
-- [ ] Geliştirici üyeliği, yıllık 99 USD ([kaynak](https://developer.apple.com/programs/whats-included/))
+- [x] Geliştirici üyeliği, yıllık 99 USD ([kaynak](https://developer.apple.com/programs/whats-included/))
 - [ ] Xcode 26 veya üstü ve iOS 26 SDK; en düşük hedef iOS 13 ([kaynak](https://developer.apple.com/news/upcoming-requirements/)). Biz iPhone Duo için Xcode 27.1 kullanacağız
 - [x] Üçüncü taraf girişi yok, yalnız e-posta kodu planlı; bu yüzden Apple ile Giriş zorunluluğu (4.8) doğmaz
 - [x] Hesap gerektirmeyen özellikler girişsiz çalışır (5.1.1). (S) Hesap uygulama içinden silinir
@@ -339,7 +339,7 @@ Kontrol tarihi 23 Aralık 2026. Şartlar değişir; başvurudan hemen önce yeni
 
 ### Google Play
 
-- [ ] Geliştirici hesabı, tek sefer 25 USD, 18 yaş üstü ([kaynak](https://support.google.com/googleplay/android-developer/answer/6112435))
+- [x] Geliştirici hesabı, tek sefer 25 USD, 18 yaş üstü ([kaynak](https://support.google.com/googleplay/android-developer/answer/6112435))
 - [ ] Kişisel hesapta kapalı test: **en az 12 kişi, kesintisiz 14 gün**; ardından üretim başvurusu, inceleme genelde 7 gün veya daha kısa ([kaynak](https://support.google.com/googleplay/android-developer/answer/14151465))
 - [x] Hedef API 36 ([kaynak](https://support.google.com/googleplay/android-developer/answer/11926878))
 - [x] 16 KB bellek sayfası desteği; 1 Şubat 2027'den sonra desteklemeyen güncelleme yayınlanamaz ([kaynak](https://developer.android.com/guide/practices/page-sizes))
@@ -396,7 +396,8 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 - [x] İsim: Dil Sınavı Hazırlık (telefonda "Dil Sınavı")
 - [x] Flutter projesi, CI dosyaları, Dependabot, güvenlik bildirimi
 - [x] GitHub'da Android ve iOS derlemesi (imzasız; yerelde Xcode ve Android SDK yok)
-- [ ] TÜRKPATENT kontrolü, dal koruması, geliştirici hesapları
+- [x] Geliştirici hesapları (Apple ve Google)
+- [ ] TÜRKPATENT kontrolü
 
 ### Faz 1: Kartlar ve arayüz
 - [x] Tema, buz zemini, cam parçaları, açık ve koyu görünüm
@@ -410,7 +411,7 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 - [x] SQLite ve FSRS, hızlı kontrol, zayıf kelime, günlük hedef, sınav sayacı
 - [x] Karşılama, Bugün, Özet, kelime listesi ve ayrıntısı
 - [x] 1.900 kelimelik taslak içerik ve otomatik denetim
-- [ ] Alan uzmanı onayı
+- [x] Alan uzmanı onayı
 
 ### Faz 3: Oyunlaştırma ve hatırlatma
 - [x] XP, kombo, seri ve haftalık bir günlük hoşgörü, seviye, rozet
@@ -432,7 +433,8 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 ### Faz 5: Mağaza hazırlığı
 - [x] İkonlar, açılış ekranı, gizlilik bildirimi, izinler, Android imza ayarı
 - [x] Mağaza metinleri taslağı (`store/`), ekran görüntüsü üreten test
-- [ ] İmzalama anahtarları ve mağaza kayıtları
+- [x] Android yükleme anahtarı
+- [ ] iOS imza sertifikası ve mağaza kayıtları
 
 ### Faz S: Sunucu (sonraya bırakıldı)
 Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md) izlenir.
@@ -446,7 +448,8 @@ Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs
 
 ### Faz 6: Beta
 - [x] 1.500+ kelime taslağı (1.900 benzersiz kelime; `akademik`, `saglik`, `yds`, `uluslararasi`, `fen`, `sosyal`) ve k6 yük testi betiği (`supabase/tests/load.k6.js`)
-- [ ] Alan uzmanı onayı (`content/reviewed.txt`) ve KVKK metinleri hukukçu onayı
+- [x] Alan uzmanı onayı (`content/reviewed.txt`)
+- [ ] Yasal metinler için hukukçu onayı
 - [ ] TestFlight ve Play kapalı testi (12 kişi, 14 gün; 20 kişi davet et)
 
 **Çıkış:** Kilitlenmesiz oturum %99,8; açık kritik hata yok; mağaza listesindeki tüm kutular dolu.

@@ -47,7 +47,7 @@ Layout splits by window width (`>= 840 dp`) and live display hinge bounds (`Medi
 | **3,920 bundled words** | Overlapping decks: `cikmis` (3,096 past-exam words), `akademik` (600), `saglik` (300), `yds` (308), `uluslararasi` (434 for TOEFL/PTE/IELTS); `fen` and `sosyal` hold 300 premium words, 15 of them also free (4,205 in total). |
 | **Past-exam labels** | A card says in how many of 28 YDS/YDT papers (2018–2026) the word appeared, or the YDS session where it was the right answer (`Çıkmış soru · YDS 2021/2`). YDS and e-TEP start with those words. |
 | **Falling words** | Learned words drop onto the Profile header and the intro, pile up, slide when the phone tilts and jump when it is shaken (own 2D physics in `lib/logic/physics.dart`). |
-| **Look** | 10 drawn backgrounds with parallax and blur, light and dark, and 10 switchable app icons. |
+| **Look** | 14 drawn backgrounds with parallax and blur, light or dark by choice, and 10 switchable app icons. |
 | **8 exam tracks & pacing** | Supports YDS, YÖKDİL Sağlık/Fen/Sosyal, e-TEP, TOEFL iBT, PTE Academic, and IELTS; estimates reachable vocabulary by exam date and switches the final 14 days to review-only. |
 | **FSRS spaced repetition** | Runs locally on device (`fsrs: ^2.0.1`) with 0.90 target retention; due cards always precede new words, and unknown words return tomorrow. |
 | **Adaptive quick checks** | Every 4th "I know" swipe triggers a 3-choice check (meaning or synonym), scaling to 1-in-8 above 90% accuracy or 1-in-2 below 70%. |

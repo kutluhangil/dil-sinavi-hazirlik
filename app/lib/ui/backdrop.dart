@@ -113,6 +113,34 @@ const wallpaperThemes = <WallpaperTheme>[
     previewColors: [Color(0xFF1F1E1D), Color(0xFFD97757)],
     darkArt: true,
   ),
+  WallpaperTheme(
+    id: 'word_train',
+    nameTr: 'Kelime Treni',
+    nameEn: 'Word Train',
+    asset: 'assets/wallpapers/wp_11_kelime_treni.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
+  ),
+  WallpaperTheme(
+    id: 'book_town',
+    nameTr: 'Kitap Kasabası',
+    nameEn: 'Book Town',
+    asset: 'assets/wallpapers/wp_12_kitap_kasabasi.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
+  ),
+  WallpaperTheme(
+    id: 'post_birds',
+    nameTr: 'Posta Kuşları',
+    nameEn: 'Post Birds',
+    asset: 'assets/wallpapers/wp_13_posta_kuslari.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
+  ),
+  WallpaperTheme(
+    id: 'coffee_steam',
+    nameTr: 'Kahve Buharı',
+    nameEn: 'Coffee Steam',
+    asset: 'assets/wallpapers/wp_14_kahve_buhari.jpg',
+    previewColors: [Color(0xFFF9F9F7), Color(0xFFD97757)],
+  ),
 ];
 
 /// Swaps paper and ink but keeps every hue: ivory paper becomes charcoal, black lines become ivory,

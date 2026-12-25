@@ -76,6 +76,12 @@ void main() {
     final screen = name.replaceFirst('${device.name}-', '');
     if (store && !storeScreens[device.name]!.contains(screen)) return;
     await t.runAsync(() async {
+      for (final e in find.byType(Image).evaluate()) {
+        await precacheImage((e.widget as Image).image, e);
+      }
+    });
+    await t.pump();
+    await t.runAsync(() async {
       var img = await (key.currentContext!.findRenderObject()! as RenderRepaintBoundary).toImage(pixelRatio: device.ratio);
       if (device.framed case final size?) {
         img = storeFrame(img, size, screen, device.platform == TargetPlatform.android ? 'Roboto' : 'SF', corner: device.corner);

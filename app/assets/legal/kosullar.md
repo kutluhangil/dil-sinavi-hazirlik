@@ -1,5 +1,5 @@
 # Kullanım koşulları
-Son güncelleme: 25 Aralık 2026
+Son güncelleme: 26 Aralık 2026
 ## Uygulama ne sunar
 Hafızamda, akademik İngilizce kelimeleri kartlar ve aralıklı tekrarla çalışmanı sağlar. Sınav sonucu garantisi vermez.
 ## Bağımsızlık
@@ -9,8 +9,10 @@ Bu sürüm ücretsizdir ve içinde satın alma yoktur.
 ## Kullanım hakkı
 Uygulamayı kendi çalışman için kullanabilirsin. App Store'dan indirdiysen Apple'ın standart lisans sözleşmesi de geçerlidir.
 Uygulamanın adı, tasarımı ve özgün içeriği üzerindeki haklar saklıdır; izinsiz çoğaltılamaz ve satılamaz. Çıkmış kelime sayıları ile açık kaynaklı parçalar kendi lisanslarına bağlıdır; ayrıntı İçerik ve kaynaklar sayfasındadır.
+## Hesap
+Hesap açmak isteğe bağlıdır. Hesabını istediğin an Profil, Hesabımı sil adımıyla silebilirsin.
 ## İlerlemen
-İlerlemen yalnız telefonundadır. Uygulamayı kaldırırsan veya telefonunu yedeksiz değiştirirsen kaybolabilir. Yedek al ile kopyasını alabilirsin.
+Giriş yapmadıysan ilerlemen yalnız telefonundadır; uygulamayı kaldırırsan veya telefonunu yedeksiz değiştirirsen kaybolabilir. Giriş yaptıysan hesabına yedeklenir. Yedek dosyası alarak kendi kopyanı da saklayabilirsin.
 ## İçerik
 Kelime anlamları ve örnek cümleler çalışma içindir; özenle hazırlansa da hata içerebilir. Hata görürsen destek adresine yaz.
 ## Sorumluluk

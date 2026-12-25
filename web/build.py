@@ -8,8 +8,7 @@ import html, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "site/public"
 APP = "Hafızamda"
-# aydinlatma.md joins when accounts open (PLAN.md, server phase).
-PAGES = {"gizlilik": "gizlilik", "kosullar": "kosullar", "kaynaklar": "kaynaklar", "destek": "destek"}
+PAGES = {"gizlilik": "gizlilik", "kosullar": "kosullar", "aydinlatma": "aydinlatma", "kaynaklar": "kaynaklar", "destek": "destek"}
 CSS = """:root{color-scheme:light dark;--bg:#e9f0f7;--card:#ffffffb3;--ink:#0b1524;--soft:#4e5c6c;--tint:#1a62dc;--line:#324b6e38}
 @media(prefers-color-scheme:dark){:root{--bg:#0a111c;--card:#82a5d22b;--ink:#f3f7fc;--soft:#a9b7c8;--tint:#5cb8ff;--line:#aac3e133}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 -apple-system,BlinkMacSystemFont,Roboto,"Segoe UI",sans-serif}

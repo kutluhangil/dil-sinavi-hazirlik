@@ -2,7 +2,7 @@
 
 **25 Aralık 2026 kararı:** Uygulama hesapla birlikte yayınlanacak; hesapsız ara sürüm çıkmayacak. Hesap ve yedek, Türkiye'deki ev sunucusunda (`macmini-server`) kendi küçük servisimizde durur: `https://hafizamda-api.kutluhangil.dev`. Önce Firebase seçilmişti; veriyi ABD ve Almanya'ya aktarmanın KVKK dayanağı bulunamadığı için aynı gün vazgeçildi.
 
-Uygulama anahtarsız derlemede hesapsızdır. Bu klasördeki `gizlilik.md`, `kosullar.md`, `destek.md` ve `PrivacyInfo.xcprivacy`, hesaplar açıldığı sürümde `app/assets/legal/` ve `app/ios/Runner/` içindekilerin yerine geçer.
+Uygulama anahtarsız derlemede hesapsızdır. Hesaplı yasal metinler ve `PrivacyInfo.xcprivacy` 26 Aralık 2026'da yerlerine kondu.
 
 ## Nasıl çalışır
 
@@ -29,10 +29,10 @@ Git dışındaki dosyalar: `server/tunnel.env` (tünel anahtarı) ve `server/Aut
 
 1. [x] **Sunucu** yayında, dışarıdan sahte kimlikle denendi.
 2. [x] **Google:** istemci kimlikleri `hafizamda-app` adlı Google Cloud projesinde, onay ekranı yayında. Bu proje silinmemeli. [ ] Hesaplı yasal metinler siteye çıkınca Google Auth Platform, Branding, "Verify branding" yapılacak. [ ] Play imza anahtarının SHA-1'i, Play kaydı açılınca projeye eklenecek; yoksa Play'den inen sürümde giriş çalışmaz.
-3. [x] **Apple** girişi açık, anahtar oluşturuldu. [ ] Anahtar dosyası `server/` klasörüne konup `server/deploy.sh` çalışacak; o zamana kadar hesap silinir ama Apple izni geri alınmaz. Services ID gerekmez.
+3. [x] **Apple** girişi açık, anahtar oluşturuldu. [x] Anahtar sunucuda, Apple kabul ediyor. Services ID gerekmez.
 4. [x] `app/config/release.json` yazıldı (git dışı, örnek: `release.example.json`). Google'ın ters istemci kimliği `Info.plist` içinde. Mağaza paketi mutlaka `--dart-define-from-file=config/release.json` ile derlenir; dosyasız derlemede giriş görünmez.
-5. [ ] **KVKK madde 9:** kayıtlar Türkiye'de durur. Yine de bağlantı Cloudflare üzerinden geçer (şifreleme orada açılıp yeniden kurulur) ve kimliği Apple ya da Google doğrular; bu şirketler yurt dışındadır. Hukukçuya sorulacak: yalnız iletim ve giriş için hangi dayanak yazılmalı, VERBİS kaydı gerekir mi? Yanıt `aydinlatma.md` içindeki boş yere yazılır.
-6. [ ] Yasal metinleri ve gizlilik bildirimini değiştir, `web/build.py` içindeki `PAGES` listesine `aydinlatma` ekle, siteyi yayınla. App Store gizlilik yanıtları: E-posta, Kullanıcı kimliği, Oyun içeriği (ilerleme); hepsi kimliğe bağlı, yalnız uygulama işlevi, izleme yok.
+5. [ ] **KVKK madde 9:** kayıtlar Türkiye'de durur. Yine de bağlantı Cloudflare üzerinden geçer (şifreleme orada açılıp yeniden kurulur) ve kimliği Apple ya da Google doğrular; bu şirketler yurt dışındadır. Hukukçuya sorulacak: yalnız iletim ve giriş için hangi dayanak yazılmalı, VERBİS kaydı gerekir mi? `aydinlatma.md` aktarımı açıkça yazar ama madde 9 dayanağı adlandırmaz; hukukçu yanıtı gelirse eklenir.
+6. [x] Yasal metinler, gizlilik bildirimi ve sitedeki aydınlatma sayfası hesaplı hâlde. App Store gizlilik yanıtları: [yayin.md](../yayin.md).
 7. [ ] Gerçek telefonda dene: giriş, pencereyi kapatma, çıkış, yeniden giriş, silme. Silmeden sonra iPhone'da Ayarlar, Apple Hesabı, Apple ile Giriş listesinde uygulama görünmemeli.
 
 ## Bekleyen bölümler

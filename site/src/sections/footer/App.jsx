@@ -5,7 +5,7 @@ const REPO = 'https://github.com/kutluhangil/dil-sinavi-hazirlik';
 const groups = [
   ['Uygulama', [['Özellikler', '#ozellikler'], ['Çalışma Modları', '#calisma-modlari'], ['Başarımlar', '#basarimlar'], ['8 Sınav Seti', '#sinav-setleri']]],
   ['Kaynaklar', [['Kelime Kaynakları', '/kaynaklar.html'], ['Sıkça Sorulanlar', '#sss'], ['Yardım & Destek', '/destek.html'], ['GitHub', REPO]]],
-  ['Yasal', [['Gizlilik Politikası', '/gizlilik.html'], ['Kullanım Koşulları', '/kosullar.html'], ['İletişim', '/destek.html']]],
+  ['Yasal', [['Gizlilik Politikası', '/gizlilik.html'], ['Kullanım Koşulları', '/kosullar.html'], ['Aydınlatma Metni', '/aydinlatma.html'], ['İletişim', '/destek.html']]],
 ];
 
 function Link({href, children, ...props}) {

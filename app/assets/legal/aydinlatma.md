@@ -1,5 +1,5 @@
 # Aydınlatma metni
-Son güncelleme: [yayından önce eklenecek: hesapların açıldığı tarih]
+Son güncelleme: 26 Aralık 2026
 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10 uyarınca hazırlanmıştır. Yalnız hesap açarsan geçerlidir.
 ## Veri sorumlusu
 Kutluhan Gül, destek@kutluhangil.dev
@@ -15,6 +15,6 @@ Hesap ve ilerleme verileri, istediğin hizmeti sunmak için gerekli olduğundan 
 Apple veya Google ile giriş yaptığında onlardan, sonrasında uygulamadaki çalışmalarından elektronik yolla toplanır.
 ## Aktarım
 Kayıtların Türkiye'deki kendi sunucumuzda saklanır. Bağlantıyı Cloudflare taşır; bunun için IP adresini ve geçen veriyi, yurt dışında da bulunan sunucularında işler. Giriş yaparken kimliğini Apple veya Google doğrular.
-[yayından önce eklenecek: bağlantının Cloudflare üzerinden geçmesi için KVKK madde 9 dayanağı]
+Bu şirketlerin sunucuları yurt dışında da olabilir. Hesap açmazsan bu aktarımların hiçbiri yapılmaz; uygulamanın bütün çalışma özellikleri hesapsız da kullanılır.
 ## Hakların
 KVKK madde 11 uyarınca verilerinin işlenip işlenmediğini ve amacını öğrenme, kimlere aktarıldığını bilme, düzeltilmesini veya silinmesini isteme, otomatik analize itiraz etme ve zararının giderilmesini isteme hakkın vardır. Başvurunu destek@kutluhangil.dev adresine yaz; en geç 30 gün içinde yanıtlanır.

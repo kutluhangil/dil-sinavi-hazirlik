@@ -24,14 +24,15 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 
 | Soru | Yanıt |
 |---|---|
-| Toplanan veri | E-posta, kullanıcı kimliği, oyun içeriği (ilerleme); Google'dan gelirse ad. Hepsi kimliğe bağlı, yalnız uygulama işlevi |
+| Toplanan veri (bizim) | E-posta, kullanıcı kimliği, oyun içeriği (ilerleme). Kimliğe bağlı, amaç: uygulama işlevi |
+| Toplanan veri (Google giriş paketi, kendi `PrivacyInfo` dosyasına göre) | Ad, e-posta, telefon, yaklaşık konum: uygulama işlevi. Kullanıcı kimliği, diğer veriler: uygulama işlevi ve analiz. Cihaz kimliği, diğer kullanım verisi: analiz. Hepsi kimliğe bağlı, izleme yok |
 | İzleme, reklam | Yok |
 | Hesap | İsteğe bağlı; uygulama içinden silinir. Play'in istediği silme adresi: destek sayfası |
 | Uygulama içi satın alma | Yok |
 | Şifreleme | Yalnız muaf kullanım (`ITSAppUsesNonExemptEncryption` false) |
 | Hedef kitle | 18+ |
 
-Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı hâlleriyle değişmeden paket gönderilmez: [sunucu-fazi/README.md](sunucu-fazi/README.md), madde 6 ve 7.
+Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı sürüme göre (26 Aralık 2026).
 
 ## Yayın rehberi ve Apple giriş belgesiyle karşılaştırma (25 Aralık 2026)
 

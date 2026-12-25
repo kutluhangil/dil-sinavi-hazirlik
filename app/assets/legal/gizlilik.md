@@ -1,17 +1,33 @@
 # Gizlilik politikası
-Son güncelleme: 25 Aralık 2026
+Son güncelleme: 26 Aralık 2026
 ## Kısaca
-Uygulama hesap istemez ve senden veri toplamaz. İlerlemen yalnız telefonunda tutulur; bize gelmez. Reklam, reklam kimliği ve kullanım izleme aracı yoktur.
+Uygulama hesap açmadan kullanılır. Hesap açmazsan ilerlemen yalnız telefonunda kalır. Apple veya Google ile giriş yaparsan ilerlemen yedeklenir. Reklam, reklam kimliği ve kullanım izleme aracı yoktur. Verilerini satmayız.
 ## Kim sorumlu
 Uygulamayı ve sitesini Kutluhan Gül yayımlar. 6698 sayılı Kişisel Verilerin Korunması Kanunu'na (KVKK) göre veri sorumlusu odur. Ona destek@kutluhangil.dev adresinden ulaşabilirsin.
 ## Telefonunda tutulanlar
 - İstersen yazdığın adın, hedef notun, simgen, profil fotoğrafın ve arka plan fotoğrafın
 - Seçtiğin sınav, sınav tarihi, günlük hedef, seviye testi sonucun ve ayarların
 - Hangi kelimeyi bildiğin, tekrar zamanları, puanların, serin ve favorilerin
-Bu bilgilere biz erişemeyiz. Telefonunun kendi yedeklemesi açıksa Apple veya Google hesabındaki yedeğine girebilirler.
+Giriş yapmadığın sürece bu bilgilere erişemeyiz. Telefonunun kendi yedeklemesi açıksa Apple veya Google hesabındaki yedeğine girebilirler.
+## Giriş yaparsan sunucuda tutulanlar
+- Apple veya Google'ın bize verdiği hesap numaran: hesabını tanımak için
+- E-posta adresinin, geri çevrilemeyen bir özeti: bize e-postayla silme isteği yazarsan hesabını bulmak için. Adresin kendisi giriş sırasında sunucudan geçer ama orada saklanmaz; yalnız telefonunda durur. Apple'da E-postamı Gizle'yi seçersen gerçek adresin bize hiç gelmez.
+- Seçtiğin sınav, sınav tarihi, günlük hedef, kelimelerin tekrar durumu, günlük çalışma sayıların, puanların, başarımların, listelerin ve favorilerin: yedeklemek ve başka cihazda sürdürmek için
+- Bildirdiğin kelime hataları: düzeltmek için
+- Açık oturumların ve en son hangi gün kullanıldıkları: seni oturumda tutmak ve unutulmuş oturumları kapatmak için
+Adın, notun ve fotoğrafların sunucuya gitmez. Google giriş sırasında adını ve profil resminin adresini de iletebilir; bunları kullanmayız ve saklamayız. IP adresini kaydetmeyiz; art arda deneme yapanları durdurmak için en çok 10 dakika bellekte tutarız.
+## Kimlere gider
+Kayıtların Türkiye'deki kendi sunucumuzda durur.
+- Cloudflare: telefonunla sunucumuz arasındaki bağlantıyı taşır ve saldırılardan korur. Bunun için IP adresini ve geçen veriyi işler; sunucuları yurt dışında da olabilir.
+- Apple veya Google: giriş yaparken kimliğini doğrular ve bu uygulamaya giriş yaptığını bilir. Google ile girersen Google'ın giriş bileşeni kendi güvenliği ve hizmeti için cihazın, yaklaşık konumun ve girişin hakkında bilgi de işler; bunlar bize gelmez, Google'ın gizlilik politikasına bağlıdır. Bu şirketlerin sunucuları yurt dışında da olabilir.
+Bunların dışında kimseyle paylaşmayız. Kanun zorunlu kılarsa yalnız istenen kadarını veririz.
+## Ne kadar saklanır
+Hesabın açık olduğu sürece. Hesabını silince sunucudaki kayıtların hemen silinir; günlük yedeklerdeki kopyalar da en geç 14 gün içinde kaybolur. 400 gün kullanılmayan oturum kapanır.
 ## Kontrol sende
-- Yedeğini al veya geri yükle: Profil, Verilerim. Yedek dosyasını nereye kaydedeceğini sen seçersin; içinde fotoğrafların dışında yukarıdaki bilgiler vardır.
-- Sil: Profil, Verilerim, Verilerimi sil. Uygulamayı kaldırmak da telefondaki kayıtları siler.
+- Çıkış yap: Profil, Çıkış yap. İlerlemen önce yedeklenir, sonra telefondan kalkar.
+- Hesabını sil: Profil, Hesabımı sil. Sunucudaki ve telefondaki kayıtların silinir. Apple ile giriş yaptıysan Apple'daki iznin de geri alınır.
+- Verilerini indir: Profil, Hesap, Verilerimi indir. Yedek dosyasını nereye kaydedeceğini sen seçersin; içinde fotoğrafların yoktur.
+- Giriş yapmadıysan: Profil, Hesap bölümünden yedek al, geri yükle veya verilerini sil.
 ## Bildirimler
 Yalnız sen açarsan gelir ve telefonunda planlanır.
 ## Kelimelerin sesi
@@ -29,6 +45,8 @@ Sağlık bilgisi veya kimlik numarası gibi bilgileri yazma; bunlara ihtiyacım�
 Sitede çerez, reklam ve ziyaretçi ölçümü yoktur; ziyaret kaydı tutmayız. Site Cloudflare üzerinden yayınlanır; sayfayı sana ulaştırmak ve saldırılardan korumak için IP adresin gibi bağlantı bilgilerini Cloudflare işler.
 ## Uygulama mağazası
 Uygulamayı indirdiğin mağaza kendi gizlilik politikasına uyar. Telefonunda geliştiricilerle paylaşmayı açtıysan, mağaza bize kimliğini göstermeyen çökme ve kullanım istatistikleri sunabilir.
+## Çocuklar
+Uygulama 18 yaş ve üstü için hazırlanmıştır; bilerek çocuklardan veri toplamayız.
 ## Hakların
 KVKK madde 11'e göre şunları isteyebilirsin:
 - Verinin işlenip işlenmediğini, işlendiyse amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek
@@ -38,4 +56,4 @@ KVKK madde 11'e göre şunları isteyebilirsin:
 - Kanuna aykırı işleme yüzünden zarara uğrarsan zararının giderilmesini istemek
 Başvurunu destek@kutluhangil.dev adresine yaz; en geç 30 gün içinde ücretsiz yanıtlarız. Yanıtımız yetersiz kalırsa Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsin.
 ## Değişiklikler
-Bu metin değişirse yeni tarihiyle uygulamada ve sitede yayımlanır. İleride hesap veya sunucuda yedekleme eklenirse özellik açılmadan önce uygulamada ayrıca bilgi verilir.
+Bu metin değişirse yeni tarihiyle uygulamada ve sitede yayımlanır.

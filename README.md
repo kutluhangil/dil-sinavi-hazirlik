@@ -14,7 +14,7 @@
 <p><em>"I swiped right on 200 words last week — why do I blank on them in the exam?"<br>
 An offline-first academic English trainer for YDS, YÖKDİL, e-TEP, TOEFL iBT, PTE Academic and IELTS that pairs FSRS spaced repetition with adaptive quick checks.</em></p>
 
-<img src="docs/ekran/telefon.png" alt="Today, flashcard front, flashcard back, gap-fill quiz and Profile screens" width="100%">
+<img src="docs/ekran/telefon.png" alt="Today, flashcard front, flashcard back, Summary and Profile screens" width="100%">
 
 </div>
 
@@ -109,7 +109,7 @@ flowchart LR
 
 | Suite | Command | What it verifies |
 |---|---|---|
-| **Flutter unit, widget & layout** | `cd app && flutter test --exclude-tags shots` | **144 tests**: FSRS, XP/combo/streak/pace simulations, 2-year SQLite speed, backups, custom lists, matching game, friends, AI consent, 29 device/notch/foldable shapes, 200% text, contrast, semantics. |
+| **Flutter unit, widget & layout** | `cd app && flutter test --exclude-tags shots` | **175 tests**: FSRS, XP/combo/streak/pace simulations, 2-year SQLite speed, backups, custom lists, matching game, friends, AI consent, 29 device/notch/foldable shapes, 200% text, contrast, semantics. |
 | **On-device integration** | `cd app && flutter test integration_test -d <DEVICE>` | Real SQLite + full onboarding → 10-card round → all tabs → 10-question practice run on iPhone 18 Pro simulator and Android 7/15 CI emulators. |
 | **Account server** | `node --test server/server.test.mjs` | Forged, expired and foreign tokens, other users, no session, two phones writing at once, oversized copies, deletion with Apple revocation, daily backups. |
 | **Database, billing & AI security** | `cd supabase/tests && npm test` | PGlite RLS attack suite across `0001`–`0003` migrations (XP anti-cheat, cohort promotion, friends isolation, cascade delete), RevenueCat webhook HMAC/replay tests, and `ai-explain` sanitizer/quota tests. |

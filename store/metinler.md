@@ -15,7 +15,7 @@
 
 Sınavın için gereken akademik kelimeleri kısa turlarla öğren.
 
-Kartı sağa kaydır: biliyorum. Sola kaydır: bilmiyorum, yarın yeniden gelsin. Uygulama "biliyorum" dediğin kelimeyi ara sıra sorar; böylece gerçekten bildiğinden emin olursun.
+Kartı sola kaydır: bilmiyorum, yeniden gelsin. Başka yöne kaydır: biliyorum. Uygulama "biliyorum" dediğin kelimeyi ara sıra sorar; böylece gerçekten bildiğinden emin olursun.
 
 • 3.900 kelime; 3.000'den fazlası 2018-2026 YDS ve YDT sınavlarında geçti
 • Kartta etiket: kelime kaç sınavda geçti, hangi dönem doğru cevaptı
@@ -28,13 +28,14 @@ Kartı sağa kaydır: biliyorum. Sola kaydır: bilmiyorum, yarın yeniden gelsin
 • Yedek al, yeni telefonunda geri yükle
 • İstersen Apple veya Google ile gir: ilerlemen yedeklenir, yeni telefonunda kaldığın yerden sürer
 • İnternetsiz çalışır, hesap şart değil, reklam ve izleme yok
+• Özet: sınavdaki yerin, gelişim eğrin ve her sınav için öğrendiğin kelimeler
 • Koyu görünüm, büyük yazı, ekran okuyucu ve katlanır telefon desteği
 
 Bağımsız bir uygulamadır. ÖSYM, ETS, Pearson, British Council, IDP ve Cambridge ile bağlantısı yoktur; sınav adları sahiplerine aittir.
 
 ## İnceleme notu (App Review, Sign-in required kapalı)
 
-The app works fully without an account: tap "Başla", then "Şimdilik atla". Signing in with Apple or Google is optional and only backs up the learning progress. Account deletion: Profil > Ayarlar > Hesabımı sil. There are no purchases and no ads. The app is not affiliated with ÖSYM, ETS, Pearson, the British Council, IDP or Cambridge.
+The app works fully without an account: tap "Başla", then "Şimdilik atla". Signing in with Apple or Google is optional and only backs up the learning progress. Account deletion: Profil tab > Hesabımı sil (below the settings row). There are no purchases and no ads. The app is not affiliated with ÖSYM, ETS, Pearson, the British Council, IDP or Cambridge.
 
 ## Görseller
 

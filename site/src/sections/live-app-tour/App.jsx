@@ -66,9 +66,9 @@ const CHAPTERS = [
     short: '3D Tema',
     icon: '◐',
     title: '3D Arka Plan & Bokeh',
-    subtitle: '10 sanatsal çizim duvar kâğıdı, bokeh ve 3D uzamsal hareket.',
+    subtitle: '14 sanatsal çizim duvar kâğıdı, bokeh ve 3D uzamsal hareket.',
     heading: 'Telefonu eğdikçe nefes alan sanatsal arka planlar.',
-    desc: 'İmleci telefonun üzerinde gezdirerek 3D paralaks derinliğini test et; Orijinal / Bokeh Buğulu ve 4 farklı gravür çizimi arasında anında geçiş yap.',
+    desc: 'İmleci telefonun üzerinde gezdirerek 3D paralaks derinliğini test et; Orijinal / Bokeh Buğulu ve 6 farklı gravür çizimi arasında anında geçiş yap.',
     hints: ['İmleci telefonun üstünde gezdirip 3D eğimi izle', 'Farklı gravür çizimi seç ve Bokeh kaydırıcısını oynat'],
   },
 ];
@@ -116,6 +116,8 @@ const WALLPAPERS = [
   { id: 'stars', name: 'Kelime Takımyıldızı', src: '/wallpapers/wp_02_kelime_takimyildizi.jpg', dark: true },
   { id: 'garden', name: 'Kelime Bahçesi', src: '/wallpapers/wp_03_kelime_bahcesi.jpg', dark: false },
   { id: 'lantern', name: 'Fener ve Pervaneler', src: '/wallpapers/wp_07_fener_pervaneler.jpg', dark: true },
+  { id: 'train', name: 'Kelime Treni', src: '/wallpapers/wp_11_kelime_treni.jpg', dark: false },
+  { id: 'birds', name: 'Posta Kuşları', src: '/wallpapers/wp_13_posta_kuslari.jpg', dark: false },
 ];
 
 const POP_SENTENCES = [

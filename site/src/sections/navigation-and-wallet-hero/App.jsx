@@ -132,7 +132,7 @@ export default function App(){
                   </a>
                   <a href="#basarimlar" onClick={e=>{e.preventDefault();scrollToId('basarimlar');}}>
                     <span className="menu-icon family-icon">✦</span>
-                    <div><strong>Başarımlar &amp; 3D Temalar</strong><p>12 rozet, 10 sanatsal çizim duvar kâğıdı ve bokeh.</p></div>
+                    <div><strong>Başarımlar &amp; 3D Temalar</strong><p>12 rozet, 14 sanatsal çizim duvar kâğıdı ve bokeh.</p></div>
                   </a>
                 </div>
               </div>

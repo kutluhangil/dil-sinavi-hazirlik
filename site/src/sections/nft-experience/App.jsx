@@ -2,7 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import icons from './icons.json';
 
-const FRAME = 'https://assets.21st.dev/42nd/studio/8aa83d3d861eea60f1ed6e07b2cc77871e43c8c2d448abb93067811192b6ee95/media/phone.png';
+const FRAME = '/media/phone.png';
 const labels = ['İlk Adım', 'Seri Bilgin', 'Hatasız Sınav', 'Eşleştirme Ustası', 'Kelime Avcısı', 'Çoklu Sınav'];
 
 function Play({large=false}) {

@@ -23,7 +23,7 @@ const words = [
 function Phone({children}) {
   return (
     <div className="phone">
-      <img className="frame" src="https://assets.21st.dev/42nd/studio/2777743a4ba180922f777b6cce11f4cd89297a18eee40ea76a0a2c437c3fc0de/assets/phone.png" alt="" />
+      <img className="frame" src="/media/phone.png" alt="" />
       <div className="screen">
         <div className="status"><span>9:41</span><span>▥ ᴖ ▰</span></div>
         <div className="island" />

@@ -1,4 +1,4 @@
-@import url('https://assets.21st.dev/42nd/studio/e9cdee10b50a9fe09c209ef13ced1d62c315cccee4311d199f265de1f22da087/palette.css');
+@import './palette.css';
 @scope (.explore-family-download-call-root) {
 :scope{--beige:#fbfaf9;--blue:#3784f4;--focus:#7b9eff;--graphic-green:#44C67F;--graphic-blue:#7DC4FF;--graphic-blue-alt:#4DAFFF;--graphic-yellow:#FFCF7B;--graphic-stone:#F2EBE0;--graphic-orange:#FF5310;--graphic-black:#343433}
 *{box-sizing:border-box}:scope{margin:0;font-family:'Outfit',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#474645;background:var(--beige)}

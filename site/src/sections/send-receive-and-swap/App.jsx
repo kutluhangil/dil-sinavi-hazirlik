@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 
-const FRAME = 'https://assets.21st.dev/42nd/studio/be56b3652ed8b084de2b677890c0f5d9c7a97c516c9a3897b41b9897c214f96f/assets/phone.png';
+const FRAME = '/media/phone.png';
 
 const COLUMNS = [
   {

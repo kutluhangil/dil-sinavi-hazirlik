@@ -18,8 +18,8 @@ const posts = [
   {
     slug: 'cizim-arka-planlar',
     date: '25 Aralık 2026',
-    title: 'Yeni Çizim Arka Planlar',
-    description: 'Kelime Bahçesi, Konuşan Kitap ve 6 yeni sahne daha: açık ve koyu görünüme uyar, telefonla birlikte kıpırdar.',
+    title: '14 Çizim Arka Plan, Açık ya da Koyu',
+    description: 'Kelime Treni, Posta Kuşları ve 12 sahne daha. Görünümü sen seç: açıkta kemik rengi, koyuda kömür rengi olur.',
     screens: ['/app-screens/arkaplan.png', '/app-screens/profil-dark.png'],
     bg: 'linear-gradient(135deg, #f8f3e8 0%, #eef4ff 60%, #e7e5f5 100%)',
   },

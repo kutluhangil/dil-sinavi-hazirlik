@@ -2,6 +2,8 @@
 
 Kodla çözülemeyen, hesap, onay veya gerçek telefon isteyen işler. Sırayla git; her bölüm bir sonrakini açar. Bitirdiğini `[x]` yap.
 
+**Sıra:** önce App Store. Android işleri iOS yayına girdikten sonra.
+
 Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md).
 
 ## 1. Hemen
@@ -15,8 +17,8 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 ## 2. Karar ver
 
 - [x] **İsim:** Hafızamda: YDS YÖKDİL Kelime.
-- [ ] **Marka:** [TÜRKPATENT](https://www.turkpatent.gov.tr) marka araştırmasında "Hafızamda" ara; benzeri çıkarsa mağazaya yüklemeden önce marka vekiline sor.
-- [ ] **Uygulama kimliği:** `app.dilsinavihazirlik`. İlk mağaza yüklemesinden sonra **değiştirilemez**. Değişecekse şimdi söyle.
+- [x] **Marka:** TÜRKPATENT araştırması yapıldı, "Hafızamda" adına kayıt çıkmadı (25 Aralık 2026).
+- [x] **Uygulama kimliği:** `app.dilsinavihazirlik` kalıyor. Uygulamada görünmez; değişseydi telefondaki ilerleme silinir, App Group ve imza baştan kurulurdu.
 - [ ] **Hesap türü:** bireysel mi, şirket mi? Bireysel Google Play hesabında en az 12 kişiyle kesintisiz 14 gün kapalı test şartı var.
 - [ ] **Fen ve sosyal setleri** (300 satır): ücretsiz eklensin mi, Premium'u mu beklesin? Şu an uygulamada yok.
 - [x] **Destek e-postası:** destek@kutluhangil.dev (Cloudflare Email Routing kendi kutuna iletir).
@@ -27,15 +29,14 @@ Sunucu, hesap, lig ve Premium burada yok; sonraki faz. Bkz. [docs/sunucu-fazi/RE
 
 ## 4. Yasal metinler
 
-- [x] `gizlilik.md`, `kosullar.md` ve `destek.md` dolduruldu: ad, destek e-postası, tarih. Adres yazılmadı; hukukçuya sor.
-- [ ] Metinleri bir hukukçuya göster, sonra "Taslak" satırlarını sil. `aydinlatma.md` sunucu fazında gerekecek, şimdi dokunma.
-- [ ] Kontrol: `python3 web/build.py --release` hata vermemeli.
-- [ ] Hukukçu onayından sonra bana "siteyi yayınla" de. Mağazaya yazılacak gizlilik adresi: https://dil-sinavi.kutluhangil.dev/gizlilik.html
+- [x] `gizlilik.md`, `kosullar.md` ve `destek.md` dolduruldu: ad, destek e-postası, tarih. Adres yazılmadı; uygulama ücretsiz ve satış yok.
+- [x] Metinler KVKK (madde 5, 9, 10, 11, 13) ve App Store kurallarına göre denetlenip tamamlandı. Avukat incelemesi yapılmadı; bu haliyle yayımlama kararı senin (25 Aralık 2026). `aydinlatma.md` sunucu fazında gerekecek, şimdi dokunma.
+- [x] `python3 web/build.py --release` geçiyor, sayfalar yayında. Mağazaya yazılacak gizlilik adresi: https://dil-sinavi.kutluhangil.dev/gizlilik.html
 
 ## 5. Gerçek telefonda dene
 
 - [x] Mac'te Xcode ve Android Studio kurulu.
-- [ ] Telefonu bağla: `cd /Volumes/ProjectClaude/dil-sinavi-hazirlik/app && flutter run --release`
+- [x] iPhone'a kuruldu; ilk kurulumdan sonra kablo gerekmez, aynı Wi-Fi yeter.
 - [ ] Şunları dene:
   - Bir tur bitir; uygulamayı kapatıp aç, ilerleme duruyor mu
   - Uçak modunda çalışıyor mu

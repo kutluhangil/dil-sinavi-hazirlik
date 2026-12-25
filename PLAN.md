@@ -397,7 +397,7 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 - [x] Flutter projesi, CI dosyaları, Dependabot, güvenlik bildirimi
 - [x] GitHub'da Android ve iOS derlemesi (imzasız; yerelde Xcode ve Android SDK yok)
 - [x] Geliştirici hesapları (Apple ve Google)
-- [ ] TÜRKPATENT kontrolü
+- [x] TÜRKPATENT kontrolü (kayıt çıkmadı)
 
 ### Faz 1: Kartlar ve arayüz
 - [x] Tema, buz zemini, cam parçaları, açık ve koyu görünüm
@@ -427,8 +427,8 @@ Her faz çıkış ölçütü sağlanınca biter; tarih değil, kalite kapısı b
 
 ### Faz 4: Verin ve yasal sayfalar
 - [x] Yedek al, geri yükle, verimi sil
-- [x] Gizlilik, koşullar, kaynaklar, destek: uygulamada ve web sayfası olarak (taslak)
-- [ ] Hukukçu onayı ve boş alanlar (e-posta, tarih, satıcı)
+- [x] Gizlilik, koşullar, kaynaklar, destek: uygulamada ve web sayfası olarak
+- [x] Boş alanlar (e-posta, tarih, satıcı) ve KVKK denetimi
 
 ### Faz 5: Mağaza hazırlığı
 - [x] İkonlar, açılış ekranı, gizlilik bildirimi, izinler, Android imza ayarı
@@ -449,7 +449,7 @@ Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs
 ### Faz 6: Beta
 - [x] 1.500+ kelime taslağı (1.900 benzersiz kelime; `akademik`, `saglik`, `yds`, `uluslararasi`, `fen`, `sosyal`) ve k6 yük testi betiği (`supabase/tests/load.k6.js`)
 - [x] Alan uzmanı onayı (`content/reviewed.txt`)
-- [ ] Yasal metinler için hukukçu onayı
+- [x] Yasal metinler: avukatsız yayımlama kararı (sunucu fazında hukukçu gerekir)
 - [ ] TestFlight ve Play kapalı testi (12 kişi, 14 gün; 20 kişi davet et)
 
 **Çıkış:** Kilitlenmesiz oturum %99,8; açık kritik hata yok; mağaza listesindeki tüm kutular dolu.
@@ -487,8 +487,8 @@ Uygulama bu faz olmadan tamdır. Sıra gelince [docs/sunucu-fazi/README.md](docs
 
 ## 17. Senin vereceğin kararlar
 
-1. **Marka:** "Hafızamda" adlı uygulama iki mağazada çıkmadı; `hafizamda.com` başkasında kayıtlı. TÜRKPATENT kontrolü yapılmadı.
-2. **Uygulama kimliği:** `app.dilsinavihazirlik`. İlk mağaza yüklemesinden sonra değişmez.
+1. **Marka:** "Hafızamda" adlı uygulama iki mağazada çıkmadı; `hafizamda.com` başkasında kayıtlı. TÜRKPATENT araştırmasında kayıt çıkmadı.
+2. **Uygulama kimliği:** `app.dilsinavihazirlik` kalıyor. İlk mağaza yüklemesinden sonra değişmez.
 3. **İçerik denetimi:** 4.205 kelimeyi kim onaylayacak?
 4. **Hesap türü:** Şirket mi, bireysel mi? Bireysel Play hesabı 12 kişilik teste tabidir.
 5. **Fen ve sosyal setler:** Şimdi ücretsiz mi eklensin, Premium için mi beklesin? Bugün uygulamada yoklar; bu iki alan ortak akademik kelimelerle çalışır.

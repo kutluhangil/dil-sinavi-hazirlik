@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {createPortal} from 'react-dom';
 
-const FRAME = 'https://assets.21st.dev/42nd/studio/9b7856316ee0a49038949b9698fe4bfe068ae12130b112d929b41e1b36cefa78/assets/phone.png';
+const FRAME = '/media/phone.png';
 
 function Play() {
   return <svg width="26" height="28" viewBox="0 0 26 28"><path d="M4 5.3v13.4c0 2.33 2.54 3.77 4.54 2.57l11.17-6.7c1.94-1.17 1.94-3.98 0-5.15L8.54 2.73C6.54 1.53 4 2.97 4 5.3Z" fill="white"/></svg>;

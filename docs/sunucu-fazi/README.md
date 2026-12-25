@@ -14,11 +14,11 @@ Kod hazır, anahtarsız derlemede kapalı. Bu klasördeki `gizlilik.md`, `kosull
 
 ## Açma sırası
 
-1. Firebase projesi, iOS ve Android uygulaması (`app.dilsinavihazirlik`), Firestore `europe-west3`, kurallar: `firebase deploy --only firestore`.
-2. Authentication, Sign-in method: **Google** aç. İstemci kimliklerini Firebase kendisi oluşturur. Android için imza SHA-1'leri: yükleme anahtarı, deneme anahtarı, Play imza anahtarı.
-3. Authentication, Sign-in method: **Apple** aç. Services ID alanı ve "OAuth code flow" bölümü dolmalı: Services ID Apple Developer, Identifiers altında açılır; Team ID, Key ID ve .p8 içeriği Keys altında açılan "Sign in with Apple" anahtarından gelir. Bu olmadan giriş çalışır ama hesap silinince Apple izni geri alınamaz; Apple bunu ister.
-4. `app/config/release.json` (örnek: `release.example.json`). iOS için Google'ın ters istemci kimliği `Info.plist` içinde `CFBundleURLTypes` olur. Derleme: `--dart-define-from-file=config/release.json`.
-5. Google onay ekranı yayında olmalı (Audience, In production); yalnız e-posta ve profil istenir.
+1. [x] **Proje** `hafizamda-app` (Spark, faturalama kapalı), iOS ve Android uygulaması, Firestore `europe-west3` (silme koruması açık), erişim kuralları yayında. Kurallar değişirse: `cd firebase && npx firebase deploy --only firestore:rules --project hafizamda-app`.
+2. [x] **Google** açık; onay ekranı yayında (In production). Android imza SHA-1'leri: yükleme ve deneme anahtarı eklendi. [ ] Play imza anahtarının SHA-1'i, Play kaydı açılınca Project settings, Android uygulaması altına eklenecek; yoksa Play'den inen sürümde giriş çalışmaz.
+3. [x] **Apple** açık; giriş için bu yeter. [ ] Hesap silinince Apple izninin geri alınması için Authentication, Sign-in method, Apple içinde Services ID ve "OAuth code flow" (Team ID, Key ID, .p8) dolmalı. Adımlar: [yapılacak.md](../../yapılacak.md), bölüm 6.
+4. [x] `app/config/release.json` yazıldı (git dışı, örnek: `release.example.json`; değerler Firebase, Project settings altında). Google'ın ters istemci kimliği `Info.plist` içinde. Derleme: `--dart-define-from-file=config/release.json`.
+5. Mağaza paketi mutlaka bu dosyayla derlenir; dosyasız derlemede giriş görünmez.
 6. **KVKK madde 9:** ABD ve Almanya'ya aktarımın dayanağı (standart sözleşme ve Kurum bildirimi gibi) `aydinlatma.md` içine yazılmadan hesaplar yayına çıkmaz. Bu adım hukukçu ister.
 7. Yasal metinleri ve gizlilik bildirimini değiştir, `web/build.py` içindeki `PAGES` listesine `aydinlatma` ekle, siteyi yayınla. App Store gizlilik yanıtları: E-posta, Kullanıcı kimliği, Oyun içeriği (ilerleme), Ad (yalnız Google'dan gelirse); hepsi kimliğe bağlı, yalnız uygulama işlevi, izleme yok.
 8. Gerçek telefonda dene: giriş, pencereyi kapatma, çıkış, yeniden giriş, silme. Silmeden sonra iPhone'da Ayarlar, Apple Hesabı, Apple ile Giriş listesinde uygulama görünmemeli.

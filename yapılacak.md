@@ -57,6 +57,12 @@ Apple ve Google ile giriş kodda hazır, sunucusu bekliyor. Adımlar: [docs/sunu
 - [x] **Android imza anahtarı** oluşturuldu: `~/.android/keys/dil-sinavi-hazirlik/upload-keystore.jks`; parola `app/android/key.properties` içinde.
 - [ ] **Anahtarı yedekle:** iki dosyayı da şifre yöneticine koy. Kimseyle paylaşma, GitHub'a koyma.
 - [x] **iOS imzası:** geliştirme sertifikası ve iPhone kaydı tamam; uygulama gerçek telefonda çalışıyor.
+- [ ] **Apple ile giriş anahtarı** (hesap silinince Apple izninin geri alınması için; Apple bunu ister):
+  1. [Identifiers](https://developer.apple.com/account/resources/identifiers/list/serviceId): artı, Services IDs, ad `Hafizamda`, kimlik `app.dilsinavihazirlik.signin`, kaydet. Aç, Sign in with Apple'ı işaretle, Configure: Primary App ID `app.dilsinavihazirlik`, Domain `hafizamda-app.firebaseapp.com`, Return URL `https://hafizamda-app.firebaseapp.com/__/auth/handler`.
+  2. [Keys](https://developer.apple.com/account/resources/authkeys/list): artı, ad `Hafizamda Sign in`, Sign in with Apple'ı işaretle, Configure'da aynı App ID'yi seç, Register, Download. Dosya yalnız bir kez iner; şifre yöneticine koy.
+  3. [Firebase, Sign-in method](https://console.firebase.google.com/project/hafizamda-app/authentication/providers), Apple: Services ID, Team ID `524A9HK5YP`, Key ID ve .p8 dosyasının içini yapıştır, Save. Anahtarı sohbete yazma.
+- [ ] **Giriş denemesi (iPhone):** Apple ile gir, çıkış yap, yeniden gir (ilerleme gelmeli), hesabı sil. Aynısını Google ile yap.
+- [ ] **KVKK yurt dışına aktarım:** hesap verisi ABD ve Almanya'da işlenir. Madde 9 dayanağı için hukukçu gerekir; [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md), madde 6.
 - [ ] **Google "trader" beyanı:** 1 Şubat 2027'ye kadar Play Console, Account details, About you bölümünde ver. Gelir elde ediyorsan trader sayılabilirsin; o zaman adresin ve telefonun Play'de görünür.
 
 ## 7. Mağaza sayfaları

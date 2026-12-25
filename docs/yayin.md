@@ -14,7 +14,7 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 ## Her sürüm
 
 1. `app/pubspec.yaml` içinde sürümü ve yapı numarasını artır.
-2. Yayın kapısını koş: `./app/tool/release.sh --release` (içerik/hukuk onayı öncesi dahili deneme için `--draft`).
+2. Mağaza paketini `--dart-define-from-file=config/release.json` ile derle; dosyasız derlemede giriş görünmez. Yayın kapısını koş: `./app/tool/release.sh --release` (içerik/hukuk onayı öncesi dahili deneme için `--draft`).
 3. Gerçek cihazda dene: bir tur, uçak modu, bildirim, ses, koyu görünüm, en büyük yazı, VoiceOver veya TalkBack, katlama ve açma, ana ekran widget'ı.
 4. `flutter run --profile` ile kare sürelerini PLAN.md bölüm 9 hedefleriyle karşılaştır.
 5. Android'de kademeli (%5 → %20 → %50 → %100), iOS'ta 7 günlük aşamalı yayınla.

@@ -92,13 +92,13 @@ class ProfileScreen extends StatelessWidget {
       // Menu rows
       Frost(
         child: Column(children: [
-          ListRow(leading: const ArtIcon('sinavim'), title: L.t(context, 'Sınavım', 'My Exam'), value: s.exam.title, onTap: () => openExam(context)),
-          ListRow(leading: const ArtIcon('kelimelerim'), title: L.t(context, 'Kelimelerim', 'My Words'), onTap: () => openWords(context, WordFilter.all)),
-          ListRow(leading: const ArtIcon('listelerim'), title: L.t(context, 'Listelerim', 'My Lists'), value: s.customLists.isEmpty ? null : '${s.customLists.length}', onTap: () => openLists(context)),
-          ListRow(leading: const ArtIcon('hatirlatma'), title: L.t(context, 'Hatırlatma', 'Reminder'), value: s.reminder == null ? L.t(context, 'Kapalı', 'Off') : clock(s.reminder!), onTap: () => _reminder(context, s)),
-          if (s.shop.available) ListRow(leading: const ArtIcon('premium'), title: 'Premium', value: s.shop.premium ? L.t(context, 'Açık', 'Active') : null, onTap: () => openPaywall(context)),
+          ListRow(leading: const RowIcon('sinavim'), title: L.t(context, 'Sınavım', 'My Exam'), value: s.exam.title, onTap: () => openExam(context)),
+          ListRow(leading: const RowIcon('kelimelerim'), title: L.t(context, 'Kelimelerim', 'My Words'), onTap: () => openWords(context, WordFilter.all)),
+          ListRow(leading: const RowIcon('listelerim'), title: L.t(context, 'Listelerim', 'My Lists'), value: s.customLists.isEmpty ? null : '${s.customLists.length}', onTap: () => openLists(context)),
+          ListRow(leading: const RowIcon('hatirlatma'), title: L.t(context, 'Hatırlatma', 'Reminder'), value: s.reminder == null ? L.t(context, 'Kapalı', 'Off') : clock(s.reminder!), onTap: () => _reminder(context, s)),
+          if (s.shop.available) ListRow(leading: const RowIcon('premium'), title: 'Premium', value: s.shop.premium ? L.t(context, 'Açık', 'Active') : null, onTap: () => openPaywall(context)),
           ListRow(
-            leading: const ArtIcon('hesap'),
+            leading: const RowIcon('hesap'),
             title: s.cloud.available ? L.t(context, 'Hesap', 'Account') : L.t(context, 'Verilerim', 'My Data'),
             value: !s.cloud.available
                 ? null
@@ -107,7 +107,7 @@ class ProfileScreen extends StatelessWidget {
                     : L.t(context, 'Giriş yapılmadı', 'Not signed in'),
             onTap: () => push(context, const AccountPage()),
           ),
-          ListRow(leading: const ArtIcon('ayarlar'), title: L.t(context, 'Ayarlar', 'Settings'), value: s.lang.label, last: true, onTap: () => push(context, const SettingsPage())),
+          ListRow(leading: const RowIcon('ayarlar'), title: L.t(context, 'Ayarlar', 'Settings'), value: s.lang.label, last: true, onTap: () => push(context, const SettingsPage())),
         ]),
       ),
       if (s.cloud.canSignIn) const AccountCard(),
@@ -569,13 +569,14 @@ class _Calendar extends StatelessWidget {
 }
 
 class SwitchRow extends StatelessWidget {
-  const SwitchRow({super.key, required this.title, required this.value, required this.onChanged, this.subtitle, this.last = false});
+  const SwitchRow({super.key, required this.title, required this.value, required this.onChanged, this.subtitle, this.leading, this.last = false});
   final String title;
   final String? subtitle;
+  final Widget? leading;
   final bool value, last;
   final ValueChanged<bool> onChanged;
   @override
-  Widget build(BuildContext context) => MergeSemantics(child: ListRow(title: title, subtitle: subtitle, last: last, trailing: CupertinoSwitch(value: value, activeTrackColor: Ice.button, onChanged: onChanged)));
+  Widget build(BuildContext context) => MergeSemantics(child: ListRow(leading: leading, title: title, subtitle: subtitle, last: last, trailing: CupertinoSwitch(value: value, activeTrackColor: Ice.button, onChanged: onChanged)));
 }
 
 class SettingsPage extends StatelessWidget {
@@ -594,30 +595,23 @@ class SettingsPage extends StatelessWidget {
         child: Column(children: [
           ListRow(
             leading: ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.asset(currentIcon.asset, width: 32, height: 32, fit: BoxFit.cover),
+              borderRadius: BorderRadius.circular(11),
+              child: Image.asset(currentIcon.asset, width: 36, height: 36, fit: BoxFit.cover),
             ),
             title: L.t(context, 'Uygulama İkonu', 'App Icon'),
-            subtitle: L.t(context, '10 Stüdyo 3D ikon · Ana ekranda değiştir', '10 Studio 3D icons · Switch on Home Screen'),
-            value: currentIcon.name(en),
+            subtitle: currentIcon.name(en),
             onTap: () => push(context, const AppIconPage()),
           ),
           ListRow(
-            leading: const IconTile(CupertinoIcons.rectangle_grid_2x2_fill, Color(0xFFEA6B0A)),
+            leading: const RowIcon('widget'),
             title: L.t(context, 'Ana Ekran Widget’ı', 'Home Screen Widget'),
-            subtitle: L.t(context, 'İlerleme halkası · Seri · Günün kelimesi', 'Progress ring · Streak · Word of the day'),
-            value: '${s.doneToday}/${s.target}',
+            subtitle: L.t(context, 'İlerleme, seri ve günün kelimesi', 'Progress, streak and word of the day'),
             onTap: () => push(context, const WidgetStudioPage()),
           ),
           ListRow(
-            leading: const IconTile(CupertinoIcons.photo_fill_on_rectangle_fill, Ice.button),
+            leading: const RowIcon('arka_plan'),
             title: L.t(context, 'Arka Plan & Tema', 'Wallpaper & Theme'),
-            subtitle: L.t(
-              context,
-              '${wallpaperThemes.length} tema · ${s.wallpaperBlur <= 0.02 ? 'Orijinal' : 'Bokeh %${(s.wallpaperBlur * 100).round()}'} · ${s.spatialMotion ? '3D Açık' : '3D Kapalı'}',
-              '${wallpaperThemes.length} themes · ${s.wallpaperBlur <= 0.02 ? 'Original' : 'Bokeh ${(s.wallpaperBlur * 100).round()}%'} · ${s.spatialMotion ? '3D On' : '3D Off'}',
-            ),
-            value: currentWallpaper,
+            subtitle: currentWallpaper,
             last: true,
             onTap: () => push(context, const WallpaperPage()),
           ),
@@ -651,8 +645,9 @@ class SettingsPage extends StatelessWidget {
       ]),
       Frost(
         child: Column(children: [
-          SwitchRow(title: L.t(context, 'Titreşim', 'Haptics'), value: s.haptics, onChanged: s.setHaptics),
+          SwitchRow(leading: const RowIcon('titresim'), title: L.t(context, 'Titreşim', 'Haptics'), value: s.haptics, onChanged: s.setHaptics),
           SwitchRow(
+            leading: const RowIcon('sade'),
             title: L.t(context, 'Sade görünüm', 'Simple look'),
             subtitle: L.t(context, 'Bulanıklığı ve geçiş efektlerini kapatır. Eski telefonlarda daha akıcıdır.', 'Turns off live blur and motion effects for maximum smoothness.'),
             value: s.simple,
@@ -661,6 +656,7 @@ class SettingsPage extends StatelessWidget {
           ),
           if (s.cloud.hasLeague)
             SwitchRow(
+              leading: const RowIcon('lig'),
               title: L.t(context, 'Lige katıl', 'Join League'),
               subtitle: L.t(context, 'Kapalıyken adın hiçbir sıralamada görünmez.', 'When off, your nickname stays hidden from leaderboards.'),
               value: s.inLeague,
@@ -669,6 +665,7 @@ class SettingsPage extends StatelessWidget {
             ),
           if (s.cloud.hasAi)
             SwitchRow(
+              leading: const RowIcon('ornek'),
               title: L.t(context, 'Yapay zekâ açıklaması', 'AI Explanations'),
               subtitle: L.t(context, 'İstediğin kelimede kısa sınav ipucu üretir. Günlük sınır uygulanır.', 'Generates concise exam tips on demand with a daily limit.'),
               value: s.aiConsent,
@@ -682,15 +679,15 @@ class SettingsPage extends StatelessWidget {
         child: Column(children: [
           ListRow(
             title: L.t(context, 'Uygulama turunu tekrar göster', 'Replay app tutorial'),
-            leading: const IconTile(CupertinoIcons.compass_fill, Color(0xFF2E7D6B)),
+            leading: const RowIcon('tur'),
             onTap: () {
               s.resetTour();
               Navigator.of(context).popUntil((r) => r.isFirst);
             },
           ),
-          ListRow(title: L.t(context, 'Açılış tanıtımını gör', 'View welcome hero'), onTap: () => push(context, const IntroPreviewPage())),
-          ListRow(title: L.t(context, 'Gizlilik ve yasal bilgiler', 'Privacy & legal'), onTap: () => push(context, const LegalIndex())),
-          ListRow(title: L.t(context, 'Açık kaynak lisansları', 'Open-source licenses'), last: true, onTap: () => showLicensePage(context: context, applicationName: 'Hafızamda')),
+          ListRow(leading: const RowIcon('karsilama'), title: L.t(context, 'Açılış tanıtımını gör', 'View welcome hero'), onTap: () => push(context, const IntroPreviewPage())),
+          ListRow(leading: const RowIcon('gizlilik'), title: L.t(context, 'Gizlilik ve yasal bilgiler', 'Privacy & legal'), onTap: () => push(context, const LegalIndex())),
+          ListRow(leading: const RowIcon('lisans'), title: L.t(context, 'Açık kaynak lisansları', 'Open-source licenses'), last: true, onTap: () => showLicensePage(context: context, applicationName: 'Hafızamda')),
         ]),
       ),
     ]);

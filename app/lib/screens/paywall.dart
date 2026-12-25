@@ -74,7 +74,7 @@ class _PaywallPageState extends State<PaywallPage> {
   @override
   Widget build(BuildContext context) {
     final s = Scope.of(context), ice = Ice.of(context), offers = _offers ?? const <Offer>[], picked = offers.where((o) => o.id == _picked).firstOrNull;
-    Widget perk(IconData i, String t, String d, {bool last = false}) => ListRow(leading: IconTile(i, Ice.button), title: t, subtitle: d, last: last);
+    Widget perk(String icon, String t, String d, {bool last = false}) => ListRow(leading: RowIcon(icon), title: t, subtitle: d, last: last);
     return SubPage(
       title: 'Premium',
       footer: s.shop.premium || picked == null
@@ -87,9 +87,9 @@ class _PaywallPageState extends State<PaywallPage> {
         Text(s.shop.premium ? 'Premium açık. Desteğin için teşekkürler.' : 'Ücretsiz sürümde tekrarların her zaman sınırsız. Premium şunları ekler:', style: T.body.on(ice.ink2)),
         Frost(
           child: Column(children: [
-            perk(CupertinoIcons.rectangle_fill_on_rectangle_fill, 'Sınırsız yeni kelime', 'Ücretsiz sürümde günde 15'),
-            perk(CupertinoIcons.book_fill, 'Fen ve sosyal bilimler setleri', 'YÖKDİL Fen ve YÖKDİL Sosyal için'),
-            perk(CupertinoIcons.arrow_2_circlepath, 'Zayıf kelime turları', 'Yalnız seni zorlayanlarla çalış', last: true),
+            perk('eslestirme', 'Sınırsız yeni kelime', 'Ücretsiz sürümde günde 15'),
+            perk('kelimelerim', 'Fen ve sosyal bilimler setleri', 'YÖKDİL Fen ve YÖKDİL Sosyal için'),
+            perk('zayif', 'Zayıf kelime turları', 'Yalnız seni zorlayanlarla çalış', last: true),
           ]),
         ),
         if (s.shop.premium)

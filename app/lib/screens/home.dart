@@ -96,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
         Frost(
           child: Column(children: [
             ListRow(
-              leading: const ArtIcon('sinavim'),
+              leading: const RowIcon('sinavim'),
               title: s.exam.title,
               subtitle: s.examDate == null ? L.t(context, 'Sınav tarihini ekle', 'Add exam date') : L.longDate(context, s.examDate!),
               value: left == null ? null : left > 0 ? L.t(context, '$left gün', '$left d') : left == 0 ? L.t(context, 'Bugün', 'Today') : L.t(context, 'Geçti', 'Past'),
@@ -105,7 +105,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             if (plan.missed > 0 && left != null && left > 0)
               ListRow(
-                leading: const IconTile(CupertinoIcons.info, Color(0xFF5B6B80)),
+                leading: const RowIcon('bilgi'),
                 title: plan.reviewOnly ? L.t(context, 'Son iki hafta tekrar zamanı', 'Final 2 weeks: review focus') : L.t(context, 'Temel kelimeler önce', 'Core words first'),
                 subtitle: plan.reviewOnly
                     ? L.t(context, 'Yeni kelime yerine öğrendiklerini pekiştiriyoruz.', 'Focusing on strengthening words you already met.')
@@ -114,19 +114,19 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             if (s.missingDeck case final deck?)
               ListRow(
-                leading: const ArtIcon('premium'),
+                leading: const RowIcon('premium'),
                 title: '${premiumDecks[deck]} seti',
                 subtitle: L.t(context, 'Şimdilik ortak akademik kelimelerle çalışıyorsun.', 'Studying shared academic vocabulary for now.'),
                 onTap: s.shop.available ? () => openPaywall(context) : null,
               ),
             ListRow(
-              leading: const IconTile(CupertinoIcons.arrow_2_circlepath, Color(0xFFC96A00)),
+              leading: const RowIcon('zayif'),
               title: L.t(context, 'Zayıf kelimeler', 'Weak words'),
               subtitle: weak == 0 ? L.t(context, 'Şu an seni zorlayan kelime yok', 'No tricky words right now') : L.t(context, '$weak kelime seni zorluyor', '$weak words need extra practice'),
               onTap: () => openWords(context, WordFilter.weak),
             ),
             ListRow(
-              leading: const IconTile(CupertinoIcons.square_pencil_fill, Color(0xFF4A5BC0)),
+              leading: const RowIcon('sorular'),
               title: L.t(context, 'Sınav soruları', 'Exam practice'),
               subtitle: s.practiceReady < Store.practiceSize
                   ? L.t(context, '${Store.practiceSize} kelime çalışınca açılır (${s.practiceReady} / ${Store.practiceSize})', 'Unlocks after ${Store.practiceSize} words (${s.practiceReady} / ${Store.practiceSize})')
@@ -134,13 +134,13 @@ class _HomeScreenState extends State<HomeScreen> {
               onTap: s.practiceReady < Store.practiceSize ? null : () => openPractice(context),
             ),
             ListRow(
-              leading: const IconTile(CupertinoIcons.rectangle_grid_2x2_fill, Color(0xFF2E7D6B)),
+              leading: const RowIcon('eslestirme'),
               title: L.t(context, 'Eşleştirme oyunu', 'Matching game'),
               subtitle: L.t(context, 'İngilizce ve Türkçe anlamları hızlıca eşleştir', 'Pair English words with meanings fast'),
               onTap: () => openMatch(context),
             ),
             ListRow(
-              leading: const IconTile(CupertinoIcons.textformat, Ice.button),
+              leading: const RowIcon('gunun_kelimesi'),
               title: s.dailyWord.lemma,
               english: true,
               subtitle: '${L.t(context, 'Günün kelimesi', 'Word of the day')}: ${s.dailyWord.tr}',

@@ -30,7 +30,7 @@ class ListsPage extends StatelessWidget {
             child: Column(children: [
               for (final l in lists)
                 ListRow(
-                  leading: const ArtIcon('listelerim'),
+                  leading: const RowIcon('listelerim'),
                   title: l.name,
                   subtitle: l.wordIds.isEmpty ? L.t(context, 'Boş liste', 'Empty list') : L.t(context, '${thousands(l.wordIds.length)} kelime', '${thousands(l.wordIds.length)} words'),
                   last: l == lists.last,
@@ -66,8 +66,8 @@ class ListDetailPage extends StatelessWidget {
       children: [
         Frost(
           child: Column(children: [
-            ListRow(title: L.t(context, 'Adını değiştir', 'Rename'), leading: const IconTile(CupertinoIcons.pencil, Color(0xFF4A5BC0)), onTap: () => _rename(context, list)),
-            ListRow(title: 'Listeyi sil', leading: const IconTile(CupertinoIcons.trash_fill, Ice.danger), last: true, onTap: () => _delete(context, list)),
+            ListRow(title: L.t(context, 'Adını değiştir', 'Rename'), leading: const RowIcon('duzenle'), onTap: () => _rename(context, list)),
+            ListRow(title: 'Listeyi sil', leading: const RowIcon('sil', danger: true), last: true, onTap: () => _delete(context, list)),
           ]),
         ),
         if (words.isEmpty)

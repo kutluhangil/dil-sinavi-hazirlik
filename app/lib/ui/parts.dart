@@ -378,33 +378,22 @@ class RoundGlass extends StatelessWidget {
 
 // ---------- Rows ----------
 
-class IconTile extends StatelessWidget {
-  const IconTile(this.icon, this.color, {super.key});
-  final IconData icon;
-  final Color color;
-  @override
-  Widget build(BuildContext context) => Container(
-        width: 32,
-        height: 32,
-        decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(9)),
-        child: Icon(icon, size: 19, color: const Color(0xFFFFFFFF)),
-      );
-}
-
-/// One of the drawn menu icons in assets/menu, as wide as an [IconTile].
-class ArtIcon extends StatelessWidget {
-  const ArtIcon(this.name, {super.key});
+/// The icon at the start of a row: a two-tone line drawing from assets/menu on a softly tinted tile.
+class RowIcon extends StatelessWidget {
+  const RowIcon(this.name, {super.key, this.danger = false});
   final String name;
+  final bool danger;
   @override
-  Widget build(BuildContext context) => SizedBox(
-        width: 32,
-        height: 38,
-        child: OverflowBox(
-          maxWidth: 38,
-          maxHeight: 38,
-          child: ExcludeSemantics(child: Image.asset('assets/menu/$name.webp', width: 38, height: 38, filterQuality: FilterQuality.medium)),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final ice = Ice.of(context), color = danger ? ice.no : ice.tint;
+    return Container(
+      width: 36,
+      height: 36,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: color.withValues(alpha: ice.dark ? .16 : .1), borderRadius: BorderRadius.circular(11)),
+      child: Image.asset('assets/menu/$name.webp', width: 22, height: 22, color: color, filterQuality: FilterQuality.medium, excludeFromSemantics: true),
+    );
+  }
 }
 
 class ListRow extends StatelessWidget {

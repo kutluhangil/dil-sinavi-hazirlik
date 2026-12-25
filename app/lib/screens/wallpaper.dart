@@ -216,7 +216,7 @@ class _WallpaperPageState extends State<WallpaperPage> {
               onChanged: s.setSpatialMotion,
             ),
             ListRow(
-              leading: const IconTile(CupertinoIcons.photo_on_rectangle, Color(0xFF4A5BC0)),
+              leading: const RowIcon('galeri'),
               title: L.t(context, 'Galeriden arka plan seç', 'Choose photo from device'),
               subtitle: s.wallpaperBytes != null ? L.t(context, 'Özel fotoğraf aktif', 'Custom photo active') : null,
               last: true,

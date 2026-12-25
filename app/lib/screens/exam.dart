@@ -45,7 +45,7 @@ class DateRow extends StatelessWidget {
     return Frost(
       child: Column(children: [
         ListRow(
-          leading: const ArtIcon('sinavim'),
+          leading: const RowIcon('sinavim'),
           title: L.t(context, 'Sınav tarihi', 'Exam date'),
           value: s.examDate == null ? L.t(context, 'Henüz belli değil', 'Not set yet') : L.longDate(context, s.examDate!),
           last: s.examDate == null,
@@ -143,7 +143,7 @@ class PlacementRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Frost(
         child: ListRow(
-            leading: const IconTile(CupertinoIcons.speedometer, Color(0xFF2E7D6B)),
+            leading: const RowIcon('seviye'),
             title: L.t(context, 'Seviyemi ölç', 'Check my level'),
             subtitle: L.t(context, '20 soru, yaklaşık 2 dakika. Bildiğin bölümleri sona alırız.', '20 questions, ~2 min. Moves words you already know to the end.'),
             last: true,
@@ -175,7 +175,7 @@ class ExamPage extends StatelessWidget {
     final s = Scope.of(context);
     return SubPage(title: L.t(context, 'Sınavım', 'My Exam'), children: [
       const ExamList(),
-      if (s.missingDeck case final d?) Frost(child: ListRow(leading: const IconTile(CupertinoIcons.star_fill, Ice.button), title: s.shop.available ? L.t(context, '${premiumDecks[d]} seti Premium ile gelir', 'The ${premiumDecks[d]} set comes with Premium') : L.t(context, 'Ortak akademik kelimeler', 'Shared academic words'), subtitle: s.shop.available ? L.t(context, 'O zamana kadar ortak akademik kelimeler.', 'Until then you study the shared academic words.') : L.t(context, 'Bu alanın kendi seti henüz yok.', 'This field has no set of its own yet.'), last: true, onTap: s.shop.available ? () => openPaywall(context) : null)),
+      if (s.missingDeck case final d?) Frost(child: ListRow(leading: const RowIcon('premium'), title: s.shop.available ? L.t(context, '${premiumDecks[d]} seti Premium ile gelir', 'The ${premiumDecks[d]} set comes with Premium') : L.t(context, 'Ortak akademik kelimeler', 'Shared academic words'), subtitle: s.shop.available ? L.t(context, 'O zamana kadar ortak akademik kelimeler.', 'Until then you study the shared academic words.') : L.t(context, 'Bu alanın kendi seti henüz yok.', 'This field has no set of its own yet.'), last: true, onTap: s.shop.available ? () => openPaywall(context) : null)),
       const DateRow(),
       const GoalPicker(),
       const PlanNote(),

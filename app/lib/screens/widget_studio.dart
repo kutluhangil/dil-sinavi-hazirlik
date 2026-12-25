@@ -161,7 +161,7 @@ class _WidgetStudioPageState extends State<WidgetStudioPage> {
               Row(
                 spacing: 10,
                 children: [
-                  const IconTile(CupertinoIcons.sparkles, Color(0xFFFF941A)),
+                  const RowIcon('widget'),
                   Expanded(
                     child: Text(
                       L.t(context, 'Ana Ekrana Nasıl Eklenir?', 'How to Add to Home Screen'),

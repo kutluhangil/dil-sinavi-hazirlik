@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons, CupertinoTextField;
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoTextField;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -121,7 +121,7 @@ class AccountCard extends StatelessWidget {
     if (!c.signedIn) {
       return Frost(
         child: ListRow(
-          leading: const ArtIcon('hesap'),
+          leading: const RowIcon('hesap'),
           title: L.t(context, 'Giriş yap', 'Sign in'),
           subtitle: L.t(context, 'İlerlemen yedeklenir, başka cihazda sürer.', 'Backs up your progress and carries it to other devices.'),
           last: true,
@@ -132,7 +132,7 @@ class AccountCard extends StatelessWidget {
     return Frost(
       child: Column(children: [
         ListRow(
-          leading: const ArtIcon('hesap'),
+          leading: const RowIcon('hesap'),
           title: switch (c.provider) {
             SocialProvider.apple => L.t(context, 'Apple ile giriş yapıldı', 'Using Sign in with Apple'),
             SocialProvider.google => L.t(context, 'Google ile giriş yapıldı', 'Signed in with Google'),
@@ -141,7 +141,7 @@ class AccountCard extends StatelessWidget {
           subtitle: c.email,
         ),
         ListRow(
-          leading: const IconTile(CupertinoIcons.arrow_right_square, Color(0xFF5B6B80)),
+          leading: const RowIcon('cikis'),
           title: L.t(context, 'Çıkış yap', 'Sign out'),
           chevron: false,
           onTap: () => signOutFlow(context),
@@ -156,7 +156,7 @@ class DeleteRow extends StatelessWidget {
   const DeleteRow({super.key});
   @override
   Widget build(BuildContext context) => ListRow(
-        leading: const IconTile(CupertinoIcons.trash_fill, Ice.danger),
+        leading: const RowIcon('sil', danger: true),
         title: Scope.of(context).cloud.userId != null ? L.t(context, 'Hesabımı sil', 'Delete my account') : L.t(context, 'Verilerimi sil', 'Delete my data'),
         chevron: false,
         last: true,
@@ -288,9 +288,9 @@ class _AccountPageState extends State<AccountPage> {
         ),
       Frost(
         child: Column(children: [
-          ListRow(leading: const IconTile(CupertinoIcons.square_arrow_up, Ice.button), title: c.available ? L.t(context, 'Verilerimi indir', 'Download my data') : L.t(context, 'Yedek al', 'Make a backup'), last: c.signedIn, onTap: _export),
+          ListRow(leading: const RowIcon('yedekle'), title: c.available ? L.t(context, 'Verilerimi indir', 'Download my data') : L.t(context, 'Yedek al', 'Make a backup'), last: c.signedIn, onTap: _export),
           if (!c.signedIn) ...[
-            ListRow(leading: const IconTile(CupertinoIcons.square_arrow_down, Color(0xFF2E7D6B)), title: L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
+            ListRow(leading: const RowIcon('geri_yukle'), title: L.t(context, 'Yedekten geri yükle', 'Restore from backup'), onTap: () => restoreBackup(context)),
             const DeleteRow(),
           ],
         ]),

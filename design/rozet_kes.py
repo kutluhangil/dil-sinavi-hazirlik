@@ -1,10 +1,10 @@
 # /// script
 # dependencies = ["pillow", "numpy"]
 # ///
-"""Cuts Gemini's icon pictures out of their flat magenta or green background and puts them into the app.
+"""Cuts Gemini's badge pictures out of their flat magenta or green background and puts them into the app.
 
-uv run design/ikon_kes.py <folder with the pictures>
-Files named basarim_<id>.png become app/assets/badges/<id>.webp, all others app/assets/menu/<name>.webp.
+uv run design/rozet_kes.py <folder with the pictures>
+basarim_<id>.png becomes app/assets/badges/<id>.webp.
 """
 import sys
 from pathlib import Path
@@ -12,7 +12,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-ASSETS = Path(__file__).resolve().parent.parent / 'app/assets'
+BADGES = Path(__file__).resolve().parent.parent / 'app/assets/badges'
 
 
 def cut(path: Path) -> Image.Image:
@@ -42,9 +42,7 @@ def cut(path: Path) -> Image.Image:
 
 
 if __name__ == '__main__':
-    for path in sorted(Path(sys.argv[1]).glob('*.png')):
-        badge = path.stem.startswith('basarim_')
-        target = ASSETS / ('badges' if badge else 'menu') / f"{path.stem.removeprefix('basarim_')}.webp"
-        size = 288 if badge else 132
-        cut(path).resize((size, size), Image.LANCZOS).save(target, quality=90, method=6)
-        print(target.relative_to(ASSETS.parent), target.stat().st_size)
+    for path in sorted(Path(sys.argv[1]).glob('basarim_*.png')):
+        target = BADGES / f"{path.stem.removeprefix('basarim_')}.webp"
+        cut(path).resize((288, 288), Image.LANCZOS).save(target, quality=90, method=6)
+        print(target.name, target.stat().st_size)

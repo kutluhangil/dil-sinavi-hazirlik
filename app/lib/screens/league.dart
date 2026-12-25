@@ -160,7 +160,7 @@ class _LeagueScreenState extends State<LeagueScreen> {
         Frost(
           child: Column(children: [
             ListRow(
-              leading: const IconTile(CupertinoIcons.ticket_fill, Ice.button),
+              leading: const RowIcon('davet'),
               title: 'Davet kodun',
               subtitle: 'Kopyalamak için dokun',
               value: _myCode == null ? '…' : _fmtCode(_myCode!),
@@ -172,8 +172,8 @@ class _LeagueScreenState extends State<LeagueScreen> {
                       if (context.mounted) await note(context, 'Davet kodun kopyalandı: ${_fmtCode(_myCode!)}');
                     },
             ),
-            ListRow(leading: const IconTile(CupertinoIcons.person_badge_plus_fill, Color(0xFF2E7D6B)), title: 'Kodla arkadaş ekle', onTap: _addFriend),
-            ListRow(leading: const IconTile(CupertinoIcons.arrow_2_circlepath, Color(0xFF5B6B80)), title: 'Kodu yenile', chevron: false, last: true, onTap: _rollCode),
+            ListRow(leading: const RowIcon('arkadas'), title: 'Kodla arkadaş ekle', onTap: _addFriend),
+            ListRow(leading: const RowIcon('yenile'), title: 'Kodu yenile', chevron: false, last: true, onTap: _rollCode),
           ]),
         ),
       if (_mode == 0 && isWide(context) && me != null)

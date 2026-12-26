@@ -67,7 +67,7 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 ## 7. Mağaza sayfaları
 
 - [x] App Store: ad, açıklama, anahtar kelimeler, adresler, ekran görüntüleri, yaş anketi (13+), gizlilik yanıtları, fiyat ve ülke girildi (26 Aralık 2026).
-- [ ] App Store'da kalan: inceleme için telefon ve e-posta, sonra incelemeye gönderme.
+- [ ] App Store'da kalan: incelemeye gönderme.
 - [ ] Google Play: ad, açıklama [store/metinler.md](store/metinler.md) dosyasından.
 - [ ] İkon ve öne çıkan görsel hazır: `store/` klasörü.
 - [ ] Ekran görüntüleri hazır: `store/ekranlar/`. Bir kez bak, dosya sırasıyla yükle.
@@ -75,7 +75,8 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 
 ## 8. Test ve yayın
 
-- [ ] Karar (26 Aralık 2026): App Store'da yalnız Türkiye, ücretsiz; incelemeye geçici rozetli yapı 2 gider, kalan 8 rozet sonraki güncellemede.
-- [ ] TestFlight: 1.0.0 (1) yüklendi, telefonda dene. Play kapalı testi (Android): Bireysel hesapta 20 kişi davet et, 12'nin altına düşmesin.
+- [ ] Karar (26 Aralık 2026): App Store'da yalnız Türkiye, ücretsiz; incelemeye geçici rozetli yapı 3 (yalnız iPhone) gider, kalan 8 rozet sonraki güncellemede.
+- [x] TestFlight: telefonda denendi, sorunsuz (26 Aralık 2026).
+- [ ] Play kapalı testi (Android): Bireysel hesapta 20 kişi davet et, 12'nin altına düşmesin.
 - [ ] Hataları bana ilet, düzelteyim.
 - [ ] Yayınla: Android'de %5 ile başla, iOS'ta aşamalı yayını seç.

@@ -220,7 +220,7 @@ export default function App(){
                 <img src="/app-screens/bugun.png" alt="iOS uygulaması" style={{height:'230px',borderRadius:'16px',boxShadow:'0 12px 28px rgba(0,0,0,0.14)'}}/>
               </div>
               <div style={{display:'flex',alignItems:'center',gap:'8px'}}>
-                <strong style={{fontSize:'17px'}}>iPhone &amp; iPad</strong>
+                <strong style={{fontSize:'17px'}}>iPhone</strong>
                 <span style={{background:'#0086fc',color:'#fff',fontSize:'12px',fontWeight:600,padding:'2px 9px',borderRadius:'999px'}}>iOS</span>
               </div>
               <p style={{margin:0,fontSize:'14px',color:'#6b6967',lineHeight:1.45}}>Yayına hazırlanıyor. Çizim arka planlar, ana ekran widget’ı ve çevrimdışı tekrar. Kaynak kodu GitHub’da.</p>

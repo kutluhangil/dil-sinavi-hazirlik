@@ -41,12 +41,12 @@ Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı sürüme göre (26 Aralık 20
 | Paket adı, sürüm ve yapı numarası, ikonlar | Hazır |
 | Android imzası ve `.aab` | Hazır |
 | İzinler | iOS'ta izin metni isteyen özellik yok; Android'de internet, bildirim ve yeniden başlatma |
-| Ekran görüntüleri | Hazır. Rehberdeki ölçüler eski; Apple artık orta boy Dynamic Island (1206 x 2622) ve iPad 13 inç istiyor |
+| Ekran görüntüleri | Hazır. Rehberdeki ölçüler eski; Apple artık orta boy Dynamic Island (1206 x 2622) istiyor. İlk sürüm yalnız iPhone (Duo dahil); iPad, Mac ve Vision Pro kapalı (26 Aralık 2026 kararı) |
 | Ad, açıklama, anahtar kelime, destek, gizlilik, telif, inceleme notu | Hazır: [metinler.md](../store/metinler.md) |
 | Apple ile giriş: neden gerektiği yazılı, atlanabilir, düğme sistemden, Google ile aynı boyda | Hazır |
 | Hangi hesapla girildiği görünür, çıkış ve silme var | Hazır |
 | Silmede Apple izninin geri alınması | Anahtar sunucuda, Apple kabul ediyor; gerçek hesapla denenecek |
 | Dağıtım sertifikası, imzalı paket | Hazır: `app/tool/appstore.sh`; `--upload` App Store Connect'e yükler |
-| App Store kaydı, ilk yapı (1.0.0, 1), metinler, görseller, App Privacy yanıtları, yaş anketi (13+), ülke (yalnız Türkiye), fiyat (ücretsiz) | Girildi (26 Aralık 2026). İçerik hakları ve gizlilik yanıtları kesinleşti. Kalan: iletişim bilgisi ve incelemeye gönderme |
+| App Store kaydı, yapı 3 (1.0.0), metinler, görseller, App Privacy yanıtları, yaş anketi (13+), ülke (yalnız Türkiye), fiyat (ücretsiz) | Girildi (26 Aralık 2026). İçerik hakları ve gizlilik yanıtları kesinleşti. İletişim bilgisi girildi. Kalan: incelemeye gönderme |
 | Play kaydı, veri güvenliği, 12 kişiyle 14 gün kapalı test | Yapılmadı, iOS'tan sonra |
 | Banka hesabı, abonelik | Gerekmez; uygulama ücretsiz |

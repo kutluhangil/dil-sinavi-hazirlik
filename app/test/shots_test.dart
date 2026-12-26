@@ -33,7 +33,6 @@ Device _device(String name, Size size, TargetPlatform platform, EdgeInsets pad, 
 final devices = store
     ? [
         _device('appstore-iphone', const Size(402, 874), TargetPlatform.iOS, const EdgeInsets.fromLTRB(0, 62, 0, 34), ratio: 3, framed: const Size(1206, 2622), corner: 0.13),
-        _device('appstore-ipad', const Size(1376, 1032), TargetPlatform.iOS, const EdgeInsets.fromLTRB(0, 24, 0, 20), framed: const Size(2752, 2064), corner: 0.03),
         _device('appstore-duo-dis', const Size(466, 678), TargetPlatform.iOS, const EdgeInsets.fromLTRB(0, 24, 0, 20), ratio: 3),
         _device('appstore-duo-ic', const Size(669, 951), TargetPlatform.iOS, const EdgeInsets.fromLTRB(0, 24, 0, 20), ratio: 3),
         _device('play-telefon', const Size(412, 892), TargetPlatform.android, const EdgeInsets.fromLTRB(0, 32, 0, 24), ratio: 3, framed: const Size(1080, 1920), corner: 0.09),

@@ -44,7 +44,6 @@ Mağaza ekran görüntüleri `store/ekranlar/` klasöründe, dosya adındaki sı
 | Klasör | Nereye | Ölçü |
 |---|---|---|
 | `appstore-iphone` | App Store, iPhone Dynamic Island (orta) | 1206 x 2622 |
-| `appstore-ipad` | App Store, iPad 13 inç | 2752 x 2064 |
 | `appstore-duo-dis`, `appstore-duo-ic` | App Store, iPhone Duo dış ve iç ekran | 1398 x 2034, 2007 x 2853 |
 | `play-telefon` | Google Play, telefon | 1080 x 1920 |
 | `play-katlanir-*` | Google Play, katlanır (toplam 8) | kare, 4:3 ve dış ekran |

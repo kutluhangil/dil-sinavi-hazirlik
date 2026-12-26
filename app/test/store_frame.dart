@@ -15,6 +15,7 @@ const storeCaptions = {
 /// Which screens each store set gets. Google Play takes at most eight pictures of foldables in all.
 final storeScreens = {
   'appstore-iphone': storeCaptions.keys.toSet(),
+  'appstore-ipad': {'13-kart', '03-bugun', '06-profil', '04-ozet'},
   'appstore-duo-dis': {'13-kart', '14-arka', '03-bugun', '06-profil'},
   'appstore-duo-ic': {'13-kart', '03-bugun', '06-profil', '04-ozet'},
   'play-telefon': storeCaptions.keys.toSet(),

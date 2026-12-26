@@ -75,7 +75,7 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 
 ## 8. Test ve yayın
 
-- [ ] Karar (26 Aralık 2026): App Store'da yalnız Türkiye, ücretsiz; incelemeye geçici rozetli yapı 3 (yalnız iPhone) gider, kalan 8 rozet sonraki güncellemede.
+- [ ] Karar (26 Aralık 2026): App Store'da yalnız Türkiye, ücretsiz; incelemeye geçici rozetli yapı 2 (iPhone ve iPad) gider, kalan 8 rozet sonraki güncellemede.
 - [x] TestFlight: telefonda denendi, sorunsuz (26 Aralık 2026).
 - [ ] Play kapalı testi (Android): Bireysel hesapta 20 kişi davet et, 12'nin altına düşmesin.
 - [ ] Hataları bana ilet, düzelteyim.

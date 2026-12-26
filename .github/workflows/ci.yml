@@ -103,7 +103,7 @@ jobs:
   android-run:
     needs: app
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -131,4 +131,6 @@ jobs:
           profile: ${{ matrix.profile }}
           disable-animations: false
           working-directory: app
-          script: ../.github/build.sh flutter test integration_test -d emulator-5554
+          script: |
+            [ ${{ matrix.api }} -ge 30 ] || ../.github/adb-copy-first.sh
+            ../.github/build.sh flutter test integration_test -d emulator-5554

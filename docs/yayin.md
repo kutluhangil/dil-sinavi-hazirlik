@@ -47,6 +47,6 @@ Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı sürüme göre (26 Aralık 20
 | Hangi hesapla girildiği görünür, çıkış ve silme var | Hazır |
 | Silmede Apple izninin geri alınması | Anahtar sunucuda, Apple kabul ediyor; gerçek hesapla denenecek |
 | Dağıtım sertifikası, imzalı paket | Hazır: `app/tool/appstore.sh`; `--upload` App Store Connect'e yükler |
-| App Store kaydı, yapı 2 (1.0.0), metinler, görseller, App Privacy yanıtları, yaş anketi (13+), ülke (yalnız Türkiye), fiyat (ücretsiz) | Girildi (26 Aralık 2026). İçerik hakları ve gizlilik yanıtları kesinleşti. İletişim bilgisi girildi. Kalan: incelemeye gönderme |
+| App Store kaydı, yapı 2 (1.0.0), metinler, görseller, App Privacy yanıtları, yaş anketi (13+), ülke (yalnız Türkiye), fiyat (ücretsiz) | Girildi (26 Aralık 2026). İçerik hakları ve gizlilik yanıtları kesinleşti. 1.0.0 (2) aynı gün incelemeye gönderildi; onaylanınca kendiliğinden yayına girer |
 | Play kaydı, veri güvenliği, 12 kişiyle 14 gün kapalı test | Yapılmadı, iOS'tan sonra |
 | Banka hesabı, abonelik | Gerekmez; uygulama ücretsiz |

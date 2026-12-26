@@ -67,7 +67,7 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 ## 7. Mağaza sayfaları
 
 - [x] App Store: ad, açıklama, anahtar kelimeler, adresler, ekran görüntüleri, yaş anketi (13+), gizlilik yanıtları, fiyat ve ülke girildi (26 Aralık 2026).
-- [ ] App Store'da kalan: incelemeye gönderme.
+- [x] App Store: 1.0.0 (2) incelemeye gönderildi (26 Aralık 2026, 12:07). Onaylanınca kendiliğinden yayına girer.
 - [ ] Google Play: ad, açıklama [store/metinler.md](store/metinler.md) dosyasından.
 - [ ] İkon ve öne çıkan görsel hazır: `store/` klasörü.
 - [ ] Ekran görüntüleri hazır: `store/ekranlar/`. Bir kez bak, dosya sırasıyla yükle.

@@ -60,13 +60,15 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 - [x] **Apple ile giriş anahtarı** sunucuda, Apple kabul ediyor (2026-12-26). Dosya yalnız bu Mac'te `server/` klasöründe duruyor ve yeniden indirilemez; bir kopyası şifre yöneticisinde olmalı.
 - [x] **Giriş (iPhone):** Apple ve Google ile giriş çalışıyor (26 Aralık 2026).
 - [ ] **Silme denemesi (iPhone):** Apple ile girip hesabı sil; Ayarlar, adın, Apple ile Giriş Yap listesinde Hafızamda kalmamalı.
-- [ ] **Paid Apps sözleşmesi:** [App Store Connect, Business](https://appstoreconnect.apple.com/business) sayfasında yeni sürümü kabul et. Apple bunu kabul etmeden yeni uygulama kaydı açtırmıyor; banka hesabı gerekmez.
+- [x] **Paid Apps sözleşmesi** kabul edildi, App Store kaydı açıldı (26 Aralık 2026).
 - [ ] **KVKK:** kayıtlar Türkiye'deki sunucuda. Hukukçuya kalan soru: bağlantının Cloudflare'den geçmesi ve Apple/Google ile giriş için hangi dayanak yazılmalı; [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md), madde 5.
 - [ ] **Google "trader" beyanı:** 1 Şubat 2027'ye kadar Play Console, Account details, About you bölümünde ver. Gelir elde ediyorsan trader sayılabilirsin; o zaman adresin ve telefonun Play'de görünür.
 
 ## 7. Mağaza sayfaları
 
-- [ ] Ad, açıklama, anahtar kelimeler: [store/metinler.md](store/metinler.md) dosyasından kopyala, bir kez oku.
+- [x] App Store: ad, açıklama, anahtar kelimeler, adresler, ekran görüntüleri, yaş anketi (13+), gizlilik yanıtları, fiyat ve ülke girildi (26 Aralık 2026).
+- [ ] App Store'da kalan: inceleme için telefon ve e-posta, içerik hakları beyanı, yaş sınırı kararı (metinde 18+, ankette 13+), gizlilik yanıtlarında "Publish".
+- [ ] Google Play: ad, açıklama [store/metinler.md](store/metinler.md) dosyasından.
 - [ ] İkon ve öne çıkan görsel hazır: `store/` klasörü.
 - [ ] Ekran görüntüleri hazır: `store/ekranlar/`. Bir kez bak, dosya sırasıyla yükle.
 - [ ] Veri beyanı, yaş anketi, içerik derecelendirmesi: yanıtlar [docs/yayin.md](docs/yayin.md) içinde.
@@ -74,6 +76,6 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 ## 8. Test ve yayın
 
 - [ ] Karar (26 Aralık 2026): App Store'da yalnız Türkiye, ücretsiz; incelemeye asıl rozetlerin olduğu yapı gider.
-- [ ] TestFlight (iOS) ve Play kapalı testi (Android). Bireysel hesapta 20 kişi davet et, 12'nin altına düşmesin.
+- [ ] TestFlight: 1.0.0 (1) yüklendi, telefonda dene. Play kapalı testi (Android): Bireysel hesapta 20 kişi davet et, 12'nin altına düşmesin.
 - [ ] Hataları bana ilet, düzelteyim.
 - [ ] Yayınla: Android'de %5 ile başla, iOS'ta aşamalı yayını seç.

@@ -24,7 +24,7 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 
 | Soru | Yanıt |
 |---|---|
-| Toplanan veri (bizim) | E-posta, kullanıcı kimliği, oyun içeriği (ilerleme). Kimliğe bağlı, amaç: uygulama işlevi |
+| Toplanan veri (bizim) | E-posta, kullanıcı kimliği, oyun içeriği (ilerleme), diğer kullanıcı içeriği (bildirilen kelime hataları). Kimliğe bağlı, amaç: uygulama işlevi |
 | Toplanan veri (Google giriş paketi, kendi `PrivacyInfo` dosyasına göre) | Ad, e-posta, telefon, yaklaşık konum: uygulama işlevi. Kullanıcı kimliği, diğer veriler: uygulama işlevi ve analiz. Cihaz kimliği, diğer kullanım verisi: analiz. Hepsi kimliğe bağlı, izleme yok |
 | İzleme, reklam | Yok |
 | Hesap | İsteğe bağlı; uygulama içinden silinir. Play'in istediği silme adresi: destek sayfası |
@@ -47,6 +47,6 @@ Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı sürüme göre (26 Aralık 20
 | Hangi hesapla girildiği görünür, çıkış ve silme var | Hazır |
 | Silmede Apple izninin geri alınması | Anahtar sunucuda, Apple kabul ediyor; gerçek hesapla denenecek |
 | Dağıtım sertifikası, imzalı paket | Hazır: `app/tool/appstore.sh`; `--upload` App Store Connect'e yükler |
-| App Store kaydı, TestFlight, App Privacy, yaş anketi, ülke (yalnız Türkiye) ve fiyat (ücretsiz) | Yapılmadı; kayıt için önce Paid Apps sözleşmesinin yeni sürümü kabul edilmeli |
+| App Store kaydı, ilk yapı (1.0.0, 1), metinler, görseller, App Privacy yanıtları, yaş anketi (13+), ülke (yalnız Türkiye), fiyat (ücretsiz) | Girildi (26 Aralık 2026). Kalan: iletişim bilgisi, içerik hakları, yaş sınırı kararı, asıl rozetli yapı, incelemeye gönderme |
 | Play kaydı, veri güvenliği, 12 kişiyle 14 gün kapalı test | Yapılmadı, iOS'tan sonra |
 | Banka hesabı, abonelik | Gerekmez; uygulama ücretsiz |

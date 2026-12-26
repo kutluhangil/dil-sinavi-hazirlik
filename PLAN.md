@@ -310,7 +310,7 @@ Toplanmaz: konum, rehber, reklam kimliği, gerçek ad, sağlık verisi. YÖKDİL
 - Kayıtlar Türkiye'de durur. Bağlantı Cloudflare'den geçtiği ve girişi Apple/Google doğruladığı için aktarım kuralları yine sorulmalı. Kaynaklar, standart sözleşmenin imzadan sonra 5 iş günü içinde Kurum'a bildirildiğini yazıyor ([KVKK](https://www.kvkk.gov.tr/Icerik/7929/Standart-Sozlesmeler)). **Hangi yolun uygun olduğunu bir KVKK hukukçusu belirlemeli.**
 - VERBİS kaydı gerekip gerekmediği hukukçuya sorulacak.
 - Analitik kapatılabilir. Reklam ve takip olmadığı için iOS izleme izni istenmez.
-- Hedef yaş 18+. 13 yaş altı hedeflenmez.
+- Hedef yaş 13+ (26 Aralık 2026 kararı); 18 yaş altı hesabı veli izniyle açar. 13 yaş altı hedeflenmez.
 
 ## 12. Mağaza şartları
 
@@ -348,7 +348,7 @@ Kontrol tarihi 23 Aralık 2026. Şartlar değişir; başvurudan hemen önce yeni
 - [ ] (S) Hesap silme: uygulama içi yol **ve** web bağlantısı ([kaynak](https://support.google.com/googleplay/android-developer/answer/13327111))
 - [ ] Data safety formu, SDK'ların topladığı veri dahil; gizlilik politikası bağlantısı ([kaynak](https://support.google.com/googleplay/android-developer/answer/10787469))
 - [ ] (S) Abonelik: dönem, otomatik yenileme, toplam fiyat, uygulamanın aboneliksiz kullanılabildiği, kolay iptal, kapatma düğmesi ([kaynak](https://support.google.com/googleplay/android-developer/answer/9900533)). Yıllık planda yalnız aylık karşılık göstermek ihlal sayılır
-- [ ] Hedef kitle beyanı: 18+ ([kaynak](https://support.google.com/googleplay/android-developer/answer/9893335))
+- [ ] Hedef kitle beyanı: 13+ ([kaynak](https://support.google.com/googleplay/android-developer/answer/9893335))
 - [ ] İçerik derecelendirme anketi ve giriş bilgisi
 - [ ] Görseller ([kaynak](https://support.google.com/googleplay/android-developer/answer/9866151)): simge 512 x 512; öne çıkan görsel 1024 x 500; telefon 2-8; katlanır 3-8 (iç ekran 1:1 ve 4:3, dış ekran dikey); kısa açıklama 80 karakter
 - [ ] Uyarlanabilir kalite en az 3. düzey, hedefimiz 2. düzey ([kaynak](https://developer.android.com/docs/quality-guidelines/large-screen-app-quality)). 802 x 802 dp ve 1024 x 768 dp katlanırlarda test

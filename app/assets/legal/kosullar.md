@@ -10,7 +10,7 @@ Bu sürüm ücretsizdir ve içinde satın alma yoktur.
 Uygulamayı kendi çalışman için kullanabilirsin. App Store'dan indirdiysen Apple'ın standart lisans sözleşmesi de geçerlidir.
 Uygulamanın adı, tasarımı ve özgün içeriği üzerindeki haklar saklıdır; izinsiz çoğaltılamaz ve satılamaz. Çıkmış kelime sayıları ile açık kaynaklı parçalar kendi lisanslarına bağlıdır; ayrıntı İçerik ve kaynaklar sayfasındadır.
 ## Hesap
-Hesap açmak isteğe bağlıdır. Hesabını istediğin an Profil, Hesabımı sil adımıyla silebilirsin.
+Hesap açmak isteğe bağlıdır. Hesap için en az 13 yaşında olmalısın; 18 yaşından küçüksen velinin izni gerekir. Hesabını istediğin an Profil, Hesabımı sil adımıyla silebilirsin.
 ## İlerlemen
 Giriş yapmadıysan ilerlemen yalnız telefonundadır; uygulamayı kaldırırsan veya telefonunu yedeksiz değiştirirsen kaybolabilir. Giriş yaptıysan hesabına yedeklenir. Yedek dosyası alarak kendi kopyanı da saklayabilirsin.
 ## İçerik

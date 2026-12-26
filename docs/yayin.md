@@ -30,7 +30,7 @@ Mağaza kurallarının kaynaklı listesi: [PLAN.md, bölüm 12](../PLAN.md#12-ma
 | Hesap | İsteğe bağlı; uygulama içinden silinir. Play'in istediği silme adresi: destek sayfası |
 | Uygulama içi satın alma | Yok |
 | Şifreleme | Yalnız muaf kullanım (`ITSAppUsesNonExemptEncryption` false) |
-| Hedef kitle | 18+ |
+| Hedef kitle | 13+; 18 yaş altı hesabı veli izniyle açar |
 
 Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı sürüme göre (26 Aralık 2026).
 
@@ -47,6 +47,6 @@ Yasal metinler ve `PrivacyInfo.xcprivacy` hesaplı sürüme göre (26 Aralık 20
 | Hangi hesapla girildiği görünür, çıkış ve silme var | Hazır |
 | Silmede Apple izninin geri alınması | Anahtar sunucuda, Apple kabul ediyor; gerçek hesapla denenecek |
 | Dağıtım sertifikası, imzalı paket | Hazır: `app/tool/appstore.sh`; `--upload` App Store Connect'e yükler |
-| App Store kaydı, ilk yapı (1.0.0, 1), metinler, görseller, App Privacy yanıtları, yaş anketi (13+), ülke (yalnız Türkiye), fiyat (ücretsiz) | Girildi (26 Aralık 2026). Kalan: iletişim bilgisi, içerik hakları, yaş sınırı kararı, asıl rozetli yapı, incelemeye gönderme |
+| App Store kaydı, ilk yapı (1.0.0, 1), metinler, görseller, App Privacy yanıtları, yaş anketi (13+), ülke (yalnız Türkiye), fiyat (ücretsiz) | Girildi (26 Aralık 2026). İçerik hakları ve gizlilik yanıtları kesinleşti. Kalan: iletişim bilgisi ve incelemeye gönderme |
 | Play kaydı, veri güvenliği, 12 kişiyle 14 gün kapalı test | Yapılmadı, iOS'tan sonra |
 | Banka hesabı, abonelik | Gerekmez; uygulama ücretsiz |

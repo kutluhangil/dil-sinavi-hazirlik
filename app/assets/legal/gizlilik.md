@@ -46,7 +46,7 @@ Sitede çerez, reklam ve ziyaretçi ölçümü yoktur; ziyaret kaydı tutmayız.
 ## Uygulama mağazası
 Uygulamayı indirdiğin mağaza kendi gizlilik politikasına uyar. Telefonunda geliştiricilerle paylaşmayı açtıysan, mağaza bize kimliğini göstermeyen çökme ve kullanım istatistikleri sunabilir.
 ## Çocuklar
-Uygulama 18 yaş ve üstü için hazırlanmıştır; bilerek çocuklardan veri toplamayız.
+Uygulama 13 yaş ve üstü içindir; 13 yaşından küçüklerden bilerek veri toplamayız. 18 yaşından küçüksen hesabı velinin izniyle aç; uygulama hesapsız da çalışır. Çocuğunun hesabının silinmesini istersen destek@kutluhangil.dev adresine yaz.
 ## Hakların
 KVKK madde 11'e göre şunları isteyebilirsin:
 - Verinin işlenip işlenmediğini, işlendiyse amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek

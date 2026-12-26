@@ -39,7 +39,8 @@ final devices = store
         _device('play-telefon', const Size(412, 892), TargetPlatform.android, const EdgeInsets.fromLTRB(0, 32, 0, 24), ratio: 3, framed: const Size(1080, 1920), corner: 0.09),
         _device('play-katlanir-kare', const Size(840, 840), TargetPlatform.android, const EdgeInsets.fromLTRB(0, 24, 0, 24)),
         _device('play-katlanir-4x3', const Size(960, 720), TargetPlatform.android, const EdgeInsets.fromLTRB(0, 24, 0, 24)),
-        _device('play-katlanir-dis', const Size(412, 892), TargetPlatform.android, const EdgeInsets.fromLTRB(0, 32, 0, 24), ratio: 3),
+        _device('play-katlanir-dis', const Size(480, 768), TargetPlatform.android, const EdgeInsets.fromLTRB(0, 32, 0, 24), ratio: 3),
+        _device('play-tablet', const Size(1280, 720), TargetPlatform.android, const EdgeInsets.fromLTRB(0, 24, 0, 24)),
       ]
     : [
         _device('ios', const Size(393, 852), TargetPlatform.iOS, const EdgeInsets.fromLTRB(0, 59, 0, 34)),

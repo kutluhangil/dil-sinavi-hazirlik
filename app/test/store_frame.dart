@@ -19,6 +19,7 @@ final storeScreens = {
   'appstore-duo-dis': {'13-kart', '14-arka', '03-bugun', '06-profil'},
   'appstore-duo-ic': {'13-kart', '03-bugun', '06-profil', '04-ozet'},
   'play-telefon': storeCaptions.keys.toSet(),
+  'play-tablet': {'13-kart', '03-bugun', '06-profil', '04-ozet'},
   'play-katlanir-kare': {'03-bugun', '06-profil', '04-ozet'},
   'play-katlanir-4x3': {'03-bugun', '04-ozet'},
   'play-katlanir-dis': {'13-kart', '14-arka', '06-profil'},

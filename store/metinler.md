@@ -33,6 +33,8 @@ Kartı sola kaydır: bilmiyorum, yeniden gelsin. Başka yöne kaydır: biliyorum
 
 Bağımsız bir uygulamadır. ÖSYM, ETS, Pearson, British Council, IDP ve Cambridge ile bağlantısı yoktur; sınav adları sahiplerine aittir.
 
+Google Play'de tek fark (Android'de Apple ile giriş yok): "İstersen Google ile gir: ilerlemen yedeklenir, yeni telefonunda kaldığın yerden sürer".
+
 ## İnceleme notu (App Review, Sign-in required kapalı)
 
 The app works fully without an account: tap "Başla", then "Şimdilik atla". Signing in with Apple or Google is optional and only backs up the learning progress. Account deletion: Profil tab > Hesabımı sil (below the settings row). There are no purchases and no ads. The app is not affiliated with ÖSYM, ETS, Pearson, the British Council, IDP or Cambridge.

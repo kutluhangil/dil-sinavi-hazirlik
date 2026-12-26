@@ -2,7 +2,7 @@
 
 Kodla çözülemeyen, hesap, onay veya gerçek telefon isteyen işler. Sırayla git; her bölüm bir sonrakini açar. Bitirdiğini `[x]` yap.
 
-**Sıra:** önce App Store. Android işleri iOS yayına girdikten sonra.
+**Durum (26 Aralık 2026):** App Store'da 1.0.0 (2), Google Play kapalı testinde 1.0.1 (3) incelemede. Şimdi senden beklenen: Testers Community ödemesi (bölüm 8).
 
 Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: [docs/sunucu-fazi/README.md](docs/sunucu-fazi/README.md).
 
@@ -19,7 +19,7 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 - [x] **İsim:** Hafızamda: YDS YÖKDİL Kelime.
 - [x] **Marka:** TÜRKPATENT araştırması yapıldı, "Hafızamda" adına kayıt çıkmadı (25 Aralık 2026).
 - [x] **Uygulama kimliği:** `app.dilsinavihazirlik` kalıyor. Uygulamada görünmez; değişseydi telefondaki ilerleme silinir, App Group ve imza baştan kurulurdu.
-- [ ] **Hesap türü:** bireysel mi, şirket mi? Bireysel Google Play hesabında en az 12 kişiyle kesintisiz 14 gün kapalı test şartı var.
+- [x] **Hesap türü:** bireysel. Bireysel Google Play hesabında en az 12 kişiyle kesintisiz 14 gün kapalı test şartı var.
 - [ ] **Fen ve sosyal setleri** (300 satır): ücretsiz eklensin mi, Premium'u mu beklesin? Şu an uygulamada yok.
 - [x] **Destek e-postası:** destek@kutluhangil.dev (Cloudflare Email Routing kendi kutuna iletir).
 
@@ -55,9 +55,9 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 - [x] [Apple Developer Program](https://developer.apple.com/programs/) (hesap mevcut)
 - [x] [Google Play Console](https://play.google.com/console/signup) (hesap mevcut)
 - [x] **Android imza anahtarı** oluşturuldu: `~/.android/keys/dil-sinavi-hazirlik/upload-keystore.jks`; parola `app/android/key.properties` içinde.
-- [ ] **Anahtarı yedekle:** iki dosyayı da şifre yöneticine koy. Kimseyle paylaşma, GitHub'a koyma.
+- [x] **Anahtar yedeği:** `~/Downloads/Mobile Applications/Hafızamda/Anahtarlar/` ve ev sunucusu (26 Aralık 2026). Kimseyle paylaşma, GitHub'a koyma.
 - [x] **iOS imzası:** geliştirme sertifikası ve iPhone kaydı tamam; uygulama gerçek telefonda çalışıyor.
-- [x] **Apple ile giriş anahtarı** sunucuda, Apple kabul ediyor (2026-12-26). Dosya yalnız bu Mac'te `server/` klasöründe duruyor ve yeniden indirilemez; bir kopyası şifre yöneticisinde olmalı.
+- [x] **Apple ile giriş anahtarı** sunucuda, Apple kabul ediyor (2026-12-26). Dosya yeniden indirilemez; kopyası Anahtarlar klasöründe ve ev sunucusunda.
 - [x] **Giriş (iPhone):** Apple ve Google ile giriş çalışıyor (26 Aralık 2026).
 - [ ] **Silme denemesi (iPhone):** Apple ile girip hesabı sil; Ayarlar, adın, Apple ile Giriş Yap listesinde Hafızamda kalmamalı.
 - [x] **Paid Apps sözleşmesi** kabul edildi, App Store kaydı açıldı (26 Aralık 2026).
@@ -68,15 +68,14 @@ Apple ve Google ile giriş çalışıyor. Sunucu ve açık kalan hesap işleri: 
 
 - [x] App Store: ad, açıklama, anahtar kelimeler, adresler, ekran görüntüleri, yaş anketi (13+), gizlilik yanıtları, fiyat ve ülke girildi (26 Aralık 2026).
 - [x] App Store: 1.0.0 (2) incelemeye gönderildi (26 Aralık 2026, 12:07). Onaylanınca kendiliğinden yayına girer.
-- [ ] Google Play: ad, açıklama [store/metinler.md](store/metinler.md) dosyasından.
-- [ ] İkon ve öne çıkan görsel hazır: `store/` klasörü.
-- [ ] Ekran görüntüleri hazır: `store/ekranlar/`. Bir kez bak, dosya sırasıyla yükle.
-- [ ] Veri beyanı, yaş anketi, içerik derecelendirmesi: yanıtlar [docs/yayin.md](docs/yayin.md) içinde.
+- [x] Google Play: ad, açıklama, ikon, kapak, ekran görüntüleri, veri beyanı, yaş anketi girildi (26 Aralık 2026).
 
 ## 8. Test ve yayın
 
 - [ ] Karar (26 Aralık 2026): App Store'da yalnız Türkiye, ücretsiz; incelemeye geçici rozetli yapı 2 (iPhone ve iPad) gider, kalan 8 rozet sonraki güncellemede.
 - [x] TestFlight: telefonda denendi, sorunsuz (26 Aralık 2026).
-- [ ] Play kapalı testi (Android): Bireysel hesapta 20 kişi davet et, 12'nin altına düşmesin.
+- [x] Play kapalı testi: 1.0.1 (3) incelemeye gönderildi, test edenler grubu eklendi (26 Aralık 2026).
+- [ ] **Google onaylayınca:** Testers Community'de ödemeyi yap, testi başlat. Bağlantı: https://play.google.com/apps/testing/app.dilsinavihazirlik
+- [ ] 14 gün boyunca test eden sayısı 12'nin altına düşmesin; sonra Play Console'dan üretim başvurusu.
 - [ ] Hataları bana ilet, düzelteyim.
 - [ ] Yayınla: Android'de %5 ile başla, iOS'ta aşamalı yayını seç.

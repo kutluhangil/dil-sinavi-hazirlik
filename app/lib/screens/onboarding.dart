@@ -139,31 +139,3 @@ class _OnboardingState extends State<Onboarding> {
     );
   }
 }
-
-/// The iceberg: the word you see, and the meaning under the water.
-class AppMarkPainter extends CustomPainter {
-  const AppMarkPainter({this.square = false, this.symbolOnly = false});
-
-  /// Full-bleed square for store icons; the system rounds it.
-  final bool square, symbolOnly;
-
-  static Path _p(List<double> v) => Path()..addPolygon([for (var i = 0; i < v.length; i += 2) Offset(v[i], v[i + 1])], true);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.scale(size.width / 64);
-    const box = Rect.fromLTWH(0, 0, 64, 64);
-    if (!symbolOnly) {
-      final bg = Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFFF7FBFF), Color(0xFFA9CDF2)]).createShader(box);
-      square ? canvas.drawRect(box, bg) : canvas.drawRRect(RRect.fromRectAndRadius(box, const Radius.circular(15)), bg);
-    }
-    canvas.drawPath(_p([33, 11, 45, 27, 20, 27]), Paint()..color = const Color(0xFFFFFFFF));
-    canvas.drawPath(_p([33, 11, 45, 27, 34, 27]), Paint()..color = const Color(0xFFD3E6FA));
-    canvas.drawPath(_p([14, 31, 50, 31, 42, 48, 31, 55, 20, 46]),
-        Paint()..shader = const LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF3F8CF2), Color(0xFF0E4FB8)]).createShader(const Rect.fromLTRB(14, 31, 50, 55)));
-    canvas.drawPath(_p([34, 31, 50, 31, 42, 48, 31, 55]), Paint()..color = const Color(0x33FFFFFF));
-  }
-
-  @override
-  bool shouldRepaint(AppMarkPainter o) => false;
-}

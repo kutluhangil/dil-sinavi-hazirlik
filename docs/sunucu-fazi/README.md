@@ -28,7 +28,7 @@ Git dışındaki dosyalar: `server/tunnel.env` (tünel anahtarı) ve `server/Aut
 ## Açma sırası
 
 1. [x] **Sunucu** yayında, dışarıdan sahte kimlikle denendi.
-2. [x] **Google:** istemci kimlikleri `hafizamda-app` adlı Google Cloud projesinde, onay ekranı yayında. Bu proje silinmemeli. [ ] Hesaplı yasal metinler siteye çıkınca Google Auth Platform, Branding, "Verify branding" yapılacak. [ ] Play imza anahtarının SHA-1'i, Play kaydı açılınca projeye eklenecek; yoksa Play'den inen sürümde giriş çalışmaz.
+2. [x] **Google:** istemci kimlikleri `hafizamda-app` adlı Google Cloud projesinde, onay ekranı yayında. Bu proje silinmemeli. [ ] Hesaplı yasal metinler siteye çıkınca Google Auth Platform, Branding, "Verify branding" yapılacak. [x] Play'in üç imza anahtarı (klasik, önceki, kuantum sonrası) ve yükleme anahtarı projede kayıtlı (26 Aralık 2026). Play anahtarı değişirse yeni SHA-1 de eklenmeli; yoksa Play'den inen sürümde giriş çalışmaz. [ ] Play'den inen sürümde Google ile giriş denenecek.
 3. [x] **Apple** girişi açık, anahtar oluşturuldu. [x] Anahtar sunucuda, Apple kabul ediyor. Services ID gerekmez.
 4. [x] `app/config/release.json` yazıldı (git dışı, örnek: `release.example.json`). Google'ın ters istemci kimliği `Info.plist` içinde. Mağaza paketi mutlaka `--dart-define-from-file=config/release.json` ile derlenir; dosyasız derlemede giriş görünmez.
 5. [ ] **KVKK madde 9:** kayıtlar Türkiye'de durur. Yine de bağlantı Cloudflare üzerinden geçer (şifreleme orada açılıp yeniden kurulur) ve kimliği Apple ya da Google doğrular; bu şirketler yurt dışındadır. Hukukçuya sorulacak: yalnız iletim ve giriş için hangi dayanak yazılmalı, VERBİS kaydı gerekir mi? `aydinlatma.md` aktarımı açıkça yazar ama madde 9 dayanağı adlandırmaz; hukukçu yanıtı gelirse eklenir.

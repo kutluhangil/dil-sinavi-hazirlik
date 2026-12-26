@@ -52,4 +52,4 @@ Mağaza ekran görüntüleri `store/ekranlar/` klasöründe, dosya adındaki sı
 | `play-katlanir-*` | Google Play, katlanır (toplam 8) | kare, 4:3 ve dış ekran |
 
 `cd app && SHOTS_DIR=<var olan klasör> flutter test test/shots_test.dart` bütün ekranları çizer (`SHOTS_SERVER=1` lig, hesap ve Premium ekranlarını ekler).
-Android ikonu: `play-icon-512.png`. Öne çıkan görsel: `play-feature-1024x500.png`. İkisini de `ICONS=1 tool/test.sh test/icons_test.dart` üretir.
+Android ikonu: `play-icon-512.png`. Öne çıkan görsel: `play-feature-1024x500.png`. İkisini de `store/play-gorsel.sh` üretir: ikon uygulama ikonundan, kapak `play-kapak.html` dosyasından. Play'de ikon, kapak ve ekran görüntüleri "yapay zekâ ile oluşturuldu" diye etiketli; yeni görsel yüklenince etiket yeniden seçilir.

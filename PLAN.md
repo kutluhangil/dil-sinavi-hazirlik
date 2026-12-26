@@ -345,12 +345,12 @@ Kontrol tarihi 23 Aralık 2026. Şartlar değişir; başvurudan hemen önce yeni
 - [ ] Kişisel hesapta kapalı test: **en az 12 kişi, kesintisiz 14 gün**; ardından üretim başvurusu, inceleme genelde 7 gün veya daha kısa ([kaynak](https://support.google.com/googleplay/android-developer/answer/14151465))
 - [x] Hedef API 36 ([kaynak](https://support.google.com/googleplay/android-developer/answer/11926878))
 - [x] 16 KB bellek sayfası desteği; 1 Şubat 2027'den sonra desteklemeyen güncelleme yayınlanamaz ([kaynak](https://developer.android.com/guide/practices/page-sizes))
-- [ ] (S) Hesap silme: uygulama içi yol **ve** web bağlantısı ([kaynak](https://support.google.com/googleplay/android-developer/answer/13327111))
-- [ ] Data safety formu, SDK'ların topladığı veri dahil; gizlilik politikası bağlantısı ([kaynak](https://support.google.com/googleplay/android-developer/answer/10787469))
+- [x] (S) Hesap silme: uygulama içi yol **ve** web bağlantısı ([kaynak](https://support.google.com/googleplay/android-developer/answer/13327111))
+- [x] Data safety formu, SDK'ların topladığı veri dahil; gizlilik politikası bağlantısı ([kaynak](https://support.google.com/googleplay/android-developer/answer/10787469))
 - [ ] (S) Abonelik: dönem, otomatik yenileme, toplam fiyat, uygulamanın aboneliksiz kullanılabildiği, kolay iptal, kapatma düğmesi ([kaynak](https://support.google.com/googleplay/android-developer/answer/9900533)). Yıllık planda yalnız aylık karşılık göstermek ihlal sayılır
-- [ ] Hedef kitle beyanı: 13+ ([kaynak](https://support.google.com/googleplay/android-developer/answer/9893335))
-- [ ] İçerik derecelendirme anketi ve giriş bilgisi
-- [ ] Görseller ([kaynak](https://support.google.com/googleplay/android-developer/answer/9866151)): simge 512 x 512; öne çıkan görsel 1024 x 500; telefon 2-8; katlanır 3-8 (iç ekran 1:1 ve 4:3, dış ekran dikey); kısa açıklama 80 karakter
+- [x] Hedef kitle beyanı: 13+ ([kaynak](https://support.google.com/googleplay/android-developer/answer/9893335))
+- [x] İçerik derecelendirme anketi ve giriş bilgisi
+- [x] Görseller ([kaynak](https://support.google.com/googleplay/android-developer/answer/9866151)): simge 512 x 512; öne çıkan görsel 1024 x 500; telefon 2-8; katlanır 3-8 (iç ekran 1:1 ve 4:3, dış ekran dikey); kısa açıklama 80 karakter
 - [ ] Uyarlanabilir kalite en az 3. düzey, hedefimiz 2. düzey ([kaynak](https://developer.android.com/docs/quality-guidelines/large-screen-app-quality)). 802 x 802 dp ve 1024 x 768 dp katlanırlarda test
 
 ### Ortak web sayfaları
@@ -460,7 +460,7 @@ Hesaplar ilk sürümle çıkar; adımlar [docs/sunucu-fazi/README.md](docs/sunuc
 
 ### Faz 7: Yayın
 - [x] Yayın doğrulama ve derleme kapısı betiği (`app/tool/release.sh`)
-- [ ] Mağaza görselleri ve metinleri
+- [x] Mağaza görselleri ve metinleri
 - [ ] Android'de kademeli yayın: %5, %20, %50, %100
 - [ ] iOS'ta 7 günlük aşamalı yayın
 - [ ] Geri alma planı ve özellik anahtarları
@@ -494,5 +494,5 @@ Hesaplar ilk sürümle çıkar; adımlar [docs/sunucu-fazi/README.md](docs/sunuc
 1. **Marka:** "Hafızamda" adlı uygulama iki mağazada çıkmadı; `hafizamda.com` başkasında kayıtlı. TÜRKPATENT araştırmasında kayıt çıkmadı.
 2. **Uygulama kimliği:** `app.dilsinavihazirlik` kalıyor. İlk mağaza yüklemesinden sonra değişmez.
 3. **İçerik denetimi:** 4.205 kelimeyi kim onaylayacak?
-4. **Hesap türü:** Şirket mi, bireysel mi? Bireysel Play hesabı 12 kişilik teste tabidir.
+4. **Hesap türü:** Bireysel; Play'de 12 kişilik, 14 günlük kapalı test şart.
 5. **Fen ve sosyal setler:** Şimdi ücretsiz mi eklensin, Premium için mi beklesin? Bugün uygulamada yoklar; bu iki alan ortak akademik kelimelerle çalışır.
